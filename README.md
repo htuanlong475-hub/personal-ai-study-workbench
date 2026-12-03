@@ -1,6 +1,8 @@
-# Personal AI Study Workbench · 个人 AI 学习工作台 v4.0
+# Personal AI Study Workbench · 个人 AI 学习工作台（工作台总版本号 v4.0）
 
 > 一套打通 **「原始资料全格式导入 → 云端 AI / 本地四路智能加工 → 无损合入 Obsidian 知识库与驾驶舱 → 多学科教学动画生成」** 的一体化学伴工作台。
+>
+> **关于两条版本号的区分**：**v4.0** 指的是整套「学习工作台（采集 + 知识库 + Obsidian 控制台）」大版本（由 `v3.0 → v3.5 → v4.0` 演进）；其中的**云端 AI 动画视频产线**已从早期的 **`V11 V5.0 / V5.1` 单科包**进一步重构升级为当前 **[study-video-studio](study-video-studio/)**（三科独立包 + GSAP 3.15 + 零散文电影化架构），能力已高于早年 V5.0，并非倒退。
 
 ---
 
@@ -48,11 +50,11 @@ personal-ai-study-workbench/
 │   ├── _templates/                    #   纯文本课 / 视频课标准模板
 │   └── .obsidian/plugins/study-workbench-bridge/  # 自研插件（含驾驶舱「📥 导入」双模弹窗 & 流式 AI 伴读）
 │
-├── study-video-studio/                # 多学科教学动画工厂（Core + math/psych/bio 三科包 + dist/split）
+├── study-video-studio/                # 教学动画工厂（由 V11 V5.0/V5.1 演进升级：Core + 三科包 + dist/split）
 ├── .agents/skills/                    # 6 大工作台专属 Skills（含一体化调度 study-ingest）
 ├── tools/                             # 离线 Whisper 转写 (transcribe.py) & 抖音 CDP 适配器
 ├── exports/                           # 手机端离线阅读 + 对话版 AI 伴读资料包
-└── sync_from_local.py                 # 一键增量同步并自动脱敏推仓脚本
+└── sync_from_local.py                 # 一键增量同步、脱敏提交推送（--save）与安全回档（--restore）脚本
 ```
 
 ---
@@ -88,7 +90,22 @@ python pipeline/intake.py "https://example.com/article"
 
 ---
 
-## 四、安全与公开仓库边界
+## 四、一键存档与安全回档（版本控制速查）
+
+- **查看可用存档点**：`python sync_from_local.py --history`
+- **改完一键同步 + 脱敏校验 + 提交 + 推送 GitHub**：
+  ```bash
+  python sync_from_local.py --save "本次修改说明"
+  ```
+- **安全回档任意文件或整套工作台（默认先预览，加 `--apply` 覆盖前自动备份原文件）**：
+  ```bash
+  python sync_from_local.py --restore <commit编号> --target "study-vault/.obsidian/plugins/study-workbench-bridge/main.js"
+  python sync_from_local.py --restore <commit编号> --target "pipeline/" --apply
+  ```
+
+---
+
+## 五、安全与公开仓库边界
 
 - 本仓库通过 `.gitignore` 与 `sync_from_local.py` **严格拦截**：
   - 所有个人 API Key（`data.json` 脱敏为 `data.example.json`）、`.env`、B 站登录态 `bili-cookies.txt`、Obsidian `.workbench/` 本地运行态；

@@ -6,6 +6,7 @@ data.json
 *secret*
 *token*
 *.key
+.rollback-backups/
 
 # Node / Python / Remotion 运行时缓存
 node_modules/

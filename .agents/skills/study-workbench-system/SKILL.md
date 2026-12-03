@@ -45,8 +45,8 @@ description: Personal AI Study Workbench（学习工作台 v3）全栈系统全�
 
 | 产线 | 权威路径 | 核心机制与关键约束 |
 |---|---|---|
-| **Study Video Studio（多学科统一视频工厂 · 推荐主力）** | `d:\agent\study-video-studio\` | **共享 Core 主干 + 3 套严格独立学科包（`bio` 奶油包豪斯 / `math` 暗黑 3b1b + KaTeX / `psych` 暖白期刊风）**；松绑为「单集 2 棒（编剧 + 导演动画合一，砍掉强制 `04.5` 与冗余行政税）」+ 6 套精算版式与参数化组件 + `render_contact_sheet.py` 关键帧拼图审片 + `build_cloud_bundle.py --pack <bio\|math\|psych>` 一键打出纯净单科云端 `.zip`（`dist/`）。 |
-| **V11 云端编导总包（V5.1 历史归档）** | `d:\agent\V11_子代理全流程总包_V5.0_云端版\V11_子代理全流程总包_V5.0\` | 早期生化单科版本，已保留为只读备份；新制作统一走 `study-video-studio`。 |
+| **Study Video Studio（多学科统一视频工厂 · 推荐主力，演进自 V5.0/V5.1）** | `d:\agent\study-video-studio\` | 承接并超越早期 `V5.0` 单科包，升级为 **共享 Core 14 核（GSAP 3.15.1 + 零散文视觉）+ 3 套严格独立学科包（`bio` 奶油包豪斯 / `math` 暗黑 3b1b + KaTeX / `psych` 暖白期刊风）** + 「单集 2 棒（编剧 + 导演动画合一）」+ `render_contact_sheet.py` 拼图审片 + 双模云端 `.zip`（`dist/` 与 `dist/split/`）。 |
+| **V11 云端编导总包（V5.0/V5.1 历史归档）** | `d:\agent\V11_子代理全流程总包_V5.0_云端版\V11_子代理全流程总包_V5.0\` | 早期生化单科 V5.0 版本，保留为只读备份；新制作统一走 `study-video-studio`。 |
 | **本机 GPT-SoVITS 配音重渲** | Skill: `d:\agent\.agents\skills\gsv-tts\SKILL.md` | 本机 CPU 23 角色语音合成；收到云端交付后支持先 `render_contact_sheet.py` 目视审帧，再跑 `local_gsv_finalize.py --render-mode rerender` 生成 100% 声画咬合终片 MP4。 |
 | **代码动效讲解片** | Skill: `d:\agent\.agents\skills\motion-showreel\SKILL.md` | 用 Remotion/代码生成动效、界面/操作教程片（如 `cos-blender`），通过 `import_showreel_course.mjs` 入库。 |
 

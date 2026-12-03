@@ -23,7 +23,7 @@
 | **单条视频 / 杂谈 / 经验分享**「值不值得看、15 秒速判与精华笔记」 | **Track 1 · 视频速读 (`video-triage`)** | [`pipeline/specs/01_video_triage.md`](pipeline/specs/01_video_triage.md) | `study-vault/_inbox/` |
 | **现成优质系列课视频**（B 站合集 / YouTube / 本地多集 MP4），无需重写讲义 | **Track 2 · 外部视频直连 (`external-video`)** | [`pipeline/specs/02_external_video.md`](pipeline/specs/02_external_video.md) | `study-vault/01_Courses/<course>/` |
 | **教材章节、论文、PPT/DOCX/EPUB、网页长文、方法与工具指南** | **Track 3 · 纯文本课程与概念卡 (`text-and-concepts`)** | [`pipeline/specs/03_text_and_concepts.md`](pipeline/specs/03_text_and_concepts.md)<br>[`study-vault/_templates/text-lesson.md`](study-vault/_templates/text-lesson.md) | `study-vault/01_Courses/<course>/` + 可选 `study-vault/02_Concepts/` |
-| **动态空间机制必须做动画讲解片**（数学几何、脑区通路、分子跨膜等且用户要求做片） | **Track 4 · 教学动画片工厂 (`video-studio`)** | [`pipeline/specs/04_video_studio.md`](pipeline/specs/04_video_studio.md) | `study-video-studio/` |
+| **动态空间机制必须做动画讲解片**（由早年 `V11 V5.0/V5.1` 升级演进为当前三科 `Study Video Studio`，能力高于 V5.0） | **Track 4 · 教学动画片工厂 (`video-studio`)** | [`pipeline/specs/04_video_studio.md`](pipeline/specs/04_video_studio.md) | `study-video-studio/` |
 
 > **若用户未指定课程 ID**：用简短英文小写连字符命名（如 `sleep-neurobiology`、`pytorch-autograd`）。
 
