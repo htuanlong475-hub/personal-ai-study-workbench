@@ -1,0 +1,33 @@
+{
+  "id": "psych",
+  "displayName": "心理学与认知神经包（暖白期刊编辑部风）",
+  "bundleName": "StudyVideoStudio_Psych_CloudBundle",
+  "accent": "blue",
+  "demoEpisode": "Psych-Demo-E01",
+  "stageComponent": "EditorialStage",
+  "styleSummary": "暖白杂志纸底 (#FAF9F6) + 精致细线眉标排版 + 莫兰迪科研色板（藏青/陶土红/鼠尾草绿/琥珀/灰紫）+ 实验范式轴/脑区ROI图谱/EEG波形/RDM热图/DDM累加器/认知流/分组统计组件",
+  "homophoneMap": [
+    ["α", "阿尔法"],
+    ["β", "贝塔"],
+    ["γ", "伽马"],
+    ["θ", "西塔"],
+    ["λ", "兰姆达"],
+    ["μ", "缪"],
+    ["σ", "西格玛"],
+    ["Φ", "大斐"],
+    ["ms", "毫秒"],
+    ["Hz", "赫兹"],
+    ["°", "度"],
+    ["%", "百分之"],
+    ["p<", "p 小于"],
+    ["≤", "小于等于"],
+    ["≥", "大于等于"]
+  ],
+  "allowedSpokenAcronyms": [
+    "EEG", "MEG", "sEEG", "iEEG", "fMRI", "MRI", "TMS", "ERP", "BOLD", "HEP",
+    "RSA", "RDM", "DDM", "RL", "SSM", "SPE", "TE", "RT", "AI", "LLM", "BCI",
+    "V1", "MT", "V5", "LGN", "PFC", "DLPFC", "ACC", "DMN", "SC",
+    "IIT", "GNWT", "AST", "HOT", "RPT", "PCI", "NMA"
+  ],
+  "visualParenSuffixes": ["皮层", "通路", "核团", "网络", "模型", "范式", "假说", "理论", "误差", "信号", "成分", "指标", "效应"]
+}

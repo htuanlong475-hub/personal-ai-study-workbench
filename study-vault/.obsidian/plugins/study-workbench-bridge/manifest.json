@@ -1,0 +1,9 @@
+{
+  "id": "study-workbench-bridge",
+  "name": "Study Workbench Bridge",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Local video player with live playback context sync (.workbench/live-context.json) and clickable timestamps for AI study companion.",
+  "author": "Local Workbench",
+  "isDesktopOnly": true
+}

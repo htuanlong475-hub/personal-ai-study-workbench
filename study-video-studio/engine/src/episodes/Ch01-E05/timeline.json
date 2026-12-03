@@ -1,0 +1,193 @@
+{
+  "episodeId": "Ch01-E05",
+  "title": "出手前愣了零点几秒？反应时揪出“动脑筋”",
+  "complexity": "L2",
+  "fps": 30,
+  "bpm": 120,
+  "timingMode": "local-gsv-ruanmei",
+  "hasAudioTrack": true,
+  "voicePreset": "ruanmei",
+  "totalBeats": 109,
+  "totalSec": 54.5,
+  "totalFrames": 1635,
+  "shots": [
+    {
+      "shotId": "S01",
+      "beats": 13,
+      "holdBeats": 1,
+      "subtitleText": "只看手往哪边偏，有时很难分清三十度偏转究竟是习惯还是刻意盘算。",
+      "ttsText": "只看手往哪边偏，有时很难分清三十度偏转究竟是习惯还是刻意盘算。",
+      "emphasisWords": [
+        "习惯",
+        "刻意盘算"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "习惯",
+          "atRatio": 0.683
+        },
+        {
+          "id": "c2",
+          "atWord": "刻意盘算",
+          "atRatio": 0.812
+        }
+      ]
+    },
+    {
+      "shotId": "S02",
+      "beats": 12,
+      "holdBeats": 1,
+      "subtitleText": "反应时（简称 RT）是从看见目标到开始伸手的耗时，能暴露大脑有没有加班。",
+      "ttsText": "反应时是从看见目标到开始伸手的耗时，能暴露大脑有没有加班。",
+      "emphasisWords": [
+        "反应时",
+        "有没有加班"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "反应时",
+          "atRatio": 0.02
+        },
+        {
+          "id": "c2",
+          "atWord": "有没有加班",
+          "atRatio": 0.762
+        }
+      ]
+    },
+    {
+      "shotId": "S03",
+      "beats": 15,
+      "holdBeats": 1,
+      "subtitleText": "每题耗时可以拆成基础手速、趋势项，加上维持偏瞄与临时改策略两种认知成本。",
+      "ttsText": "每题耗时可以拆成基础手速、趋势项，加上维持偏瞄与临时改策略两种认知成本。",
+      "emphasisWords": [
+        "维持偏瞄",
+        "临时改策略"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "维持偏瞄",
+          "atRatio": 0.524
+        },
+        {
+          "id": "c2",
+          "atWord": "临时改策略",
+          "atRatio": 0.659
+        }
+      ]
+    },
+    {
+      "shotId": "S04",
+      "beats": 12,
+      "holdBeats": 1,
+      "subtitleText": "目标固定在同一点的单靶任务里，大脑会把算准的方案存进反应缓存。",
+      "ttsText": "目标固定在同一点的单靶任务里，大脑会把算准的方案存进反应缓存。",
+      "emphasisWords": [
+        "单靶任务",
+        "反应缓存"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "单靶任务",
+          "atRatio": 0.277
+        },
+        {
+          "id": "c2",
+          "atWord": "反应缓存",
+          "atRatio": 0.81
+        }
+      ]
+    },
+    {
+      "shotId": "S05",
+      "beats": 13,
+      "holdBeats": 1,
+      "subtitleText": "所以单靶只在刚偏转和刚反转的前几题卡顿，后面复用缓存就越打越快。",
+      "ttsText": "所以单靶只在刚偏转和刚反转的前几题卡顿，后面复用缓存就越打越快。",
+      "emphasisWords": [
+        "前几题卡顿",
+        "越打越快"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "前几题卡顿",
+          "atRatio": 0.44
+        },
+        {
+          "id": "c2",
+          "atWord": "越打越快",
+          "atRatio": 0.841
+        }
+      ]
+    },
+    {
+      "shotId": "S06",
+      "beats": 16,
+      "holdBeats": 1,
+      "subtitleText": "可一旦换成随机双靶打破缓存，每题都得现做在线心理旋转，耗时立刻整体抬高。",
+      "ttsText": "可一旦换成随机双靶打破缓存，每题都得现做在线心理旋转，耗时立刻整体抬高。",
+      "emphasisWords": [
+        "随机双靶",
+        "在线心理旋转"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "随机双靶",
+          "atRatio": 0.135
+        },
+        {
+          "id": "c2",
+          "atWord": "在线心理旋转",
+          "atRatio": 0.515
+        }
+      ]
+    },
+    {
+      "shotId": "S07",
+      "beats": 13,
+      "holdBeats": 1,
+      "subtitleText": "而多次复测的老手能直接调出长期记忆，连开局那几下卡顿也几乎消失。",
+      "ttsText": "而多次复测的老手能直接调出长期记忆，连开局那几下卡顿也几乎消失。",
+      "emphasisWords": [
+        "复测的老手",
+        "几乎消失"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "复测的老手",
+          "atRatio": 0.093
+        },
+        {
+          "id": "c2",
+          "atWord": "几乎消失",
+          "atRatio": 0.793
+        }
+      ]
+    },
+    {
+      "shotId": "S08",
+      "beats": 15,
+      "holdBeats": 2,
+      "subtitleText": "不过反应时依然属于行为间接证据，不能单凭一条耗时曲线断言直接测到了脑区。",
+      "ttsText": "不过反应时依然属于行为间接证据，不能单凭一条耗时曲线断言直接测到了脑区。",
+      "emphasisWords": [
+        "行为间接证据"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "行为间接证据",
+          "atRatio": 0.251
+        }
+      ]
+    }
+  ]
+}

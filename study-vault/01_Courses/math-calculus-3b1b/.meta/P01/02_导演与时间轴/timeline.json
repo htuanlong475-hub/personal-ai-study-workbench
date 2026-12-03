@@ -1,0 +1,1382 @@
+{
+  "episodeId": "P01",
+  "title": "【官方双语/合集】微积分的本质 - 系列合集 (P01)",
+  "bpm": 60,
+  "totalSec": 1025,
+  "shots": [
+    {
+      "shotId": "S001_gap",
+      "beats": 15.12,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "S001",
+      "beats": 2.04,
+      "holdBeats": 0,
+      "subtitleText": "Hey everyone, Grant here."
+    },
+    {
+      "shotId": "S002",
+      "beats": 3.76,
+      "holdBeats": 0,
+      "subtitleText": "This is the first video in a series on the essence of calculus, and I'll be publishing"
+    },
+    {
+      "shotId": "S003",
+      "beats": 3.6,
+      "holdBeats": 0,
+      "subtitleText": "the following videos once per day for the next 10 days."
+    },
+    {
+      "shotId": "S004",
+      "beats": 3.88,
+      "holdBeats": 0,
+      "subtitleText": "The goal here, as the name suggests, is to really get the heart of the subject out"
+    },
+    {
+      "shotId": "S005",
+      "beats": 2.16,
+      "holdBeats": 0,
+      "subtitleText": "in one binge-watchable set."
+    },
+    {
+      "shotId": "S006",
+      "beats": 4,
+      "holdBeats": 0,
+      "subtitleText": "But with a topic that's as broad as calculus, there's a lot of things that can mean,"
+    },
+    {
+      "shotId": "S007",
+      "beats": 2.96,
+      "holdBeats": 0,
+      "subtitleText": "so here's what I have in mind specifically."
+    },
+    {
+      "shotId": "S008",
+      "beats": 3.76,
+      "holdBeats": 0,
+      "subtitleText": "Calculus has a lot of rules and formulas which are often presented as things to"
+    },
+    {
+      "shotId": "S009",
+      "beats": 1.52,
+      "holdBeats": 0,
+      "subtitleText": "be memorized."
+    },
+    {
+      "shotId": "S010",
+      "beats": 5.04,
+      "holdBeats": 0,
+      "subtitleText": "of derivative formulas, the product rule, the chain rule, implicit differentiation, the"
+    },
+    {
+      "shotId": "S011",
+      "beats": 5.44,
+      "holdBeats": 0,
+      "subtitleText": "fact that integrals and derivatives are opposite, Taylor series, just a lot of things like that."
+    },
+    {
+      "shotId": "S012",
+      "beats": 4.76,
+      "holdBeats": 0,
+      "subtitleText": "And my goal is for you to come away feeling like you could have invented calculus yourself."
+    },
+    {
+      "shotId": "S013",
+      "beats": 4.12,
+      "holdBeats": 0,
+      "subtitleText": "That is, cover all those core ideas, but in a way that makes clear where they actually"
+    },
+    {
+      "shotId": "S014",
+      "beats": 5.24,
+      "holdBeats": 0,
+      "subtitleText": "come from, and what they really mean, using an all around visual approach."
+    },
+    {
+      "shotId": "S015",
+      "beats": 3.64,
+      "holdBeats": 0,
+      "subtitleText": "Inventing math is no joke, and there is a difference between being told why"
+    },
+    {
+      "shotId": "S016",
+      "beats": 3.88,
+      "holdBeats": 0,
+      "subtitleText": "something's true, and actually generating it from scratch."
+    },
+    {
+      "shotId": "S017",
+      "beats": 4.6,
+      "holdBeats": 0,
+      "subtitleText": "But at all points, I want you to think to yourself, if you were an early mathematician pondering"
+    },
+    {
+      "shotId": "S018",
+      "beats": 4.7,
+      "holdBeats": 0,
+      "subtitleText": "these ideas and drawing out the right diagrams, does it feel reasonable that you could have"
+    },
+    {
+      "shotId": "S019",
+      "beats": 3.14,
+      "holdBeats": 0,
+      "subtitleText": "stumbled across these truths yourself?"
+    },
+    {
+      "shotId": "S020",
+      "beats": 3.96,
+      "holdBeats": 0,
+      "subtitleText": "In this initial video, I want to show how you might stumble into the core ideas"
+    },
+    {
+      "shotId": "S021",
+      "beats": 5.2,
+      "holdBeats": 0,
+      "subtitleText": "of calculus by thinking very deeply about one specific bit of geometry, the area of"
+    },
+    {
+      "shotId": "S022",
+      "beats": 1.52,
+      "holdBeats": 0,
+      "subtitleText": "a circle."
+    },
+    {
+      "shotId": "S023",
+      "beats": 3.84,
+      "holdBeats": 0,
+      "subtitleText": "Maybe you know that this is pi times its radius squared, but why?"
+    },
+    {
+      "shotId": "S024",
+      "beats": 3.32,
+      "holdBeats": 0,
+      "subtitleText": "Is there a nice way to think about where this formula comes from?"
+    },
+    {
+      "shotId": "S025",
+      "beats": 4.6,
+      "holdBeats": 0,
+      "subtitleText": "Well, contemplating this problem and leaving yourself open to exploring the interesting"
+    },
+    {
+      "shotId": "S026",
+      "beats": 4.56,
+      "holdBeats": 0,
+      "subtitleText": "thoughts that come about can actually lead you to a glimpse of three big ideas in calculus"
+    },
+    {
+      "shotId": "S027",
+      "beats": 6.12,
+      "holdBeats": 0,
+      "subtitleText": "– integrals, derivatives, and the fact that they're opposites."
+    },
+    {
+      "shotId": "S028",
+      "beats": 4.32,
+      "holdBeats": 0,
+      "subtitleText": "But the story starts more simply – just you and a circle, let's say with radius"
+    },
+    {
+      "shotId": "S029",
+      "beats": 1,
+      "holdBeats": 0,
+      "subtitleText": "3."
+    },
+    {
+      "shotId": "S030",
+      "beats": 4.24,
+      "holdBeats": 0,
+      "subtitleText": "You're trying to figure out its area, and after going through a lot of paper trying different"
+    },
+    {
+      "shotId": "S031",
+      "beats": 4.56,
+      "holdBeats": 0,
+      "subtitleText": "ways to chop up and rearrange the pieces of that area, many of which might lead to their"
+    },
+    {
+      "shotId": "S032",
+      "beats": 5.52,
+      "holdBeats": 0,
+      "subtitleText": "own interesting observations, maybe you try out the idea of slicing up the circle into many"
+    },
+    {
+      "shotId": "S033",
+      "beats": 5.84,
+      "holdBeats": 0,
+      "subtitleText": "concentric rings. This should seem promising, because it respects the symmetry of the circle,"
+    },
+    {
+      "shotId": "S034",
+      "beats": 3.6,
+      "holdBeats": 0,
+      "subtitleText": "and math has a tendency to reward you when you respect its symmetries."
+    },
+    {
+      "shotId": "S035_gap",
+      "beats": 0.72,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "S035",
+      "beats": 4.4,
+      "holdBeats": 0,
+      "subtitleText": "Let's take one of those rings, which has some inner radius r that's between zero"
+    },
+    {
+      "shotId": "S036",
+      "beats": 5.44,
+      "holdBeats": 0,
+      "subtitleText": "and 3. If we can find a nice expression for the area of each ring like this one,"
+    },
+    {
+      "shotId": "S037",
+      "beats": 4.64,
+      "holdBeats": 0,
+      "subtitleText": "and if we have a nice way to add them all up, it might lead us to an understanding of the full"
+    },
+    {
+      "shotId": "S038",
+      "beats": 7.12,
+      "holdBeats": 0,
+      "subtitleText": "circle's area. Maybe you start by imagining straightening out this ring. And you could"
+    },
+    {
+      "shotId": "S039",
+      "beats": 4.24,
+      "holdBeats": 0,
+      "subtitleText": "try thinking through exactly what this new shape is and what its area should be,"
+    },
+    {
+      "shotId": "S040",
+      "beats": 5.2,
+      "holdBeats": 0,
+      "subtitleText": "but for simplicity, let's just approximate it as a rectangle. The width of that rectangle"
+    },
+    {
+      "shotId": "S041",
+      "beats": 5.2,
+      "holdBeats": 0,
+      "subtitleText": "is the circumference of the original ring, which is 2 pi times r, right? I mean, that's"
+    },
+    {
+      "shotId": "S042",
+      "beats": 5.84,
+      "holdBeats": 0,
+      "subtitleText": "essentially the definition of pi. And it's thickness? Well, that depends on how finally"
+    },
+    {
+      "shotId": "S043",
+      "beats": 3.44,
+      "holdBeats": 0,
+      "subtitleText": "you chopped up the circle in the first place, which was kind of arbitrary."
+    },
+    {
+      "shotId": "S044_gap",
+      "beats": 0.64,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "S044",
+      "beats": 4,
+      "holdBeats": 0,
+      "subtitleText": "In the spirit of using what will come to be standard calculus notation, let's call that"
+    },
+    {
+      "shotId": "S045",
+      "beats": 5.28,
+      "holdBeats": 0,
+      "subtitleText": "thickness dr for a tiny difference in the radius from one ring to the next. Maybe you"
+    },
+    {
+      "shotId": "S046",
+      "beats": 6.88,
+      "holdBeats": 0,
+      "subtitleText": "you think of it as something like 0.1. So approximating this unwrapped ring as a thin rectangle,"
+    },
+    {
+      "shotId": "S047",
+      "beats": 7.12,
+      "holdBeats": 0,
+      "subtitleText": "its area is 2 pi times r, the radius, times dr, the little thickness. And even though that's not"
+    },
+    {
+      "shotId": "S048",
+      "beats": 5.28,
+      "holdBeats": 0,
+      "subtitleText": "perfect, for smaller and smaller choices of dr, this is actually going to be a better and better"
+    },
+    {
+      "shotId": "S049",
+      "beats": 4.96,
+      "holdBeats": 0,
+      "subtitleText": "approximation for that area, since the top and the bottom sides of this shape are going to get"
+    },
+    {
+      "shotId": "S050",
+      "beats": 4.96,
+      "holdBeats": 0,
+      "subtitleText": "closer and closer to being exactly the same length. So let's just move forward with"
+    },
+    {
+      "shotId": "S051",
+      "beats": 2.8,
+      "holdBeats": 0,
+      "subtitleText": "with this approximation, keeping in the back of our minds"
+    },
+    {
+      "shotId": "S052",
+      "beats": 1.6,
+      "holdBeats": 0,
+      "subtitleText": "that it's slightly wrong,"
+    },
+    {
+      "shotId": "S053",
+      "beats": 1.5,
+      "holdBeats": 0,
+      "subtitleText": "but it's gonna become more accurate"
+    },
+    {
+      "shotId": "S054",
+      "beats": 2.58,
+      "holdBeats": 0,
+      "subtitleText": "for smaller and smaller choices of dr."
+    },
+    {
+      "shotId": "S055",
+      "beats": 1.8,
+      "holdBeats": 0,
+      "subtitleText": "That is, if we slice up the circle"
+    },
+    {
+      "shotId": "S056",
+      "beats": 1.72,
+      "holdBeats": 0,
+      "subtitleText": "into thinner and thinner rings."
+    },
+    {
+      "shotId": "S057_gap",
+      "beats": 0.94,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "S057",
+      "beats": 1.74,
+      "holdBeats": 0,
+      "subtitleText": "So just to sum up where we are,"
+    },
+    {
+      "shotId": "S058",
+      "beats": 1.8,
+      "holdBeats": 0,
+      "subtitleText": "you've broken up the area of the circle"
+    },
+    {
+      "shotId": "S059",
+      "beats": 1.8,
+      "holdBeats": 0,
+      "subtitleText": "into all of these rings,"
+    },
+    {
+      "shotId": "S060",
+      "beats": 2.96,
+      "holdBeats": 0,
+      "subtitleText": "and you're approximating the area of each one of those"
+    },
+    {
+      "shotId": "S061",
+      "beats": 3.48,
+      "holdBeats": 0,
+      "subtitleText": "as two pi times its radius times dr,"
+    },
+    {
+      "shotId": "S062",
+      "beats": 2.46,
+      "holdBeats": 0,
+      "subtitleText": "where the specific value for that inner radius"
+    },
+    {
+      "shotId": "S063",
+      "beats": 2.58,
+      "holdBeats": 0,
+      "subtitleText": "ranges from zero for the smallest ring"
+    },
+    {
+      "shotId": "S064",
+      "beats": 4.96,
+      "holdBeats": 0,
+      "subtitleText": "to just under three for the biggest ring, spaced out by whatever the thickness is that you choose"
+    },
+    {
+      "shotId": "S065",
+      "beats": 6.96,
+      "holdBeats": 0,
+      "subtitleText": "for dr, something like 0.1. And notice that the spacing between the values here corresponds to"
+    },
+    {
+      "shotId": "S066",
+      "beats": 6.16,
+      "holdBeats": 0,
+      "subtitleText": "the thickness dr of each ring, the difference in radius from one ring to the next. In fact,"
+    },
+    {
+      "shotId": "S067",
+      "beats": 4.24,
+      "holdBeats": 0,
+      "subtitleText": "a nice way to think about the rectangles approximating each ring's area is to fit"
+    },
+    {
+      "shotId": "S068",
+      "beats": 6.32,
+      "holdBeats": 0,
+      "subtitleText": "them all upright side by side along this axis. Each one has a thickness dr, which is why they"
+    },
+    {
+      "shotId": "S069",
+      "beats": 4.68,
+      "holdBeats": 0,
+      "subtitleText": "fit so snugly right there together, and the height of any one of these rectangles sitting"
+    },
+    {
+      "shotId": "S070",
+      "beats": 7.32,
+      "holdBeats": 0,
+      "subtitleText": "above some specific value of r, like 0.6, is exactly 2 pi times that value. That's the"
+    },
+    {
+      "shotId": "S071",
+      "beats": 4.48,
+      "holdBeats": 0,
+      "subtitleText": "circumference of the corresponding ring that this rectangle approximates."
+    },
+    {
+      "shotId": "S072",
+      "beats": 3.72,
+      "holdBeats": 0,
+      "subtitleText": "Pictured like this, 2 pi r can actually get kind of tall for the screen. I mean 2"
+    },
+    {
+      "shotId": "S073",
+      "beats": 5.12,
+      "holdBeats": 0,
+      "subtitleText": "times pi times 3 is around 19, so let's just throw up a y-axis that's scaled"
+    },
+    {
+      "shotId": "S074",
+      "beats": 3.6,
+      "holdBeats": 0,
+      "subtitleText": "little differently so that we can actually fit all of these rectangles on the screen."
+    },
+    {
+      "shotId": "S075_gap",
+      "beats": 0.88,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "S075",
+      "beats": 5.44,
+      "holdBeats": 0,
+      "subtitleText": "A nice way to think about this setup is to draw the graph of 2πr, which is a straight line that"
+    },
+    {
+      "shotId": "S076",
+      "beats": 5.84,
+      "holdBeats": 0,
+      "subtitleText": "has a slope 2π. Each of these rectangles extends up to the point where it just barely touches that"
+    },
+    {
+      "shotId": "S077",
+      "beats": 5.68,
+      "holdBeats": 0,
+      "subtitleText": "graph. Again, we're being approximate here. Each of these rectangles only approximates the"
+    },
+    {
+      "shotId": "S078",
+      "beats": 5.84,
+      "holdBeats": 0,
+      "subtitleText": "area of the corresponding ring from the circle. But remember, that approximation, 2πr times"
+    },
+    {
+      "shotId": "S079",
+      "beats": 6.16,
+      "holdBeats": 0,
+      "subtitleText": "DR, gets less and less wrong as the size of DR gets smaller and smaller."
+    },
+    {
+      "shotId": "S080",
+      "beats": 3.56,
+      "holdBeats": 0,
+      "subtitleText": "And this has a very beautiful meaning when we're looking at the sum of the areas of"
+    },
+    {
+      "shotId": "S081",
+      "beats": 1.76,
+      "holdBeats": 0,
+      "subtitleText": "all those rectangles."
+    },
+    {
+      "shotId": "S082",
+      "beats": 3.82,
+      "holdBeats": 0,
+      "subtitleText": "For smaller and smaller choices of DR, you might at first think that that turns the"
+    },
+    {
+      "shotId": "S083",
+      "beats": 2.18,
+      "holdBeats": 0,
+      "subtitleText": "problem into a monstrously large sum."
+    },
+    {
+      "shotId": "S084",
+      "beats": 3.6,
+      "holdBeats": 0,
+      "subtitleText": "I mean, there's many, many rectangles to consider, and the decimal precision of"
+    },
+    {
+      "shotId": "S085",
+      "beats": 3.3,
+      "holdBeats": 0,
+      "subtitleText": "each one of their areas is going to be an absolute nightmare."
+    },
+    {
+      "shotId": "S086",
+      "beats": 5.96,
+      "holdBeats": 0,
+      "subtitleText": "But notice, all of their areas in aggregate just looks like the area under a graph."
+    },
+    {
+      "shotId": "S087",
+      "beats": 5.16,
+      "holdBeats": 0,
+      "subtitleText": "And that portion under the graph is just a triangle, a triangle with a base of 3 and"
+    },
+    {
+      "shotId": "S088",
+      "beats": 3.08,
+      "holdBeats": 0,
+      "subtitleText": "a height that's 2 pi times 3."
+    },
+    {
+      "shotId": "S089",
+      "beats": 7.16,
+      "holdBeats": 0,
+      "subtitleText": "So its area, one half base times height, works out to be exactly pi times 3 squared."
+    },
+    {
+      "shotId": "S090",
+      "beats": 4.96,
+      "holdBeats": 0,
+      "subtitleText": "Or if the radius of our original circle was some other value, capital R, that area"
+    },
+    {
+      "shotId": "S091",
+      "beats": 3,
+      "holdBeats": 0,
+      "subtitleText": "comes out to be pi times r squared."
+    },
+    {
+      "shotId": "S092",
+      "beats": 2.88,
+      "holdBeats": 0,
+      "subtitleText": "And that's the formula for the area of a circle."
+    },
+    {
+      "shotId": "S093",
+      "beats": 3.92,
+      "holdBeats": 0,
+      "subtitleText": "It doesn't matter who you are or what you typically think of math, that right there"
+    },
+    {
+      "shotId": "S094",
+      "beats": 4.46,
+      "holdBeats": 0,
+      "subtitleText": "is a beautiful argument."
+    },
+    {
+      "shotId": "S095",
+      "beats": 4.04,
+      "holdBeats": 0,
+      "subtitleText": "But if you want to think like a mathematician here, you don't just care about finding the"
+    },
+    {
+      "shotId": "S096",
+      "beats": 1,
+      "holdBeats": 0,
+      "subtitleText": "answer."
+    },
+    {
+      "shotId": "S097",
+      "beats": 3.92,
+      "holdBeats": 0,
+      "subtitleText": "You care about developing general problem-solving tools and techniques."
+    },
+    {
+      "shotId": "S098",
+      "beats": 4.64,
+      "holdBeats": 0,
+      "subtitleText": "So take a moment to meditate on what exactly just happened and why it worked."
+    },
+    {
+      "shotId": "S099",
+      "beats": 3.96,
+      "holdBeats": 0,
+      "subtitleText": "Because the way that we transition from something approximate to something precise"
+    },
+    {
+      "shotId": "S100",
+      "beats": 6.93,
+      "holdBeats": 0,
+      "subtitleText": "actually pretty subtle, and it cuts deep to what calculus is all about. You had this problem that"
+    },
+    {
+      "shotId": "S101",
+      "beats": 5.28,
+      "holdBeats": 0,
+      "subtitleText": "could be approximated with the sum of many small numbers, each of which looked like 2 pi r times"
+    },
+    {
+      "shotId": "S102",
+      "beats": 8.87,
+      "holdBeats": 0,
+      "subtitleText": "dr for values of r ranging between 0 and 3. Remember, the small number dr here represents our"
+    },
+    {
+      "shotId": "S103",
+      "beats": 5.44,
+      "holdBeats": 0,
+      "subtitleText": "choice for the thickness of each ring, for example 0.1. And there are two important things"
+    },
+    {
+      "shotId": "S104",
+      "beats": 5.2,
+      "holdBeats": 0,
+      "subtitleText": "to note here. First of all, not only is dr a factor in the quantities we're adding up,"
+    },
+    {
+      "shotId": "S105",
+      "beats": 5.2,
+      "holdBeats": 0,
+      "subtitleText": "2πr times dr, it also gives the spacing between the different values of r."
+    },
+    {
+      "shotId": "S106_gap",
+      "beats": 0.88,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "S106",
+      "beats": 4.48,
+      "holdBeats": 0,
+      "subtitleText": "And secondly, the smaller our choice for dr, the better the approximation."
+    },
+    {
+      "shotId": "S107_gap",
+      "beats": 1.52,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "S107",
+      "beats": 3.2,
+      "holdBeats": 0,
+      "subtitleText": "Adding all of those numbers could be seen in a different, pretty clever way,"
+    },
+    {
+      "shotId": "S108",
+      "beats": 4.64,
+      "holdBeats": 0,
+      "subtitleText": "as adding the areas of many thin rectangles sitting underneath a graph,"
+    },
+    {
+      "shotId": "S109",
+      "beats": 2.4,
+      "holdBeats": 0,
+      "subtitleText": "the graph of the function 2πr in this case."
+    },
+    {
+      "shotId": "S110_gap",
+      "beats": 0.88,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "S110",
+      "beats": 4.88,
+      "holdBeats": 0,
+      "subtitleText": "Then, and this is key, by considering smaller and smaller choices for dr,"
+    },
+    {
+      "shotId": "S111",
+      "beats": 4.08,
+      "holdBeats": 0,
+      "subtitleText": "corresponding to better and better approximations of the original problem,"
+    },
+    {
+      "shotId": "S112",
+      "beats": 5.92,
+      "holdBeats": 0,
+      "subtitleText": "the sum thought of as the aggregate area of those rectangles approaches the area under the graph."
+    },
+    {
+      "shotId": "S113_gap",
+      "beats": 0.8,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "S113",
+      "beats": 3.92,
+      "holdBeats": 0,
+      "subtitleText": "And because of that, you can conclude that the answer to the original question"
+    },
+    {
+      "shotId": "S114",
+      "beats": 5.6,
+      "holdBeats": 0,
+      "subtitleText": "in full unapproximated precision is exactly the same as the area underneath this graph."
+    },
+    {
+      "shotId": "S115_gap",
+      "beats": 2.78,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "S115",
+      "beats": 4.96,
+      "holdBeats": 0,
+      "subtitleText": "A lot of other hard problems in math and science can be broken down and approximated"
+    },
+    {
+      "shotId": "S116",
+      "beats": 5.52,
+      "holdBeats": 0,
+      "subtitleText": "as the sum of many small quantities, things like figuring out how far a car has traveled"
+    },
+    {
+      "shotId": "S117",
+      "beats": 4.72,
+      "holdBeats": 0,
+      "subtitleText": "based on its velocity at each point in time. In a case like that you might range through"
+    },
+    {
+      "shotId": "S118",
+      "beats": 5.68,
+      "holdBeats": 0,
+      "subtitleText": "many different points in time, and at each one multiply the velocity at that time times a tiny"
+    },
+    {
+      "shotId": "S119",
+      "beats": 4.8,
+      "holdBeats": 0,
+      "subtitleText": "change in time, dt, which would give the corresponding little bit of distance traveled"
+    },
+    {
+      "shotId": "S120",
+      "beats": 5.04,
+      "holdBeats": 0,
+      "subtitleText": "during that little time. I'll talk through the details of examples like this later in the"
+    },
+    {
+      "shotId": "S121",
+      "beats": 5.2,
+      "holdBeats": 0,
+      "subtitleText": "the series, but at a high level, many of these types of problems turn out to be equivalent"
+    },
+    {
+      "shotId": "S122",
+      "beats": 6.2,
+      "holdBeats": 0,
+      "subtitleText": "to finding the area under some graph in much the same way that our circle problem did."
+    },
+    {
+      "shotId": "S123",
+      "beats": 4.24,
+      "holdBeats": 0,
+      "subtitleText": "This happens whenever the quantities that you're adding up, the one whose sum approximates"
+    },
+    {
+      "shotId": "S124",
+      "beats": 4.88,
+      "holdBeats": 0,
+      "subtitleText": "the original problem, can be thought of as the areas of many thin rectangles sitting"
+    },
+    {
+      "shotId": "S125",
+      "beats": 2.6,
+      "holdBeats": 0,
+      "subtitleText": "side by side like this."
+    },
+    {
+      "shotId": "S126",
+      "beats": 4.48,
+      "holdBeats": 0,
+      "subtitleText": "If finer and finer approximations of the original problem correspond to thinner"
+    },
+    {
+      "shotId": "S127",
+      "beats": 5.04,
+      "holdBeats": 0,
+      "subtitleText": "and thinner rings, then the original problem is going to be equivalent to finding the area"
+    },
+    {
+      "shotId": "S128",
+      "beats": 6,
+      "holdBeats": 0,
+      "subtitleText": "under some graph. Again, this is an idea we'll see in more detail later in the series, so"
+    },
+    {
+      "shotId": "S129",
+      "beats": 6.04,
+      "holdBeats": 0,
+      "subtitleText": "don't worry if it's not 100% clear right now. The point now is that you, as the mathematician"
+    },
+    {
+      "shotId": "S130",
+      "beats": 5.08,
+      "holdBeats": 0,
+      "subtitleText": "having just solved a problem by reframing it as the area under a graph, might start"
+    },
+    {
+      "shotId": "S131",
+      "beats": 4.92,
+      "holdBeats": 0,
+      "subtitleText": "thinking about how to find the areas under other graphs. I mean, we were lucky in"
+    },
+    {
+      "shotId": "S132",
+      "beats": 4.32,
+      "holdBeats": 0,
+      "subtitleText": "the circle problem that the relevant area turned out to be a triangle, but imagine instead"
+    },
+    {
+      "shotId": "S133",
+      "beats": 6.44,
+      "holdBeats": 0,
+      "subtitleText": "something like a parabola, the graph of x squared. What's the area underneath that curve, say"
+    },
+    {
+      "shotId": "S134",
+      "beats": 8.16,
+      "holdBeats": 0,
+      "subtitleText": "between the values of x equals 0 and x equals 3? Well, it's hard to think about, right?"
+    },
+    {
+      "shotId": "S135",
+      "beats": 4.36,
+      "holdBeats": 0,
+      "subtitleText": "And let me reframe that question in a slightly different way. We'll fix that left endpoint"
+    },
+    {
+      "shotId": "S136",
+      "beats": 9.18,
+      "holdBeats": 0,
+      "subtitleText": "in place at zero and let the right endpoint vary. Are you able to find a function a of"
+    },
+    {
+      "shotId": "S137",
+      "beats": 6.52,
+      "holdBeats": 0,
+      "subtitleText": "x that gives you the area under this parabola between zero and x?"
+    },
+    {
+      "shotId": "S138",
+      "beats": 5.76,
+      "holdBeats": 0,
+      "subtitleText": "A function a of x like this is called an integral of x squared. Calculus holds within"
+    },
+    {
+      "shotId": "S139",
+      "beats": 4.6,
+      "holdBeats": 0,
+      "subtitleText": "it the tools to figure out what an integral like this is, but right now it's just"
+    },
+    {
+      "shotId": "S140",
+      "beats": 4.68,
+      "holdBeats": 0,
+      "subtitleText": "a mystery function to us. We know it gives the area under the graph of x squared between"
+    },
+    {
+      "shotId": "S141",
+      "beats": 5.12,
+      "holdBeats": 0,
+      "subtitleText": "some fixed left point and some variable right point, but we don't know what it is."
+    },
+    {
+      "shotId": "S142",
+      "beats": 4.6,
+      "holdBeats": 0,
+      "subtitleText": "And again, the reason we care about this kind of question is not just for the sake of asking"
+    },
+    {
+      "shotId": "S143",
+      "beats": 5.32,
+      "holdBeats": 0,
+      "subtitleText": "hard geometry questions, it's because many practical problems that can be approximated"
+    },
+    {
+      "shotId": "S144",
+      "beats": 5.44,
+      "holdBeats": 0,
+      "subtitleText": "by adding up a large number of small things can be reframed as a question about an area"
+    },
+    {
+      "shotId": "S145",
+      "beats": 2.64,
+      "holdBeats": 0,
+      "subtitleText": "under a certain graph."
+    },
+    {
+      "shotId": "S146",
+      "beats": 4.56,
+      "holdBeats": 0,
+      "subtitleText": "And I'll tell you right now that finding this area, this integral function, is genuinely"
+    },
+    {
+      "shotId": "S147",
+      "beats": 5.64,
+      "holdBeats": 0,
+      "subtitleText": "hard. And whenever you come across a genuinely hard question in math, a good policy is to"
+    },
+    {
+      "shotId": "S148",
+      "beats": 4.52,
+      "holdBeats": 0,
+      "subtitleText": "not try too hard to get at the answer directly, since usually you just end up banging your"
+    },
+    {
+      "shotId": "S149",
+      "beats": 4.96,
+      "holdBeats": 0,
+      "subtitleText": "head against a wall. Instead, play around with the idea, with no particular goal in"
+    },
+    {
+      "shotId": "S150",
+      "beats": 4.56,
+      "holdBeats": 0,
+      "subtitleText": "mind. Spend some time building up familiarity with the interplay between the function"
+    },
+    {
+      "shotId": "S151",
+      "beats": 6.36,
+      "holdBeats": 0,
+      "subtitleText": "defining the graph, in this case x squared, and the function giving the area."
+    },
+    {
+      "shotId": "S152",
+      "beats": 4.6,
+      "holdBeats": 0,
+      "subtitleText": "In that playful spirit, if you're lucky, here's something that you might notice."
+    },
+    {
+      "shotId": "S153",
+      "beats": 5.56,
+      "holdBeats": 0,
+      "subtitleText": "When you slightly increase x by some tiny nudge, dx, look at the resulting change in"
+    },
+    {
+      "shotId": "S154",
+      "beats": 5.48,
+      "holdBeats": 0,
+      "subtitleText": "area, represented with this sliver that I'm going to call da for a tiny difference in"
+    },
+    {
+      "shotId": "S155",
+      "beats": 1.64,
+      "holdBeats": 0,
+      "subtitleText": "area."
+    },
+    {
+      "shotId": "S156",
+      "beats": 5.48,
+      "holdBeats": 0,
+      "subtitleText": "That sliver can be pretty well approximated with a rectangle, one whose height is x squared"
+    },
+    {
+      "shotId": "S157",
+      "beats": 2.68,
+      "holdBeats": 0,
+      "subtitleText": "and whose width is dx."
+    },
+    {
+      "shotId": "S158",
+      "beats": 7.04,
+      "holdBeats": 0,
+      "subtitleText": "the smaller the size of that nudge dx, the more that sliver actually looks like a rectangle."
+    },
+    {
+      "shotId": "S159",
+      "beats": 5.2,
+      "holdBeats": 0,
+      "subtitleText": "Now this gives us an interesting way to think about how A of x is related to x squared."
+    },
+    {
+      "shotId": "S160",
+      "beats": 5.88,
+      "holdBeats": 0,
+      "subtitleText": "A change to the output of A, this little dA, is about equal to x squared, where x is"
+    },
+    {
+      "shotId": "S161",
+      "beats": 5.28,
+      "holdBeats": 0,
+      "subtitleText": "whatever input you started at, times dx, the little nudge to the input that caused"
+    },
+    {
+      "shotId": "S162",
+      "beats": 7.84,
+      "holdBeats": 0,
+      "subtitleText": "A to change. Or rearranged, DA divided by DX, the ratio of a tiny change in A to the tiny"
+    },
+    {
+      "shotId": "S163",
+      "beats": 5.84,
+      "holdBeats": 0,
+      "subtitleText": "change in X that caused it, is approximately whatever X squared is at that point. And that's"
+    },
+    {
+      "shotId": "S164",
+      "beats": 4.16,
+      "holdBeats": 0,
+      "subtitleText": "an approximation that should get better and better for smaller and smaller choices of DX."
+    },
+    {
+      "shotId": "S165_gap",
+      "beats": 0.96,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "S165",
+      "beats": 5.04,
+      "holdBeats": 0,
+      "subtitleText": "In other words, we don't know what A of X is. That remains a mystery. But we do"
+    },
+    {
+      "shotId": "S166",
+      "beats": 5.12,
+      "holdBeats": 0,
+      "subtitleText": "know a property that this mystery function must have. When you look at two nearby points,"
+    },
+    {
+      "shotId": "S167",
+      "beats": 7.68,
+      "holdBeats": 0,
+      "subtitleText": "for example 3 and 3.001, consider the change to the output of A between those two points,"
+    },
+    {
+      "shotId": "S168",
+      "beats": 5.52,
+      "holdBeats": 0,
+      "subtitleText": "the difference between the mystery function evaluated at 3.001 and evaluated at 3."
+    },
+    {
+      "shotId": "S169_gap",
+      "beats": 0.96,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "S169",
+      "beats": 5.76,
+      "holdBeats": 0,
+      "subtitleText": "That change, divided by the difference in the input values, which in this case is 0.001,"
+    },
+    {
+      "shotId": "S170_gap",
+      "beats": 0.64,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "S170",
+      "beats": 4,
+      "holdBeats": 0,
+      "subtitleText": "should be about equal to the value of x squared for the starting input,"
+    },
+    {
+      "shotId": "S171",
+      "beats": 7.43,
+      "holdBeats": 0,
+      "subtitleText": "in this case 3 squared. And this relationship between tiny changes to the mystery function"
+    },
+    {
+      "shotId": "S172",
+      "beats": 6.24,
+      "holdBeats": 0,
+      "subtitleText": "and the values of x squared itself is true at all inputs, not just 3. That doesn't immediately"
+    },
+    {
+      "shotId": "S173",
+      "beats": 4.32,
+      "holdBeats": 0,
+      "subtitleText": "tell us how to find a of x, but it provides a very strong clue that we can work with."
+    },
+    {
+      "shotId": "S174_gap",
+      "beats": 1.52,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "S174",
+      "beats": 4.56,
+      "holdBeats": 0,
+      "subtitleText": "And there's nothing special about the graph x squared here. Any function defined as the"
+    },
+    {
+      "shotId": "S175",
+      "beats": 6.48,
+      "holdBeats": 0,
+      "subtitleText": "area under some graph has this property that dA divided by dx, a slight nudge to the output"
+    },
+    {
+      "shotId": "S176",
+      "beats": 5.5,
+      "holdBeats": 0,
+      "subtitleText": "of A divided by a slight nudge to the input that caused it, is about equal to the height"
+    },
+    {
+      "shotId": "S177",
+      "beats": 2.5,
+      "holdBeats": 0,
+      "subtitleText": "of the graph at that point."
+    },
+    {
+      "shotId": "S178",
+      "beats": 6.52,
+      "holdBeats": 0,
+      "subtitleText": "Again, that's an approximation that gets better and better for smaller choices of dx."
+    },
+    {
+      "shotId": "S179",
+      "beats": 5.44,
+      "holdBeats": 0,
+      "subtitleText": "And here, we're stumbling into another big idea from calculus, derivatives."
+    },
+    {
+      "shotId": "S180",
+      "beats": 5.9,
+      "holdBeats": 0,
+      "subtitleText": "This ratio dA divided by dx is called the derivative of A, or more technically, the"
+    },
+    {
+      "shotId": "S181",
+      "beats": 6,
+      "holdBeats": 0,
+      "subtitleText": "derivative is whatever this ratio approaches as dx gets smaller and smaller. I'll dive much more"
+    },
+    {
+      "shotId": "S182",
+      "beats": 5.28,
+      "holdBeats": 0,
+      "subtitleText": "deeply into the idea of a derivative in the next video, but loosely speaking it's a measure of how"
+    },
+    {
+      "shotId": "S183",
+      "beats": 5.36,
+      "holdBeats": 0,
+      "subtitleText": "sensitive a function is to small changes in its input. You'll see as the series goes on that there"
+    },
+    {
+      "shotId": "S184",
+      "beats": 4.24,
+      "holdBeats": 0,
+      "subtitleText": "are many many ways that you can visualize a derivative depending on what function you're"
+    },
+    {
+      "shotId": "S185",
+      "beats": 6.4,
+      "holdBeats": 0,
+      "subtitleText": "looking at and how you think about tiny nudges to its output. And we care about derivatives"
+    },
+    {
+      "shotId": "S186",
+      "beats": 4.96,
+      "holdBeats": 0,
+      "subtitleText": "because they help us solve problems. And in our little exploration here, we already have a slight"
+    },
+    {
+      "shotId": "S187",
+      "beats": 5.28,
+      "holdBeats": 0,
+      "subtitleText": "glimpse of one way that they're used. They are the key to solving integral questions,"
+    },
+    {
+      "shotId": "S188",
+      "beats": 5.28,
+      "holdBeats": 0,
+      "subtitleText": "problems that require finding the area under a curve. Once you gain enough familiarity with"
+    },
+    {
+      "shotId": "S189",
+      "beats": 4.56,
+      "holdBeats": 0,
+      "subtitleText": "computing derivatives, you'll be able to look at a situation like this one where you don't know"
+    },
+    {
+      "shotId": "S190",
+      "beats": 5.2,
+      "holdBeats": 0,
+      "subtitleText": "what a function is, but you do know that its derivative should be x squared, and from that,"
+    },
+    {
+      "shotId": "S191",
+      "beats": 4.88,
+      "holdBeats": 0,
+      "subtitleText": "reverse engineer what the function must be."
+    },
+    {
+      "shotId": "S192",
+      "beats": 3.44,
+      "holdBeats": 0,
+      "subtitleText": "And this back-and-forth between integrals and derivatives,"
+    },
+    {
+      "shotId": "S193",
+      "beats": 3.44,
+      "holdBeats": 0,
+      "subtitleText": "where the derivative of a function for the area under a graph"
+    },
+    {
+      "shotId": "S194",
+      "beats": 3.44,
+      "holdBeats": 0,
+      "subtitleText": "gives you back the function defining the graph itself,"
+    },
+    {
+      "shotId": "S195",
+      "beats": 3.2,
+      "holdBeats": 0,
+      "subtitleText": "is called the fundamental theorem of calculus."
+    },
+    {
+      "shotId": "S196",
+      "beats": 4.08,
+      "holdBeats": 0,
+      "subtitleText": "It ties together the two big ideas of integrals and derivatives,"
+    },
+    {
+      "shotId": "S197",
+      "beats": 6.81,
+      "holdBeats": 0,
+      "subtitleText": "and it shows how, in some sense, each one is an inverse of the other."
+    },
+    {
+      "shotId": "S198",
+      "beats": 2,
+      "holdBeats": 0,
+      "subtitleText": "All of this is only a high-level view,"
+    },
+    {
+      "shotId": "S199",
+      "beats": 3.36,
+      "holdBeats": 0,
+      "subtitleText": "just a peek at some of the core ideas that emerge in Calculus."
+    },
+    {
+      "shotId": "S200",
+      "beats": 4,
+      "holdBeats": 0,
+      "subtitleText": "And what follows in this series are the details for derivatives and integrals and more."
+    },
+    {
+      "shotId": "S201_gap",
+      "beats": 0.64,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "S201",
+      "beats": 4.08,
+      "holdBeats": 0,
+      "subtitleText": "At all points, I want you to feel that you could have invented Calculus yourself,"
+    },
+    {
+      "shotId": "S202_gap",
+      "beats": 0.56,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "S202",
+      "beats": 3.6,
+      "holdBeats": 0,
+      "subtitleText": "that if you drew the right pictures and played with each idea in just the right way,"
+    },
+    {
+      "shotId": "S203_gap",
+      "beats": 0.64,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "S203",
+      "beats": 2.96,
+      "holdBeats": 0,
+      "subtitleText": "these formulas and rules and constructs that are presented"
+    },
+    {
+      "shotId": "S204",
+      "beats": 3.36,
+      "holdBeats": 0,
+      "subtitleText": "could have just as easily popped out naturally from your own explorations."
+    },
+    {
+      "shotId": "S205_gap",
+      "beats": 2.44,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "S205",
+      "beats": 3.6,
+      "holdBeats": 0,
+      "subtitleText": "And before you go, it would feel wrong not to give the people who supported this series"
+    },
+    {
+      "shotId": "S206",
+      "beats": 4.72,
+      "holdBeats": 0,
+      "subtitleText": "on Patreon, a well-deserved thanks, both for their financial backing as well as for the"
+    },
+    {
+      "shotId": "S207",
+      "beats": 5.28,
+      "holdBeats": 0,
+      "subtitleText": "suggestions they gave while the series was being developed. You see, supporters got early access"
+    },
+    {
+      "shotId": "S208",
+      "beats": 4.08,
+      "holdBeats": 0,
+      "subtitleText": "to the videos as I made them, and they'll continue to get early access for future,"
+    },
+    {
+      "shotId": "S209",
+      "beats": 5.12,
+      "holdBeats": 0,
+      "subtitleText": "essence of type series. And as a thanks to the community, I keep ads off of new videos for"
+    },
+    {
+      "shotId": "S210",
+      "beats": 5.12,
+      "holdBeats": 0,
+      "subtitleText": "their first month. I'm still astounded that I can spend time working on videos like these,"
+    },
+    {
+      "shotId": "S211",
+      "beats": 3.04,
+      "holdBeats": 0,
+      "subtitleText": "and in a very direct way, you are the one to thank for that."
+    }
+  ]
+}

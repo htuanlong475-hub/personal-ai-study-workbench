@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HyperFrames Authentic Viewer</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      --bg: #090b0f;
+      --bar: rgba(16, 19, 26, 0.92);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #eef1f6;
+      --muted: #8b95a8;
+      --accent: #00c3ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    #viewport {
+      position: fixed; inset: 0 0 58px 0;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; background: radial-gradient(circle at 50% 45%, #141822 0%, #090b0f 78%);
+    }
+    #stageBox {
+      position: relative;
+      flex: none;
+      transform-origin: center center;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      background: #000;
+      overflow: hidden;
+    }
+    #filmFrame {
+      display: block;
+      width: 100%; height: 100%;
+      border: 0;
+      background: transparent;
+    }
+    #controls {
+      position: fixed; left: 0; right: 0; bottom: 0; height: 58px;
+      background: var(--bar);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      display: flex; align-items: center; gap: 12px;
+      padding: 0 18px;
+      z-index: 100;
+    }
+    .btn {
+      appearance: none; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06); color: var(--text);
+      border-radius: 7px; padding: 6px 12px; font-size: 13px; font-weight: 500;
+      cursor: pointer; white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.13); border-color: rgba(255, 255, 255, 0.25); }
+    .btn.primary { background: var(--accent); color: #051018; border-color: transparent; font-weight: 600; }
+    .btn.primary:hover { background: #33d0ff; }
+    #titleWrap {
+      display: flex; flex-direction: column; min-width: 150px; max-width: 260px;
+      overflow: hidden;
+    }
+    #filmTitle {
+      font-size: 13px; font-weight: 600; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    #filmMeta {
+      font-size: 11px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    #scrubber {
+      flex: 1; min-width: 120px; accent-color: var(--accent); cursor: pointer;
+    }
+    #timeReadout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; color: var(--text); min-width: 108px; text-align: right;
+    }
+    a.btn { text-decoration: none; }
+    #statusBanner {
+      position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+      background: rgba(16, 19, 26, 0.88); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px; font-size: 12px; color: var(--muted);
+      pointer-events: none; transition: opacity 0.3s ease; z-index: 90;
+    }
+    #statusBanner.hidden { opacity: 0; }
+  </style>
+</head>
+<body>
+  <div id="statusBanner">Loading authentic HyperFrames composition…</div>
+  <div id="viewport">
+    <div id="stageBox" style="width:1920px;height:1080px;">
+      <iframe id="filmFrame" title="HyperFrames Composition"></iframe>
+    </div>
+  </div>
+  <div id="controls">
+    <button id="playBtn" class="btn primary">Pause</button>
+    <button id="restartBtn" class="btn">Restart</button>
+    <div id="titleWrap">
+      <div id="filmTitle">HyperFrames Film</div>
+      <div id="filmMeta">detecting timeline…</div>
+    </div>
+    <input id="scrubber" type="range" min="0" max="10" step="0.01" value="0" />
+    <div id="timeReadout">0.00s / 0.00s</div>
+    <button id="muteBtn" class="btn" title="Unmute audio tracks if present">Muted</button>
+    <a id="rawLink" class="btn" href="#" target="_blank" rel="noopener">Raw HTML ↗</a>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const rawSrc = params.get("src") || "hyperframes-launches/inspector-launch/index.html";
+      // Prevent external origin injection
+      const safeSrc = rawSrc.replace(/^https?:\/\//i, "").replace(/^\/+/, "");
+      const customTitle = params.get("title") || safeSrc.split("/").slice(-2).join("/");
+
+      const frame = document.getElementById("filmFrame");
+      const stageBox = document.getElementById("stageBox");
+      const viewport = document.getElementById("viewport");
+      const playBtn = document.getElementById("playBtn");
+      const restartBtn = document.getElementById("restartBtn");
+      const scrubber = document.getElementById("scrubber");
+      const timeReadout = document.getElementById("timeReadout");
+      const filmTitle = document.getElementById("filmTitle");
+      const filmMeta = document.getElementById("filmMeta");
+      const muteBtn = document.getElementById("muteBtn");
+      const rawLink = document.getElementById("rawLink");
+      const statusBanner = document.getElementById("statusBanner");
+
+      filmTitle.textContent = customTitle;
+      rawLink.href = safeSrc;
+      frame.src = safeSrc;
+
+      let compW = 1920;
+      let compH = 1080;
+      let timelines = [];
+      let mainTl = null;
+      let duration = 10;
+      let isPlaying = true;
+      let isMuted = true;
+      let rafId = null;
+
+      function fitStage() {
+        const vw = viewport.clientWidth - 28;
+        const vh = viewport.clientHeight - 24;
+        const scale = Math.min(vw / compW, vh / compH, 1);
+        stageBox.style.width = compW + "px";
+        stageBox.style.height = compH + "px";
+        stageBox.style.transform = `scale(${scale.toFixed(4)})`;
+      }
+      window.addEventListener("resize", fitStage);
+      fitStage();
+
+      function detectDimensions(doc) {
+        const comp = doc.querySelector("[data-width][data-height]");
+        if (comp) {
+          const w = parseInt(comp.getAttribute("data-width"), 10);
+          const h = parseInt(comp.getAttribute("data-height"), 10);
+          if (w > 0 && h > 0) return [w, h];
+        }
+        const vp = doc.querySelector('meta[name="viewport"]');
+        if (vp) {
+          const c = vp.getAttribute("content") || "";
+          const wm = c.match(/width=(\d+)/);
+          const hm = c.match(/height=(\d+)/);
+          if (wm && hm) return [parseInt(wm[1], 10), parseInt(hm[1], 10)];
+        }
+        const bw = doc.body ? doc.body.scrollWidth : 0;
+        const bh = doc.body ? doc.body.scrollHeight : 0;
+        if (bw >= 300 && bh >= 300) return [bw, bh];
+        return [1920, 1080];
+      }
+
+      function syncClipsAndMedia(doc, t, playing, forceSeekMedia) {
+        doc.querySelectorAll(".clip[data-start]").forEach((el) => {
+          const s = parseFloat(el.getAttribute("data-start") || "0");
+          const d = parseFloat(el.getAttribute("data-duration") || "999999");
+          const active = t >= s && t < s + d;
+          if (!active) {
+            if (el.dataset.hfHidden !== "1") {
+              el.dataset.hfHidden = "1";
+              el.style.visibility = "hidden";
+            }
+          } else if (el.dataset.hfHidden === "1") {
+            delete el.dataset.hfHidden;
+            el.style.visibility = "";
+          }
+        });
+
+        doc.querySelectorAll("video[data-start], video.clip").forEach((vid) => {
+          const s = parseFloat(vid.getAttribute("data-start") || "0");
+          const d = parseFloat(vid.getAttribute("data-duration") || "999999");
+          const active = t >= s && t < s + d;
+          vid.muted = true;
+          if (active) {
+            const localT = Math.max(0, t - s);
+            if (forceSeekMedia || Math.abs(vid.currentTime - localT) > 0.25) {
+              try { vid.currentTime = localT; } catch {}
+            }
+            if (playing && vid.paused) vid.play().catch(() => {});
+            if (!playing && !vid.paused) vid.pause();
+          } else if (!vid.paused) {
+            vid.pause();
+          }
+        });
+
+        doc.querySelectorAll("audio[data-start]").forEach((aud) => {
+          const s = parseFloat(aud.getAttribute("data-start") || "0");
+          const d = parseFloat(aud.getAttribute("data-duration") || "999999");
+          const active = t >= s && t < s + d;
+          aud.muted = isMuted;
+          if (active && !isMuted) {
+            const localT = Math.max(0, t - s);
+            if (forceSeekMedia || Math.abs(aud.currentTime - localT) > 0.3) {
+              try { aud.currentTime = localT; } catch {}
+            }
+            if (playing && aud.paused) aud.play().catch(() => {});
+            if (!playing && !aud.paused) aud.pause();
+          } else if (!aud.paused) {
+            aud.pause();
+          }
+        });
+      }
+
+      function attachTimeline() {
+        const win = frame.contentWindow;
+        const doc = frame.contentDocument;
+        if (!win || !doc) return;
+
+        [compW, compH] = detectDimensions(doc);
+        fitStage();
+
+        const tlMap = win.__timelines || {};
+        const keys = Object.keys(tlMap);
+        timelines = keys.map((k) => tlMap[k]).filter(Boolean);
+        mainTl = timelines[0] || (win.gsap ? win.gsap.globalTimeline : null);
+
+        const attrDur = parseFloat(doc.querySelector("[data-duration]")?.getAttribute("data-duration") || "0");
+        duration = (mainTl && typeof mainTl.duration === "function" && mainTl.duration() > 0)
+          ? Math.max(mainTl.duration(), attrDur || 0)
+          : (attrDur || 10);
+
+        scrubber.max = duration.toFixed(2);
+        filmMeta.textContent = `${compW}×${compH} · ${keys.length ? "__timelines." + keys[0] : "autoplay"}`;
+        statusBanner.classList.add("hidden");
+
+        if (mainTl && typeof mainTl.play === "function") {
+          timelines.forEach((tl) => {
+            tl.repeat(-1);
+            tl.play(0);
+          });
+          isPlaying = true;
+          playBtn.textContent = "Pause";
+        } else {
+          filmMeta.textContent = `${compW}×${compH} · native CSS/Canvas`;
+          playBtn.disabled = true;
+          restartBtn.disabled = true;
+        }
+
+        function tick() {
+          if (mainTl && typeof mainTl.time === "function") {
+            const t = mainTl.time();
+            scrubber.value = t.toFixed(2);
+            timeReadout.textContent = `${t.toFixed(2)}s / ${duration.toFixed(2)}s`;
+            syncClipsAndMedia(doc, t, !mainTl.paused(), false);
+          }
+          rafId = requestAnimationFrame(tick);
+        }
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      let attached = false;
+      function tryAttach() {
+        if (attached) return;
+        const win = frame.contentWindow;
+        const doc = frame.contentDocument;
+        if (!win || !doc || doc.readyState === "loading") return;
+        const tlMap = win.__timelines || {};
+        if (Object.keys(tlMap).length > 0 || doc.readyState === "complete") {
+          attached = true;
+          attachTimeline();
+        }
+      }
+
+      const pollTimer = setInterval(() => {
+        tryAttach();
+        if (attached) clearInterval(pollTimer);
+      }, 80);
+
+      frame.addEventListener("load", () => {
+        setTimeout(() => {
+          tryAttach();
+          clearInterval(pollTimer);
+        }, 120);
+      });
+
+      playBtn.addEventListener("click", () => {
+        if (!mainTl) return;
+        const paused = mainTl.paused();
+        timelines.forEach((tl) => (paused ? tl.resume() : tl.pause()));
+        isPlaying = paused;
+        playBtn.textContent = isPlaying ? "Pause" : "Play";
+      });
+
+      restartBtn.addEventListener("click", () => {
+        if (!mainTl) return;
+        timelines.forEach((tl) => tl.play(0));
+        isPlaying = true;
+        playBtn.textContent = "Pause";
+        if (frame.contentDocument) syncClipsAndMedia(frame.contentDocument, 0, true, true);
+      });
+
+      scrubber.addEventListener("input", () => {
+        if (!mainTl) return;
+        const t = parseFloat(scrubber.value);
+        timelines.forEach((tl) => {
+          tl.pause();
+          tl.time(t);
+        });
+        isPlaying = false;
+        playBtn.textContent = "Play";
+        timeReadout.textContent = `${t.toFixed(2)}s / ${duration.toFixed(2)}s`;
+        if (frame.contentDocument) syncClipsAndMedia(frame.contentDocument, t, false, true);
+      });
+
+      muteBtn.addEventListener("click", () => {
+        isMuted = !isMuted;
+        muteBtn.textContent = isMuted ? "Muted" : "Audio On";
+        if (frame.contentDocument && mainTl) {
+          syncClipsAndMedia(frame.contentDocument, mainTl.time(), !mainTl.paused(), true);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

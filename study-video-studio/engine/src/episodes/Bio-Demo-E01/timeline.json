@@ -1,0 +1,218 @@
+{
+  "episodeId": "Bio-Demo-E01",
+  "title": "共翻译转运：边合成边入库的分泌起点",
+  "complexity": "L1",
+  "fps": 30,
+  "bpm": 120,
+  "timingMode": "gsv-estimate",
+  "voicePreset": "ruanmei",
+  "hasAudioTrack": false,
+  "totalBeats": 123,
+  "totalSec": 61.5,
+  "totalFrames": 1845,
+  "shots": [
+    {
+      "shotId": "S01",
+      "beats": 20,
+      "holdBeats": 1,
+      "carryOver": false,
+      "cam": "zoom-in",
+      "subtitleText": "糙面内质网是分泌蛋白与跨膜蛋白的合成起点，核糖体在这里边合成，边把肽链送入膜内。",
+      "ttsText": "糙面内质网是分泌蛋白与跨膜蛋白的合成起点，核糖体在这里边合成，边把肽链送入膜内。",
+      "emphasisWords": [
+        "糙面内质网",
+        "合成起点",
+        "边合成"
+      ],
+      "cues": [
+        {
+          "id": "focus",
+          "atWord": "合成起点",
+          "atRatio": 0.42
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-WHOOSH-01",
+          "atRatio": 0.0
+        },
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "focus",
+          "atRatio": 0.42
+        }
+      ]
+    },
+    {
+      "shotId": "S02",
+      "beats": 18,
+      "holdBeats": 1,
+      "carryOver": true,
+      "cam": "zoom-in",
+      "subtitleText": "新生肽链刚探出一小截，信号识别颗粒（简称 SRP）便立刻认出前端负责领路的信号肽，迎上来精准扣合。",
+      "ttsText": "新生肽链刚探出一小截，信号识别颗粒便立刻认出前端负责领路的信号肽，迎上来精准扣合。",
+      "emphasisWords": [
+        "信号识别颗粒",
+        "信号肽",
+        "精准扣合"
+      ],
+      "cues": [
+        {
+          "id": "beam",
+          "atWord": "认出",
+          "atRatio": 0.573
+        },
+        {
+          "id": "dock",
+          "atWord": "扣合",
+          "atRatio": 0.94
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "beam",
+          "atRatio": 0.573
+        },
+        {
+          "id": "SFX-SNAP-01",
+          "atCue": "dock",
+          "atRatio": 0.94
+        }
+      ]
+    },
+    {
+      "shotId": "S03",
+      "beats": 22,
+      "holdBeats": 1,
+      "carryOver": true,
+      "cam": "pan",
+      "subtitleText": "信号识别颗粒随即将整台核糖体转移停靠到内质网膜，三磷酸鸟苷（简称 GTP）水解供能，闭合的易位子（Sec61 通道）瞬间敞开。",
+      "ttsText": "信号识别颗粒随即将整台核糖体转移停靠到内质网膜，三磷酸鸟苷水解供能，闭合的易位子瞬间敞开。",
+      "emphasisWords": [
+        "转移停靠",
+        "三磷酸鸟苷",
+        "易位子",
+        "瞬间敞开"
+      ],
+      "cues": [
+        {
+          "id": "transfer",
+          "atWord": "转移",
+          "atRatio": 0.237
+        },
+        {
+          "id": "open",
+          "atWord": "敞开",
+          "atRatio": 0.928
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-SNAP-01",
+          "atCue": "transfer",
+          "atRatio": 0.237
+        },
+        {
+          "id": "SFX-EXPAND-01",
+          "atCue": "open",
+          "atRatio": 0.928
+        }
+      ]
+    },
+    {
+      "shotId": "S04",
+      "beats": 21,
+      "holdBeats": 1,
+      "carryOver": true,
+      "cam": "static",
+      "subtitleText": "暂停的翻译重新启动，延伸的肽链顺着通道高速涌入内质网腔，打头的信号肽随即被利落切去。",
+      "ttsText": "暂停的翻译重新启动，延伸的肽链顺着通道高速涌入内质网腔，打头的信号肽随即被利落切去。",
+      "emphasisWords": [
+        "高速涌入",
+        "信号肽",
+        "利落切去"
+      ],
+      "cues": [
+        {
+          "id": "stream",
+          "atWord": "涌入",
+          "atRatio": 0.512
+        },
+        {
+          "id": "cleave",
+          "atWord": "切去",
+          "atRatio": 0.949
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-FLOW-01",
+          "atCue": "stream",
+          "atRatio": 0.512
+        },
+        {
+          "id": "SFX-SPLIT-01",
+          "atCue": "cleave",
+          "atRatio": 0.949
+        }
+      ]
+    },
+    {
+      "shotId": "S05",
+      "beats": 22,
+      "holdBeats": 1,
+      "carryOver": true,
+      "cam": "zoom-out",
+      "subtitleText": "同一条信使 RNA（简称 mRNA）上还会依次挂上多台核糖体，把这套穿膜装配动作成倍复制展开，大幅提升合成效率。",
+      "ttsText": "同一条信使RNA上还会依次挂上多台核糖体，把这套穿膜装配动作成倍复制展开，大幅提升合成效率。",
+      "emphasisWords": [
+        "信使 RNA",
+        "多台核糖体",
+        "成倍复制"
+      ],
+      "cues": [
+        {
+          "id": "dup",
+          "atWord": "复制",
+          "atRatio": 0.698
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-SPLIT-01",
+          "atCue": "dup",
+          "atRatio": 0.698
+        }
+      ]
+    },
+    {
+      "shotId": "S06",
+      "beats": 20,
+      "holdBeats": 2,
+      "carryOver": true,
+      "cam": "zoom-out",
+      "subtitleText": "彻底滑入腔内的蛋白依序折叠打包，半途嵌进脂双层的则留作跨膜蛋白，分毫不差。",
+      "ttsText": "彻底滑入腔内的蛋白依序折叠打包，半途嵌进脂双层的则留作跨膜蛋白，分毫不差。",
+      "emphasisWords": [
+        "折叠打包",
+        "跨膜蛋白",
+        "分毫不差"
+      ],
+      "cues": [
+        {
+          "id": "bud",
+          "atWord": "打包",
+          "atRatio": 0.36
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "bud",
+          "atRatio": 0.36
+        }
+      ]
+    }
+  ]
+}

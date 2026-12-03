@@ -1,0 +1,96 @@
+{
+  "episodeId": "Math-Demo-E01",
+  "title": "双系统状态空间与误差之争：为什么 Block 5 六道题就判死了 TE",
+  "complexity": "L2",
+  "fps": 30,
+  "bpm": 120,
+  "timingMode": "gsv-estimate",
+  "hasAudioTrack": false,
+  "voicePreset": "ruanmei",
+  "totalBeats": 116,
+  "totalSec": 58.0,
+  "totalFrames": 1740,
+  "shots": [
+    {
+      "shotId": "S01",
+      "beats": 16,
+      "holdBeats": 1,
+      "subtitleText": "当屏幕光标突然偏转四十五度，人手很快就能调回来，但关掉光标的瞬间，手却回不到零点。",
+      "ttsText": "当屏幕光标突然偏转四十五度，人手很快就能调回来，但关掉光标的瞬间，手却回不到零点。",
+      "emphasisWords": ["偏转四十五度", "关掉光标", "回不到零点"],
+      "cues": [
+        { "id": "adapt", "atWord": "调回来", "atRatio": 0.42 },
+        { "id": "drop", "atWord": "关掉光标", "atRatio": 0.68 }
+      ]
+    },
+    {
+      "shotId": "S02",
+      "beats": 18,
+      "holdBeats": 1,
+      "subtitleText": "双系统状态空间模型把大脑拆成两股力量：记得牢却学得慢的小脑慢系统，和学得飞快却一撤就散的前额叶快系统。",
+      "ttsText": "双系统状态空间模型把大脑拆成两股力量，记得牢却学得慢的小脑慢系统，和学得飞快却一撤就散的前额叶快系统。",
+      "emphasisWords": ["小脑慢系统", "前额叶快系统"],
+      "cues": [
+        { "id": "slow", "atWord": "小脑慢系统", "atRatio": 0.48 },
+        { "id": "fast", "atWord": "前额叶快系统", "atRatio": 0.80 }
+      ]
+    },
+    {
+      "shotId": "S03",
+      "beats": 18,
+      "holdBeats": 1,
+      "subtitleText": "关键争论来了：小脑是靠感觉预测误差（简称 SPE）独立学习，还是和前额叶抢同一个任务总误差（简称 TE）？",
+      "ttsText": "关键争论来了，小脑是靠感觉预测误差独立学习，还是和前额叶抢同一个任务总误差？",
+      "emphasisWords": ["感觉预测误差", "任务总误差"],
+      "cues": [
+        { "id": "cancel", "atWord": "独立学习", "atRatio": 0.50 },
+        { "id": "lambda", "atWord": "任务总误差", "atRatio": 0.82 }
+      ]
+    },
+    {
+      "shotId": "S04",
+      "beats": 18,
+      "holdBeats": 1,
+      "subtitleText": "只看前九十题时，总误差竞争模型偷偷把小脑学习率放大三倍多，居然能完美冒充独立并行模型。",
+      "ttsText": "只看前九十题时，总误差竞争模型偷偷把小脑学习率放大三倍多，居然能完美冒充独立并行模型。",
+      "emphasisWords": ["放大三倍多", "完美冒充"],
+      "cues": [
+        { "id": "mimic", "atWord": "放大三倍多", "atRatio": 0.55 }
+      ]
+    },
+    {
+      "shotId": "S05",
+      "beats": 18,
+      "holdBeats": 1,
+      "subtitleText": "但一进入反向大反转的 B 相，被吹胖的学习率立刻在二次无反馈窗口过冲失真，六道题就一锤定音判出了胜负。",
+      "ttsText": "但一进入反向大反转的 B 相，被吹胖的学习率立刻在二次无反馈窗口过冲失真，六道题就一锤定音判出了胜负。",
+      "emphasisWords": ["反向大反转", "过冲失真", "一锤定音"],
+      "cues": [
+        { "id": "reverse", "atWord": "反向大反转", "atRatio": 0.30 },
+        { "id": "overshoot", "atWord": "过冲失真", "atRatio": 0.68 }
+      ]
+    },
+    {
+      "shotId": "S06",
+      "beats": 14,
+      "holdBeats": 1,
+      "subtitleText": "放进二维状态相平面看更直观：隐式与显式两个坐标沿着动力学流场螺旋切换，一步步锁定大脑内部的真实轨迹。",
+      "ttsText": "放进二维状态相平面看更直观，隐式与显式两个坐标沿着动力学流场螺旋切换，一步步锁定大脑内部的真实轨迹。",
+      "emphasisWords": ["二维状态相平面", "动力学流场"],
+      "cues": [
+        { "id": "flow", "atWord": "螺旋切换", "atRatio": 0.52 }
+      ]
+    },
+    {
+      "shotId": "S07",
+      "beats": 14,
+      "holdBeats": 2,
+      "subtitleText": "最后给拟合器装上厚尾分布减震，哪怕偶发手滑歪了五十度，也不会把整条双系统曲线生生拉歪。",
+      "ttsText": "最后给拟合器装上厚尾分布减震，哪怕偶发手滑歪了五十度，也不会把整条双系统曲线生生拉歪。",
+      "emphasisWords": ["厚尾分布减震", "歪了五十度"],
+      "cues": [
+        { "id": "outlier", "atWord": "歪了五十度", "atRatio": 0.54 }
+      ]
+    }
+  ]
+}

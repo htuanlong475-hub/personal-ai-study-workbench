@@ -1,0 +1,308 @@
+{
+  "episodeId": "Ch01-E07",
+  "title": "拿了第一还不算完：模型验证三道大体检",
+  "complexity": "L3",
+  "fps": 30,
+  "bpm": 120,
+  "timingMode": "local-gsv-ruanmei",
+  "hasAudioTrack": true,
+  "voicePreset": "ruanmei",
+  "totalBeats": 187,
+  "totalSec": 93.5,
+  "totalFrames": 2805,
+  "shots": [
+    {
+      "shotId": "S01",
+      "beats": 13,
+      "holdBeats": 1,
+      "subtitleText": "模型在比赛里拿了第一还不算过关，相信结论之前必须先做三道硬核体检。",
+      "ttsText": "模型在比赛里拿了第一还不算过关，相信结论之前必须先做三道硬核体检。",
+      "emphasisWords": [
+        "拿了第一",
+        "三道硬核体检"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "拿了第一",
+          "atRatio": 0.181
+        },
+        {
+          "id": "c2",
+          "atWord": "三道硬核体检",
+          "atRatio": 0.779
+        }
+      ]
+    },
+    {
+      "shotId": "S02",
+      "beats": 15,
+      "holdBeats": 1,
+      "subtitleText": "第一关叫参数恢复，我们先设定一组已知真参数造出虚拟假人，再藏起真值反推。",
+      "ttsText": "第一关叫参数恢复，我们先设定一组已知真参数造出虚拟假人，再藏起真值反推。",
+      "emphasisWords": [
+        "参数恢复",
+        "虚拟假人"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "参数恢复",
+          "atRatio": 0.108
+        },
+        {
+          "id": "c2",
+          "atWord": "虚拟假人",
+          "atRatio": 0.617
+        }
+      ]
+    },
+    {
+      "shotId": "S03",
+      "beats": 13,
+      "holdBeats": 1,
+      "subtitleText": "如果拟合器推不回原来的真参数，说明这把尺子不准，单参数不可信。",
+      "ttsText": "如果拟合器推不回原来的真参数，说明这把尺子不准，单参数不可信。",
+      "emphasisWords": [
+        "尺子不准",
+        "不可信"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "尺子不准",
+          "atRatio": 0.601
+        },
+        {
+          "id": "c2",
+          "atWord": "不可信",
+          "atRatio": 0.859
+        }
+      ]
+    },
+    {
+      "shotId": "S04",
+      "beats": 15,
+      "holdBeats": 1,
+      "subtitleText": "第二关叫模型恢复，让每个候选模型各造一批假人，拿去考一遍完整比较流程。",
+      "ttsText": "第二关叫模型恢复，让每个候选模型各造一批假人，拿去考一遍完整比较流程。",
+      "emphasisWords": [
+        "模型恢复",
+        "比较流程"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "模型恢复",
+          "atRatio": 0.111
+        },
+        {
+          "id": "c2",
+          "atWord": "比较流程",
+          "atRatio": 0.804
+        }
+      ]
+    },
+    {
+      "shotId": "S05",
+      "beats": 13,
+      "holdBeats": 1,
+      "subtitleText": "这关专门查裁判有没有黑哨，确保流程不会系统性偏心判复杂模型赢。",
+      "ttsText": "这关专门查裁判有没有黑哨，确保流程不会系统性偏心判复杂模型赢。",
+      "emphasisWords": [
+        "裁判",
+        "不会系统性偏心"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "裁判",
+          "atRatio": 0.151
+        },
+        {
+          "id": "c2",
+          "atWord": "不会系统性偏心",
+          "atRatio": 0.49
+        }
+      ]
+    },
+    {
+      "shotId": "S06",
+      "beats": 14,
+      "holdBeats": 1,
+      "subtitleText": "第三关叫后验预测检验（简称 PPC），用最优参数重画曲线，查买家秀像不像真人。",
+      "ttsText": "第三关叫后验预测检验，用最优参数重画曲线，查买家秀像不像真人。",
+      "emphasisWords": [
+        "后验预测检验",
+        "像不像真人"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "后验预测检验",
+          "atRatio": 0.133
+        },
+        {
+          "id": "c2",
+          "atWord": "像不像真人",
+          "atRatio": 0.789
+        }
+      ]
+    },
+    {
+      "shotId": "S07",
+      "beats": 15,
+      "holdBeats": 1,
+      "subtitleText": "如果发现反转初段系统性慢了半拍，别藏着，局部残差正是改进模型的起点。",
+      "ttsText": "如果发现反转初段系统性慢了半拍，别藏着，局部残差正是改进模型的起点。",
+      "emphasisWords": [
+        "局部残差",
+        "改进模型"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "局部残差",
+          "atRatio": 0.585
+        },
+        {
+          "id": "c2",
+          "atWord": "改进模型",
+          "atRatio": 0.758
+        }
+      ]
+    },
+    {
+      "shotId": "S08",
+      "beats": 15,
+      "holdBeats": 1,
+      "subtitleText": "双系统里还有个常见陷阱，慢系统的保留率与学习率常常互相打掩护形成耦合。",
+      "ttsText": "双系统里还有个常见陷阱，慢系统的保留率与学习率常常互相打掩护形成耦合。",
+      "emphasisWords": [
+        "打掩护",
+        "耦合"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "打掩护",
+          "atRatio": 0.749
+        },
+        {
+          "id": "c2",
+          "atWord": "耦合",
+          "atRatio": 0.892
+        }
+      ]
+    },
+    {
+      "shotId": "S09",
+      "beats": 14,
+      "holdBeats": 1,
+      "subtitleText": "只要学得快慢和忘得快慢比值差不多，好多组参数就能拼出几乎一样的稳态高度。",
+      "ttsText": "只要学得快慢和忘得快慢比值差不多，好多组参数就能拼出几乎一样的稳态高度。",
+      "emphasisWords": [
+        "比值差不多",
+        "稳态高度"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "比值差不多",
+          "atRatio": 0.285
+        },
+        {
+          "id": "c2",
+          "atWord": "稳态高度",
+          "atRatio": 0.804
+        }
+      ]
+    },
+    {
+      "shotId": "S10",
+      "beats": 15,
+      "holdBeats": 1,
+      "subtitleText": "聪明解法是不硬拆打架的单参数，改用恢复极稳的复合隐式后效指标做个体分析。",
+      "ttsText": "聪明解法是不硬拆打架的单参数，改用恢复极稳的复合隐式后效指标做个体分析。",
+      "emphasisWords": [
+        "复合隐式后效"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "复合隐式后效",
+          "atRatio": 0.597
+        }
+      ]
+    },
+    {
+      "shotId": "S11",
+      "beats": 16,
+      "holdBeats": 1,
+      "subtitleText": "单人一百二十题噪声很大，把上千人汇在一起做群体复现，随机噪声就会互相抵消。",
+      "ttsText": "单人一百二十题噪声很大，把上千人汇在一起做群体复现，随机噪声就会互相抵消。",
+      "emphasisWords": [
+        "群体复现",
+        "互相抵消"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "群体复现",
+          "atRatio": 0.554
+        },
+        {
+          "id": "c2",
+          "atWord": "互相抵消",
+          "atRatio": 0.856
+        }
+      ]
+    },
+    {
+      "shotId": "S12",
+      "beats": 15,
+      "holdBeats": 1,
+      "subtitleText": "把三道体检全部过关并且如实报告残差，才能让整套计算建模研究经得起推敲。",
+      "ttsText": "把三道体检全部过关并且如实报告残差，才能让整套计算建模研究经得起推敲。",
+      "emphasisWords": [
+        "三道体检",
+        "经得起推敲"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "三道体检",
+          "atRatio": 0.031
+        },
+        {
+          "id": "c2",
+          "atWord": "经得起推敲",
+          "atRatio": 0.797
+        }
+      ]
+    },
+    {
+      "shotId": "S13",
+      "beats": 14,
+      "holdBeats": 2,
+      "subtitleText": "最后务必守住边界：群体证据支持某个机制，绝不等于每个人都百分百如此。",
+      "ttsText": "最后务必守住边界，群体证据支持某个机制，绝不等于每个人都百分百如此。",
+      "emphasisWords": [
+        "群体证据",
+        "绝不等于每个人"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "群体证据",
+          "atRatio": 0.241
+        },
+        {
+          "id": "c2",
+          "atWord": "绝不等于每个人",
+          "atRatio": 0.576
+        }
+      ]
+    }
+  ]
+}

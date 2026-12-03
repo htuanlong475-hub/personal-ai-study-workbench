@@ -1,0 +1,314 @@
+{
+  "episodeId": "Ch01-E06",
+  "title": "找最不吃惊的参数：厚尾似然与复杂度门票",
+  "complexity": "L3",
+  "fps": 30,
+  "bpm": 120,
+  "timingMode": "local-gsv-ruanmei",
+  "hasAudioTrack": true,
+  "voicePreset": "ruanmei",
+  "totalBeats": 182,
+  "totalSec": 91.0,
+  "totalFrames": 2730,
+  "shots": [
+    {
+      "shotId": "S01",
+      "beats": 13,
+      "holdBeats": 1,
+      "subtitleText": "拿到真人的一百二十题行为曲线后，电脑怎么倒推出大脑里看不见的旋钮刻度？",
+      "ttsText": "拿到真人的一百二十题行为曲线后，电脑怎么倒推出大脑里看不见的旋钮刻度？",
+      "emphasisWords": [
+        "倒推出",
+        "旋钮刻度"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "倒推出",
+          "atRatio": 0.523
+        },
+        {
+          "id": "c2",
+          "atWord": "旋钮刻度",
+          "atRatio": 0.8
+        }
+      ]
+    },
+    {
+      "shotId": "S02",
+      "beats": 14,
+      "holdBeats": 1,
+      "subtitleText": "第一步先猜一组参数算出预测曲线，再算模型看到真实数据时的总吃惊度（简称 NLL）。",
+      "ttsText": "第一步先猜一组参数算出预测曲线，再算模型看到真实数据时的总吃惊度。",
+      "emphasisWords": [
+        "预测曲线",
+        "总吃惊度"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "预测曲线",
+          "atRatio": 0.344
+        },
+        {
+          "id": "c2",
+          "atWord": "总吃惊度",
+          "atRatio": 0.806
+        }
+      ]
+    },
+    {
+      "shotId": "S03",
+      "beats": 13,
+      "holdBeats": 1,
+      "subtitleText": "优化器不断微调参数把总吃惊度压到最低，这就是极大似然估计（简称 MLE）。",
+      "ttsText": "优化器不断微调参数把总吃惊度压到最低，这就是极大似然估计。",
+      "emphasisWords": [
+        "极大似然估计",
+        "压到最低"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "极大似然估计",
+          "atRatio": 0.739
+        },
+        {
+          "id": "c2",
+          "atWord": "压到最低",
+          "atRatio": 0.504
+        }
+      ]
+    },
+    {
+      "shotId": "S04",
+      "beats": 15,
+      "holdBeats": 1,
+      "subtitleText": "可真人做实验难免手滑歪了五十度，普通正态分布按平方重罚会直接拽歪全局。",
+      "ttsText": "可真人做实验难免手滑歪了五十度，普通正态分布按平方重罚会直接拽歪全局。",
+      "emphasisWords": [
+        "手滑歪了五十度",
+        "拽歪全局"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "手滑歪了五十度",
+          "atRatio": 0.219
+        },
+        {
+          "id": "c2",
+          "atWord": "拽歪全局",
+          "atRatio": 0.827
+        }
+      ]
+    },
+    {
+      "shotId": "S05",
+      "beats": 15,
+      "holdBeats": 1,
+      "subtitleText": "换成厚尾分布就像装上减震器，正常小误差精准贴合，离谱毛刺自动降权。",
+      "ttsText": "换成厚尾分布就像装上减震器，正常小误差精准贴合，离谱毛刺自动降权。",
+      "emphasisWords": [
+        "厚尾分布",
+        "自动降权"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "厚尾分布",
+          "atRatio": 0.064
+        },
+        {
+          "id": "c2",
+          "atWord": "自动降权",
+          "atRatio": 0.817
+        }
+      ]
+    },
+    {
+      "shotId": "S06",
+      "beats": 14,
+      "holdBeats": 1,
+      "subtitleText": "但厚尾减震不等于数据清洗，抢跑或发呆等坏试次依然要先做掩码质检。",
+      "ttsText": "但厚尾减震不等于数据清洗，抢跑或发呆等坏试次依然要先做掩码质检。",
+      "emphasisWords": [
+        "不等于数据清洗",
+        "掩码质检"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "不等于数据清洗",
+          "atRatio": 0.163
+        },
+        {
+          "id": "c2",
+          "atWord": "掩码质检",
+          "atRatio": 0.827
+        }
+      ]
+    },
+    {
+      "shotId": "S07",
+      "beats": 13,
+      "holdBeats": 1,
+      "subtitleText": "比较不同模型时还不能只比吃惊度，因为旋钮越多越容易靠死记硬背作弊。",
+      "ttsText": "比较不同模型时还不能只比吃惊度，因为旋钮越多越容易靠死记硬背作弊。",
+      "emphasisWords": [
+        "旋钮越多",
+        "死记硬背"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "旋钮越多",
+          "atRatio": 0.509
+        },
+        {
+          "id": "c2",
+          "atWord": "死记硬背",
+          "atRatio": 0.771
+        }
+      ]
+    },
+    {
+      "shotId": "S08",
+      "beats": 13,
+      "holdBeats": 1,
+      "subtitleText": "于是人们按自由参数个数收复杂度门票费，这就是常用的两条信息准则。",
+      "ttsText": "于是人们按自由参数个数收复杂度门票费，这就是常用的两条信息准则。",
+      "emphasisWords": [
+        "复杂度门票费",
+        "信息准则"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "复杂度门票费",
+          "atRatio": 0.376
+        },
+        {
+          "id": "c2",
+          "atWord": "信息准则",
+          "atRatio": 0.843
+        }
+      ]
+    },
+    {
+      "shotId": "S09",
+      "beats": 15,
+      "holdBeats": 1,
+      "subtitleText": "同样多加一个参数，贝叶斯信息准则收的门票贵得多，因此它更偏爱简洁模型。",
+      "ttsText": "同样多加一个参数，贝叶斯信息准则收的门票贵得多，因此它更偏爱简洁模型。",
+      "emphasisWords": [
+        "贵得多",
+        "偏爱简洁"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "贵得多",
+          "atRatio": 0.54
+        },
+        {
+          "id": "c2",
+          "atWord": "偏爱简洁",
+          "atRatio": 0.757
+        }
+      ]
+    },
+    {
+      "shotId": "S10",
+      "beats": 14,
+      "holdBeats": 1,
+      "subtitleText": "而且所有模型必须锁在同一份考卷上打分，连简单模型也要补齐基础反应时项。",
+      "ttsText": "而且所有模型必须锁在同一份考卷上打分，连简单模型也要补齐基础反应时项。",
+      "emphasisWords": [
+        "同一份考卷",
+        "反应时项"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "同一份考卷",
+          "atRatio": 0.28
+        },
+        {
+          "id": "c2",
+          "atWord": "反应时项",
+          "atRatio": 0.84
+        }
+      ]
+    },
+    {
+      "shotId": "S11",
+      "beats": 14,
+      "holdBeats": 1,
+      "subtitleText": "如果把全人群分数直接相加，少数几个极端怪人就可能绑架整支队伍的结论。",
+      "ttsText": "如果把全人群分数直接相加，少数几个极端怪人就可能绑架整支队伍的结论。",
+      "emphasisWords": [
+        "极端怪人",
+        "绑架"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "极端怪人",
+          "atRatio": 0.44
+        },
+        {
+          "id": "c2",
+          "atWord": "绑架",
+          "atRatio": 0.648
+        }
+      ]
+    },
+    {
+      "shotId": "S12",
+      "beats": 13,
+      "holdBeats": 1,
+      "subtitleText": "所以群体裁决优先用保护超越概率（简称 PXP），既尊重个体差异又稳健投票。",
+      "ttsText": "所以群体裁决优先用保护超越概率，既尊重个体差异又稳健投票。",
+      "emphasisWords": [
+        "保护超越概率",
+        "个体差异"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "保护超越概率",
+          "atRatio": 0.298
+        },
+        {
+          "id": "c2",
+          "atWord": "个体差异",
+          "atRatio": 0.604
+        }
+      ]
+    },
+    {
+      "shotId": "S13",
+      "beats": 16,
+      "holdBeats": 2,
+      "subtitleText": "先清洗再稳健拟合，接着同卷扣费投票，才能公正选出真正胜出的候选模型。",
+      "ttsText": "先清洗再稳健拟合，接着同卷扣费投票，才能公正选出真正胜出的候选模型。",
+      "emphasisWords": [
+        "同卷扣费",
+        "胜出"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "同卷扣费",
+          "atRatio": 0.337
+        },
+        {
+          "id": "c2",
+          "atWord": "胜出",
+          "atRatio": 0.756
+        }
+      ]
+    }
+  ]
+}

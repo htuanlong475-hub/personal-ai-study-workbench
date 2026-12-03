@@ -1,0 +1,82 @@
+{
+  "episodeId": "Psych-Demo-E01",
+  "title": "盲视与视觉双通路：为什么看见和意识到看见可以分离",
+  "complexity": "L1",
+  "fps": 30,
+  "bpm": 120,
+  "timingMode": "gsv-estimate",
+  "hasAudioTrack": false,
+  "voicePreset": "ruanmei",
+  "totalBeats": 110,
+  "totalSec": 55.0,
+  "totalFrames": 1650,
+  "shots": [
+    {
+      "shotId": "S01",
+      "beats": 18,
+      "holdBeats": 1,
+      "subtitleText": "双侧初级视觉皮层（简称 V1）受损的患者眼前一片漆黑，却能扔掉盲杖，在摆满障碍物的走廊里流畅绕行。",
+      "ttsText": "双侧初级视觉皮层受损的患者眼前一片漆黑，却能扔掉盲杖，在摆满障碍物的走廊里流畅绕行。",
+      "emphasisWords": ["初级视觉皮层", "一片漆黑", "流畅绕行"],
+      "cues": [
+        { "id": "walk", "atWord": "流畅绕行", "atRatio": 0.72 }
+      ]
+    },
+    {
+      "shotId": "S02",
+      "beats": 16,
+      "holdBeats": 1,
+      "subtitleText": "实验室测试更令人震撼：他们自称什么都没看见，却能以将近九成的准确率猜中光点运动方向。",
+      "ttsText": "实验室测试更令人震撼，他们自称什么都没看见，却能以将近九成的准确率猜中光点运动方向。",
+      "emphasisWords": ["什么都没看见", "将近九成"],
+      "cues": [
+        { "id": "bars", "atWord": "将近九成", "atRatio": 0.65 }
+      ]
+    },
+    {
+      "shotId": "S03",
+      "beats": 18,
+      "holdBeats": 1,
+      "subtitleText": "秘密藏在大脑的视觉双通路里：通往初级视皮层的高清意识主干道彻底断裂，主观画面随之熄灭。",
+      "ttsText": "秘密藏在大脑的视觉双通路里，通往初级视皮层的高清意识主干道彻底断裂，主观画面随之熄灭。",
+      "emphasisWords": ["高清意识主干道", "彻底断裂"],
+      "cues": [
+        { "id": "break", "atWord": "彻底断裂", "atRatio": 0.64 }
+      ]
+    },
+    {
+      "shotId": "S04",
+      "beats": 20,
+      "holdBeats": 1,
+      "subtitleText": "但古老的皮层下旁路依然完好，信号绕过受损区，经上丘（简称 SC）和丘脑枕直达运动视区与杏仁核。",
+      "ttsText": "但古老的皮层下旁路依然完好，信号绕过受损区，经上丘和丘脑枕直达运动视区与杏仁核。",
+      "emphasisWords": ["皮层下旁路", "上丘", "丘脑枕", "杏仁核"],
+      "cues": [
+        { "id": "bypass", "atWord": "绕过受损区", "atRatio": 0.42 },
+        { "id": "amyg", "atWord": "杏仁核", "atRatio": 0.80 }
+      ]
+    },
+    {
+      "shotId": "S05",
+      "beats": 18,
+      "holdBeats": 1,
+      "subtitleText": "因此盲视成了现实版的哲学僵尸：极其精密的视觉空间与情绪计算，完全可以脱离主观体验独立运转。",
+      "ttsText": "因此盲视成了现实版的哲学僵尸，极其精密的视觉空间与情绪计算，完全可以脱离主观体验独立运转。",
+      "emphasisWords": ["哲学僵尸", "脱离主观体验"],
+      "cues": [
+        { "id": "split", "atWord": "脱离主观体验", "atRatio": 0.62 }
+      ]
+    },
+    {
+      "shotId": "S06",
+      "beats": 20,
+      "holdBeats": 2,
+      "subtitleText": "这也迫使意识科学划清两条边界：负责广播汇报的通达意识，与纯粹内在感受的现象意识本就不是同一回事。",
+      "ttsText": "这也迫使意识科学划清两条边界，负责广播汇报的通达意识，与纯粹内在感受的现象意识本就不是同一回事。",
+      "emphasisWords": ["通达意识", "现象意识"],
+      "cues": [
+        { "id": "compare", "atWord": "现象意识", "atRatio": 0.64 }
+      ]
+    }
+  ]
+}

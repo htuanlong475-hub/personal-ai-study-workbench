@@ -1,0 +1,34 @@
+{
+  "studio": "study-video-studio",
+  "pack": "bio",
+  "specVersion": "3.0",
+  "episodes": {
+    "Ch10-E01": {
+      "chapter": "Ch10",
+      "title": "核糖体：没有膜包裹的蛋白质合成工厂",
+      "rod1": "done",
+      "rod2": "done",
+      "tsc": "pass",
+      "validate": "pass",
+      "contactSheet": "pass"
+    },
+    "Ch10-E02": {
+      "chapter": "Ch10",
+      "title": "核糖体如何沿着 mRNA 一步步拼出多肽链？",
+      "rod1": "done",
+      "rod2": "done",
+      "tsc": "pass",
+      "validate": "pass",
+      "contactSheet": "pass"
+    },
+    "Ch10-E03": {
+      "chapter": "Ch10",
+      "title": "谁在真正催化肽键？核糖体的核酶本质与 RNA 世界",
+      "rod1": "done",
+      "rod2": "done",
+      "tsc": "pass",
+      "validate": "pass",
+      "contactSheet": "pass"
+    }
+  }
+}

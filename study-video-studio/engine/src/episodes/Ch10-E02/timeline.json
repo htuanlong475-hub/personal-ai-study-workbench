@@ -1,0 +1,616 @@
+{
+  "episodeId": "Ch10-E02",
+  "title": "核糖体如何沿着 mRNA 一步步拼出多肽链？",
+  "complexity": "L3",
+  "fps": 30,
+  "bpm": 120,
+  "timingMode": "local-gsv-ruanmei",
+  "voicePreset": "ruanmei",
+  "hasAudioTrack": true,
+  "totalBeats": 330,
+  "totalSec": 165.0,
+  "totalFrames": 4950,
+  "shots": [
+    {
+      "shotId": "S01",
+      "beats": 19,
+      "holdBeats": 1,
+      "carryOver": false,
+      "cam": "pan",
+      "subtitleText": "在细胞质里，核糖体沿着 mRNA 从 5'→3' 方向逐格推进，把遗传密码一步步拼成多肽链。",
+      "ttsText": "在细胞质里，核糖体沿着mRNA从五撇向三撇方向逐格推进，把遗传密码一步步拼成多肽链。",
+      "emphasisWords": [
+        "mRNA",
+        "5'→3'",
+        "多肽链"
+      ],
+      "cues": [
+        {
+          "id": "mrna",
+          "atWord": "mRNA",
+          "atRatio": 0.24
+        },
+        {
+          "id": "dir",
+          "atWord": "五撇向三撇",
+          "atRatio": 0.368
+        },
+        {
+          "id": "chain",
+          "atWord": "多肽链",
+          "atRatio": 0.889
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-WHOOSH-01",
+          "atRatio": 0.0
+        },
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "dir",
+          "atRatio": 0.368
+        }
+      ]
+    },
+    {
+      "shotId": "S02",
+      "beats": 30,
+      "holdBeats": 1,
+      "carryOver": true,
+      "cam": "zoom-in",
+      "subtitleText": "以原核细胞为例，肽链起始时，30S 小亚基先携起始因子 IF3 与 IF1，靠 16S rRNA 认准 mRNA 的 SD 序列结合。",
+      "ttsText": "以原核细胞为例，肽链起始时，30S小亚基先携起始因子IF3与IF1，靠16S rRNA认准mRNA的SD序列结合。",
+      "emphasisWords": [
+        "30S 小亚基",
+        "IF3",
+        "IF1",
+        "SD 序列"
+      ],
+      "cues": [
+        {
+          "id": "ssu",
+          "atWord": "30S小亚基",
+          "atRatio": 0.214
+        },
+        {
+          "id": "if31",
+          "atWord": "IF3",
+          "atRatio": 0.441
+        },
+        {
+          "id": "sd",
+          "atWord": "SD序列",
+          "atRatio": 0.862
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-SNAP-01",
+          "atCue": "sd",
+          "atRatio": 0.862
+        }
+      ]
+    },
+    {
+      "shotId": "S03",
+      "beats": 24,
+      "holdBeats": 1,
+      "carryOver": true,
+      "cam": "static",
+      "subtitleText": "此时 IF3 像门栓般挡住大亚基，IF2 则携 GTP 把首个 fMet-tRNA 直接送进 P 位点，配对起始密码子 AUG。",
+      "ttsText": "此时IF3像门栓般挡住大亚基，IF2则携GTP把首个fMet tRNA直接送进P位点，配对起始密码子AUG。",
+      "emphasisWords": [
+        "IF3",
+        "IF2",
+        "fMet-tRNA",
+        "P 位点",
+        "AUG"
+      ],
+      "cues": [
+        {
+          "id": "gate",
+          "atWord": "IF3",
+          "atRatio": 0.039
+        },
+        {
+          "id": "if2",
+          "atWord": "IF2",
+          "atRatio": 0.255
+        },
+        {
+          "id": "fmet",
+          "atWord": "fMet tRNA",
+          "atRatio": 0.458
+        },
+        {
+          "id": "siteP",
+          "atWord": "P位点",
+          "atRatio": 0.699
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "gate",
+          "atRatio": 0.039
+        },
+        {
+          "id": "SFX-SNAP-01",
+          "atCue": "siteP",
+          "atRatio": 0.699
+        }
+      ]
+    },
+    {
+      "shotId": "S04",
+      "beats": 29,
+      "holdBeats": 1,
+      "carryOver": true,
+      "cam": "static",
+      "subtitleText": "就位后 IF3 率先释放，50S 大亚基随即扣合，伴随 GTP 水解与 IF1、IF2 全解离，70S 起始复合物开机。",
+      "ttsText": "就位后IF3率先释放，50S大亚基随即扣合，伴随GTP水解与IF1、IF2全解离，70S起始复合物开机。",
+      "emphasisWords": [
+        "IF3",
+        "50S 大亚基",
+        "GTP 水解",
+        "70S 起始复合物"
+      ],
+      "cues": [
+        {
+          "id": "rel3",
+          "atWord": "IF3",
+          "atRatio": 0.062
+        },
+        {
+          "id": "lsu",
+          "atWord": "50S大亚基",
+          "atRatio": 0.2
+        },
+        {
+          "id": "gtp",
+          "atWord": "GTP水解",
+          "atRatio": 0.445
+        },
+        {
+          "id": "complex",
+          "atWord": "70S起始复合物",
+          "atRatio": 0.771
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-SNAP-01",
+          "atCue": "lsu",
+          "atRatio": 0.2
+        },
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "complex",
+          "atRatio": 0.771
+        }
+      ]
+    },
+    {
+      "shotId": "S05",
+      "beats": 20,
+      "holdBeats": 1,
+      "carryOver": true,
+      "cam": "static",
+      "subtitleText": "接着延伸进入四步循环。第一步进位，延伸因子 EF-Tu 耗 GTP 把新氨酰-tRNA 送入空着的 A 位点。",
+      "ttsText": "接着延伸进入四步循环。第一步进位，延伸因子EF Tu耗GTP把新氨酰tRNA送入空着的A位点。",
+      "emphasisWords": [
+        "进位",
+        "EF-Tu",
+        "GTP",
+        "A 位点"
+      ],
+      "cues": [
+        {
+          "id": "step1",
+          "atWord": "进位",
+          "atRatio": 0.292
+        },
+        {
+          "id": "eftu",
+          "atWord": "EF Tu",
+          "atRatio": 0.432
+        },
+        {
+          "id": "siteA",
+          "atWord": "A位点",
+          "atRatio": 0.905
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-SNAP-01",
+          "atCue": "siteA",
+          "atRatio": 0.905
+        }
+      ]
+    },
+    {
+      "shotId": "S06",
+      "beats": 18,
+      "holdBeats": 1,
+      "carryOver": true,
+      "cam": "static",
+      "subtitleText": "第二步成键，大亚基肽酰转移酶将 P 位点肽链移到 A 位点氨基酸上，结成新肽键。",
+      "ttsText": "第二步成键，大亚基肽酰转移酶将P位点肽链移到A位点氨基酸上，结成新肽键。",
+      "emphasisWords": [
+        "成键",
+        "肽酰转移酶",
+        "P 位点",
+        "A 位点",
+        "新肽键"
+      ],
+      "cues": [
+        {
+          "id": "step2",
+          "atWord": "成键",
+          "atRatio": 0.076
+        },
+        {
+          "id": "ptase",
+          "atWord": "肽酰转移酶",
+          "atRatio": 0.209
+        },
+        {
+          "id": "bond",
+          "atWord": "新肽键",
+          "atRatio": 0.841
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "bond",
+          "atRatio": 0.841
+        }
+      ]
+    },
+    {
+      "shotId": "S07",
+      "beats": 21,
+      "holdBeats": 1,
+      "carryOver": true,
+      "cam": "pan",
+      "subtitleText": "第三步转位，延伸因子 EF-G 水解 GTP，推着核糖体沿 mRNA 从 5'→3' 精确前进 3 个核苷酸。",
+      "ttsText": "第三步转位，延伸因子EF G水解GTP，推着核糖体沿mRNA从五撇向三撇精确前进3个核苷酸。",
+      "emphasisWords": [
+        "转位",
+        "EF-G",
+        "5'→3'",
+        "3 个核苷酸"
+      ],
+      "cues": [
+        {
+          "id": "step3",
+          "atWord": "转位",
+          "atRatio": 0.063
+        },
+        {
+          "id": "efg",
+          "atWord": "EF G",
+          "atRatio": 0.193
+        },
+        {
+          "id": "move3",
+          "atWord": "3个核苷酸",
+          "atRatio": 0.868
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-FLOW-01",
+          "atCue": "efg",
+          "atRatio": 0.193
+        },
+        {
+          "id": "SFX-SNAP-01",
+          "atCue": "move3",
+          "atRatio": 0.868
+        }
+      ]
+    },
+    {
+      "shotId": "S08",
+      "beats": 24,
+      "holdBeats": 1,
+      "carryOver": true,
+      "cam": "static",
+      "subtitleText": "第四步释放，原先 P 位点的空 tRNA 移至 E 位点脱离，新肽酰-tRNA 稳居 P 位点，A 位点再度空出。",
+      "ttsText": "第四步释放，原先P位点的空tRNA移至E位点脱离，新肽酰tRNA稳居P位点，A位点再度空出。",
+      "emphasisWords": [
+        "释放",
+        "E 位点",
+        "P 位点",
+        "A 位点"
+      ],
+      "cues": [
+        {
+          "id": "step4",
+          "atWord": "释放",
+          "atRatio": 0.062
+        },
+        {
+          "id": "siteE",
+          "atWord": "E位点",
+          "atRatio": 0.398
+        },
+        {
+          "id": "siteP",
+          "atWord": "稳居P位点",
+          "atRatio": 0.691
+        },
+        {
+          "id": "siteA",
+          "atWord": "A位点",
+          "atRatio": 0.818
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-WHOOSH-01",
+          "atCue": "siteE",
+          "atRatio": 0.398
+        }
+      ]
+    },
+    {
+      "shotId": "S09",
+      "beats": 26,
+      "holdBeats": 1,
+      "carryOver": false,
+      "cam": "static",
+      "subtitleText": "记住分工：EF-Tu 管进位、EF-G 管转位，各耗一分子 GTP；成键能量则来自氨酰-tRNA 的高能酯键。",
+      "ttsText": "记住分工：EF Tu管进位、EF G管转位，各耗一分子GTP；成键能量则来自氨酰tRNA的高能酯键。",
+      "emphasisWords": [
+        "EF-Tu",
+        "EF-G",
+        "GTP",
+        "高能酯键"
+      ],
+      "cues": [
+        {
+          "id": "eftu",
+          "atWord": "EF Tu",
+          "atRatio": 0.077
+        },
+        {
+          "id": "efg",
+          "atWord": "EF G",
+          "atRatio": 0.259
+        },
+        {
+          "id": "ester",
+          "atWord": "高能酯键",
+          "atRatio": 0.88
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "eftu",
+          "atRatio": 0.077
+        },
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "efg",
+          "atRatio": 0.259
+        },
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "ester",
+          "atRatio": 0.88
+        }
+      ]
+    },
+    {
+      "shotId": "S10",
+      "beats": 24,
+      "holdBeats": 1,
+      "carryOver": false,
+      "cam": "zoom-in",
+      "subtitleText": "当 A 位点遇上终止密码子 UAA、UAG 或 UGA 时，不再有 tRNA 进位，而是由释放因子 RF1 或 RF2 识别。",
+      "ttsText": "当A位点遇上终止密码子UAA、UAG或UGA时，不再有tRNA进位，而是由释放因子RF1或RF2识别。",
+      "emphasisWords": [
+        "UAA",
+        "UAG",
+        "UGA",
+        "RF1",
+        "RF2"
+      ],
+      "cues": [
+        {
+          "id": "stop",
+          "atWord": "UAA",
+          "atRatio": 0.229
+        },
+        {
+          "id": "rf",
+          "atWord": "RF1",
+          "atRatio": 0.807
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "stop",
+          "atRatio": 0.229
+        },
+        {
+          "id": "SFX-SNAP-01",
+          "atCue": "rf",
+          "atRatio": 0.807
+        }
+      ]
+    },
+    {
+      "shotId": "S11",
+      "beats": 26,
+      "holdBeats": 1,
+      "carryOver": true,
+      "cam": "static",
+      "subtitleText": "其中 RF1 认 UAA 与 UAG，RF2 认 UAA 与 UGA；随即触发肽链水解脱离，核糖体离开 mRNA 拆回 30S 与 50S 亚基。",
+      "ttsText": "其中RF1认UAA与UAG，RF2认UAA与UGA；随即触发肽链水解脱离，核糖体离开mRNA拆回30S与50S亚基。",
+      "emphasisWords": [
+        "RF1",
+        "RF2",
+        "水解脱离",
+        "30S 与 50S"
+      ],
+      "cues": [
+        {
+          "id": "rf1",
+          "atWord": "RF1",
+          "atRatio": 0.036
+        },
+        {
+          "id": "rf2",
+          "atWord": "RF2",
+          "atRatio": 0.219
+        },
+        {
+          "id": "cleave",
+          "atWord": "水解脱离",
+          "atRatio": 0.539
+        },
+        {
+          "id": "dissoc",
+          "atWord": "30S与50S",
+          "atRatio": 0.803
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-SPLIT-01",
+          "atCue": "cleave",
+          "atRatio": 0.539
+        },
+        {
+          "id": "SFX-WHOOSH-01",
+          "atCue": "dissoc",
+          "atRatio": 0.803
+        }
+      ]
+    },
+    {
+      "shotId": "S12",
+      "beats": 21,
+      "holdBeats": 1,
+      "carryOver": false,
+      "cam": "zoom-out",
+      "subtitleText": "若一条 mRNA 只派一台核糖体太慢，细胞便让几十台核糖体串联在同一条 mRNA 上，组成多核糖体平行出产。",
+      "ttsText": "若一条mRNA只派一台核糖体太慢，细胞便让几十台核糖体串联在同一条mRNA上，组成多核糖体平行出产。",
+      "emphasisWords": [
+        "同一条 mRNA",
+        "多核糖体",
+        "平行出产"
+      ],
+      "cues": [
+        {
+          "id": "single",
+          "atWord": "一台核糖体",
+          "atRatio": 0.178
+        },
+        {
+          "id": "poly",
+          "atWord": "多核糖体",
+          "atRatio": 0.776
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-EXPAND-01",
+          "atCue": "poly",
+          "atRatio": 0.776
+        }
+      ]
+    },
+    {
+      "shotId": "S13",
+      "beats": 23,
+      "holdBeats": 1,
+      "carryOver": false,
+      "cam": "pan",
+      "subtitleText": "多核糖体容纳的台数由 mRNA 长度决定；原核常与 DNA 相连边转录边翻译，真核则附着内质网或游离胞质。",
+      "ttsText": "多核糖体容纳的台数由mRNA长度决定；原核常与DNA相连边转录边翻译，真核则附着内质网或游离胞质。",
+      "emphasisWords": [
+        "mRNA 长度",
+        "边转录边翻译",
+        "附着内质网",
+        "游离胞质"
+      ],
+      "cues": [
+        {
+          "id": "len",
+          "atWord": "mRNA长度",
+          "atRatio": 0.207
+        },
+        {
+          "id": "prok",
+          "atWord": "边转录边翻译",
+          "atRatio": 0.56
+        },
+        {
+          "id": "euk",
+          "atWord": "附着内质网",
+          "atRatio": 0.749
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "prok",
+          "atRatio": 0.56
+        },
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "euk",
+          "atRatio": 0.749
+        }
+      ]
+    },
+    {
+      "shotId": "S14",
+      "beats": 25,
+      "holdBeats": 2,
+      "carryOver": false,
+      "cam": "zoom-out",
+      "subtitleText": "从 IF3 把关起始，到四步循环沿 5'→3' 移三碱基，再到 RF 终止解离与多核糖体并发，细胞就这样高效拼出多肽链。",
+      "ttsText": "从IF3把关起始，到四步循环沿五撇向三撇移三碱基，再到RF终止解离与多核糖体并发，细胞就这样高效拼出多肽链。",
+      "emphasisWords": [
+        "IF3 把关起始",
+        "四步循环",
+        "终止解离",
+        "多核糖体并发"
+      ],
+      "cues": [
+        {
+          "id": "init",
+          "atWord": "IF3",
+          "atRatio": 0.024
+        },
+        {
+          "id": "elong",
+          "atWord": "四步循环",
+          "atRatio": 0.189
+        },
+        {
+          "id": "term",
+          "atWord": "多核糖体并发",
+          "atRatio": 0.621
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "term",
+          "atRatio": 0.621
+        }
+      ]
+    }
+  ]
+}

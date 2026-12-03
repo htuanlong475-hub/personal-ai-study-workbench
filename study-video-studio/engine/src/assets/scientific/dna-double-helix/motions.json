@@ -1,0 +1,105 @@
+{
+  "assetId": "BIO-DNA-HELIX-001",
+  "slug": "dna-double-helix",
+  "bpm": 120,
+  "fps": 30,
+  "motions": [
+    {
+      "id": "dna-draw-in",
+      "state": "idle",
+      "from": {
+        "state": "idle",
+        "progress": 0,
+        "draw": 0,
+        "spin": 0
+      },
+      "to": {
+        "state": "idle",
+        "progress": 0,
+        "draw": 1,
+        "spin": 0
+      },
+      "durationMs": 1000,
+      "easing": "easeInOutQuad",
+      "expect": "两条糖-磷酸骨架沿螺旋轴从起点同步绘制显现，碱基对横档随骨架推进依次出现，末帧完全等于 idle 态。"
+    },
+    {
+      "id": "dna-highlight",
+      "state": "highlighted",
+      "from": {
+        "state": "highlighted",
+        "progress": 0,
+        "draw": 1,
+        "spin": 0,
+        "highlightTarget": "backbone"
+      },
+      "to": {
+        "state": "highlighted",
+        "progress": 1,
+        "draw": 1,
+        "spin": 0,
+        "highlightTarget": "backbone"
+      },
+      "durationMs": 500,
+      "easing": "easeOutQuad",
+      "expect": "目标结构平滑过渡至高亮色相并加粗描边、浮现外轮廓辉光，无弹跳与过冲，首帧等于 idle 态，末帧完全等于 highlighted 态。"
+    },
+    {
+      "id": "dna-rotate",
+      "state": "rotating",
+      "from": {
+        "state": "rotating",
+        "progress": 0,
+        "draw": 1,
+        "spin": 0
+      },
+      "to": {
+        "state": "rotating",
+        "progress": 1,
+        "draw": 1,
+        "spin": 1
+      },
+      "durationMs": 1000,
+      "easing": "easeInOutQuad",
+      "expect": "双螺旋绕中轴平稳旋转 1 整圈（spin 0→1），前后骨架在深度翻转处无闪烁无缝切换，首末帧几何无缝衔接。"
+    },
+    {
+      "id": "dna-unwind",
+      "state": "unwinding",
+      "from": {
+        "state": "unwinding",
+        "progress": 0,
+        "draw": 1,
+        "spin": 0
+      },
+      "to": {
+        "state": "unwinding",
+        "progress": 1,
+        "draw": 1,
+        "spin": 0
+      },
+      "durationMs": 1500,
+      "easing": "easeInOutQuad",
+      "expect": "解旋叉从螺旋右端沿轴向左推进，氢键依次在中点断开，单链向两侧平稳展开至目标幅宽，未解旋段保持稳定缠绕。"
+    },
+    {
+      "id": "dna-separate",
+      "state": "separating",
+      "from": {
+        "state": "separating",
+        "progress": 0,
+        "draw": 1,
+        "spin": 0
+      },
+      "to": {
+        "state": "separating",
+        "progress": 1,
+        "draw": 1,
+        "spin": 0
+      },
+      "durationMs": 1000,
+      "easing": "easeInOutQuad",
+      "expect": "两条完整单链携带各自半碱基与 5'/3' 端点向两侧刚性平移分离（单侧位移为画布短边 12%），末帧完全等于 separating 态。"
+    }
+  ]
+}

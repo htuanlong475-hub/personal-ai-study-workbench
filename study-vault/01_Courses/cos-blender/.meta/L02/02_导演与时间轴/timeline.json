@@ -1,0 +1,296 @@
+{
+  "episodeId": "L02",
+  "title": "去塑料与打光（三节点材质去塑料感 · 实拍布光匹配）",
+  "bpm": 60,
+  "totalSec": 366.79999999999995,
+  "shots": [
+    {
+      "shotId": "ch01_c01",
+      "beats": 13.16,
+      "holdBeats": 0,
+      "subtitleText": "模型一进场景就像塑料玩具，问题从来不在模型精度，而在三件事：粗糙度太低、AI 贴图脏色、还有默认那层死灰的环境光。"
+    },
+    {
+      "shotId": "ch01_c02",
+      "beats": 11.48,
+      "holdBeats": 0,
+      "subtitleText": "先看证据：同一个模型、同一个相机，左边是默认材质，右边只是动了粗糙度和颜色，差距全在反光和色彩过渡上。"
+    },
+    {
+      "shotId": "ch01_c03",
+      "beats": 9.18,
+      "holdBeats": 0,
+      "subtitleText": "打开着色器编辑器：把下面任意一栏的编辑器类型切成「着色器编辑器」，这张材质背后的节点网络就摊开了。"
+    },
+    {
+      "shotId": "ch01_c04",
+      "beats": 9.6,
+      "holdBeats": 0,
+      "subtitleText": "原理化 BSDF 是所有材质的唯一出口，颜色、粗糙度、金属度、法线全部从这里进，你只要会喂它就行。"
+    },
+    {
+      "shotId": "ch01_c05",
+      "beats": 7.22,
+      "holdBeats": 0,
+      "subtitleText": "按 Shift 加 A 调出添加菜单，在「着色器」分类里找「颜色渐变」，把它丢到节点图里。"
+    },
+    {
+      "shotId": "ch01_c06",
+      "beats": 8.62,
+      "holdBeats": 0,
+      "subtitleText": "把颜色渐变的输出接到粗糙度插槽上，粗糙度就不再是一个死数字，而变成了一条可以画曲线的通道。"
+    },
+    {
+      "shotId": "ch01_c07",
+      "beats": 11.86,
+      "holdBeats": 0,
+      "subtitleText": "为什么值得多这一步？因为 AI 模型的表面脏得太均匀，而真实石材是有干净面、也有积灰面的，一条曲线就能做出这种不均匀。"
+    },
+    {
+      "shotId": "ch01_c08",
+      "beats": 10.06,
+      "holdBeats": 0,
+      "subtitleText": "把渐变条左边拉黑、右边拉白，再把黑色一端往右推，等于让大部分区域保持粗糙，只留少量地方吃高光。"
+    },
+    {
+      "shotId": "ch01_c09",
+      "beats": 6.78,
+      "holdBeats": 0,
+      "subtitleText": "接着加第二个节点：色相饱和度明度，把它接在基础色和 BSDF 之间。"
+    },
+    {
+      "shotId": "ch01_c10",
+      "beats": 10.44,
+      "holdBeats": 0,
+      "subtitleText": "AI 生成的贴图经常整体偏灰绿或者偏品红，这个节点里把饱和度压一点、明度提一点，脏色立刻干净。"
+    },
+    {
+      "shotId": "ch01_c11",
+      "beats": 8.12,
+      "holdBeats": 0,
+      "subtitleText": "三个节点连完，粗糙度有了层次、颜色回到中性，那种廉价塑料油光基本就消失了。"
+    },
+    {
+      "shotId": "ch01_c12",
+      "beats": 6.9,
+      "holdBeats": 0,
+      "subtitleText": "但你马上会发现画面还是平，因为光还是死的，所以下一步必须打光。"
+    },
+    {
+      "shotId": "ch02_gap",
+      "beats": 2.28,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "ch02_c13",
+      "beats": 9.16,
+      "holdBeats": 0,
+      "subtitleText": "默认场景那盏点光又硬又假，因为它小、它白、它只有一个方向，而真实世界的光从来不是这样。"
+    },
+    {
+      "shotId": "ch02_c14",
+      "beats": 9.68,
+      "holdBeats": 0,
+      "subtitleText": "按 Shift 加 A 添加「光」，选「面光」。面光是实拍人像最常用的灯，理由只有一个：它够大。"
+    },
+    {
+      "shotId": "ch02_c15",
+      "beats": 7.74,
+      "holdBeats": 0,
+      "subtitleText": "选中面光，右边灯光数据面板上只有三个参数值得你记：功率、色温、尺寸。"
+    },
+    {
+      "shotId": "ch02_c16",
+      "beats": 9.18,
+      "holdBeats": 0,
+      "subtitleText": "功率控制亮度，单位是瓦，室内人像一般从几十瓦开始试，别一上来就上千，否则一调就糊。"
+    },
+    {
+      "shotId": "ch02_c17",
+      "beats": 8.16,
+      "holdBeats": 0,
+      "subtitleText": "尺寸才是最关键的参数：灯的物理尺寸越大，影子边缘越软，这是软硬影唯一的来源。"
+    },
+    {
+      "shotId": "ch02_c18",
+      "beats": 9.3,
+      "holdBeats": 0,
+      "subtitleText": "看对比：尺寸拉到两米，影子是渐变的；缩到二十厘米，影子立刻变成刀切一样的硬边。"
+    },
+    {
+      "shotId": "ch02_c19",
+      "beats": 9.26,
+      "holdBeats": 0,
+      "subtitleText": "色温决定冷暖，数值越低越黄，越高越蓝。日落大约三千二，阴天大约六千五。"
+    },
+    {
+      "shotId": "ch02_c20",
+      "beats": 7.12,
+      "holdBeats": 0,
+      "subtitleText": "真实布光从来不是一种色温：主光用暖色，补光偏冷，画面才有呼吸感。"
+    },
+    {
+      "shotId": "ch02_c21",
+      "beats": 7.4,
+      "holdBeats": 0,
+      "subtitleText": "三点布光的老规矩：主光定性格，补光提暗部，轮廓光把人和背景分开。"
+    },
+    {
+      "shotId": "ch02_c22",
+      "beats": 5.84,
+      "holdBeats": 0,
+      "subtitleText": "主光放在主体四十五度侧上方，它是场景里唯一投射主影子的灯。"
+    },
+    {
+      "shotId": "ch02_c23",
+      "beats": 7.86,
+      "holdBeats": 0,
+      "subtitleText": "补光放在主光的反侧，功率只有主光的三分之一到五分之一，作用是把暗部从死黑里拉回来。"
+    },
+    {
+      "shotId": "ch02_c24",
+      "beats": 8.52,
+      "holdBeats": 0,
+      "subtitleText": "轮廓光放在主体后方偏上，勾一条亮边，人和背景就分层了，这一步是合成感的关键。"
+    },
+    {
+      "shotId": "ch03_gap",
+      "beats": 2.28,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "ch03_c25",
+      "beats": 5,
+      "holdBeats": 0,
+      "subtitleText": "打了灯还是有塑料感？因为你缺的不是光，是环境。"
+    },
+    {
+      "shotId": "ch03_c26",
+      "beats": 7.7,
+      "holdBeats": 0,
+      "subtitleText": "现实里没有纯黑的空间，光会从四面八方的墙面地面反弹回来，这部分漫射就叫环境光。"
+    },
+    {
+      "shotId": "ch03_c27",
+      "beats": 5.66,
+      "holdBeats": 0,
+      "subtitleText": "打开世界属性面板，默认只有一个纯色，把它换成「环境纹理」。"
+    },
+    {
+      "shotId": "ch03_c28",
+      "beats": 9.34,
+      "holdBeats": 0,
+      "subtitleText": "环境纹理可以是 HDRI 全景图，也可以用 Blender 自带的天空纹理，对反射来说效果一样真实。"
+    },
+    {
+      "shotId": "ch03_c29",
+      "beats": 9.08,
+      "holdBeats": 0,
+      "subtitleText": "环境光最重要的作用其实不是照明，是反射。金属、玻璃、湿地面上的高光，全都是环境的倒影。"
+    },
+    {
+      "shotId": "ch03_c30",
+      "beats": 7.58,
+      "holdBeats": 0,
+      "subtitleText": "把强度从一调到零点三，环境变暗但反射还在，这是室内夜景最常用的设置。"
+    },
+    {
+      "shotId": "ch03_c31",
+      "beats": 5.12,
+      "holdBeats": 0,
+      "subtitleText": "要注意环境光会照亮整个场景，包括你不希望被打亮的地方。"
+    },
+    {
+      "shotId": "ch03_c32",
+      "beats": 6.5,
+      "holdBeats": 0,
+      "subtitleText": "所以别把它当主光用：它只负责氛围和反射，亮度必须压在主光之下。"
+    },
+    {
+      "shotId": "ch03_c33",
+      "beats": 8.48,
+      "holdBeats": 0,
+      "subtitleText": "真实感的公式很简单：主光决定方向，环境光决定材质，两者的比值决定高级感。"
+    },
+    {
+      "shotId": "ch03_c34",
+      "beats": 7.58,
+      "holdBeats": 0,
+      "subtitleText": "看前后对比，加了环境之后石材表面有了细微的反射过渡，塑料感才算彻底没了。"
+    },
+    {
+      "shotId": "ch03_c35",
+      "beats": 5.7,
+      "holdBeats": 0,
+      "subtitleText": "到这一步画面已经能看，但还不能直接交片，因为高光会死白。"
+    },
+    {
+      "shotId": "ch04_gap",
+      "beats": 2.26,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "ch04_c36",
+      "beats": 6.14,
+      "holdBeats": 0,
+      "subtitleText": "最后一步最容易被忽略，也最能一眼分出专业和业余：高光过曝。"
+    },
+    {
+      "shotId": "ch04_c37",
+      "beats": 5.36,
+      "holdBeats": 0,
+      "subtitleText": "渲染属性里找到「色彩管理」，展开之后第一项就是视图变换。"
+    },
+    {
+      "shotId": "ch04_c38",
+      "beats": 8.34,
+      "holdBeats": 0,
+      "subtitleText": "默认是 Standard，它会把超过一的亮度直接切成纯白，于是高光变成一片没有细节的白斑。"
+    },
+    {
+      "shotId": "ch04_c39",
+      "beats": 7.48,
+      "holdBeats": 0,
+      "subtitleText": "切成 AgX，它做的是胶片式的滚降，亮的地方变柔和，颜色不会直接爆掉。"
+    },
+    {
+      "shotId": "ch04_c40",
+      "beats": 5.56,
+      "holdBeats": 0,
+      "subtitleText": "下面的「风格效果」选 Medium High Contrast，给画面补回一点对比度。"
+    },
+    {
+      "shotId": "ch04_c41",
+      "beats": 7.48,
+      "holdBeats": 0,
+      "subtitleText": "如果整体偏暗，用「曝光」加减档，不要回去动灯光，这样反射关系不会乱。"
+    },
+    {
+      "shotId": "ch04_c42",
+      "beats": 6.9,
+      "holdBeats": 0,
+      "subtitleText": "对比一下：Standard 的高光是死白，AgX 的高光还留着颜色和细节。"
+    },
+    {
+      "shotId": "ch04_c43",
+      "beats": 8.26,
+      "holdBeats": 0,
+      "subtitleText": "整套流程走完了：三节点去塑料、面光定光比、环境给反射、AgX 保高光。"
+    },
+    {
+      "shotId": "ch04_c44",
+      "beats": 6.36,
+      "holdBeats": 0,
+      "subtitleText": "记住这四个动作的顺序，它就是所有 AI 资产搬进真实场景的通用公式。"
+    },
+    {
+      "shotId": "ch04_c45",
+      "beats": 5.48,
+      "holdBeats": 0,
+      "subtitleText": "下一课解决最后一个问题：人物怎么才能不像贴纸一样浮在背景上。"
+    }
+  ]
+}

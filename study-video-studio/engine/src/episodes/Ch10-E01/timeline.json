@@ -1,0 +1,444 @@
+{
+  "episodeId": "Ch10-E01",
+  "title": "核糖体：没有膜包裹的蛋白质合成工厂",
+  "complexity": "L2",
+  "fps": 30,
+  "bpm": 120,
+  "timingMode": "local-gsv-ruanmei",
+  "voicePreset": "ruanmei",
+  "hasAudioTrack": true,
+  "totalBeats": 238,
+  "totalSec": 119.0,
+  "totalFrames": 3570,
+  "shots": [
+    {
+      "shotId": "S01",
+      "beats": 15,
+      "holdBeats": 1,
+      "carryOver": false,
+      "cam": "zoom-in",
+      "subtitleText": "细胞里合成蛋白质的工厂叫核糖体，它直径仅 25 到 30 nm，且没有生物膜包裹。",
+      "ttsText": "细胞里合成蛋白质的工厂叫核糖体，它直径仅25到30纳米，且没有生物膜包裹。",
+      "emphasisWords": [
+        "核糖体",
+        "25 到 30 nm",
+        "没有生物膜"
+      ],
+      "cues": [
+        {
+          "id": "scale",
+          "atWord": "25",
+          "atRatio": 0.519
+        },
+        {
+          "id": "nomem",
+          "atWord": "没有生物膜",
+          "atRatio": 0.751
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-WHOOSH-01",
+          "atRatio": 0.0
+        },
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "scale",
+          "atRatio": 0.519
+        }
+      ]
+    },
+    {
+      "shotId": "S02",
+      "beats": 17,
+      "holdBeats": 1,
+      "carryOver": true,
+      "cam": "static",
+      "subtitleText": "它几乎遍布一切细胞，唯独哺乳动物成熟红细胞等极个别细胞例外，在胞质里分为游离与附着两类。",
+      "ttsText": "它几乎遍布一切细胞，唯独哺乳动物成熟红细胞等极个别细胞例外，在胞质里分为游离与附着两类。",
+      "emphasisWords": [
+        "成熟红细胞",
+        "游离",
+        "附着"
+      ],
+      "cues": [
+        {
+          "id": "rbc",
+          "atWord": "成熟红细胞",
+          "atRatio": 0.34
+        },
+        {
+          "id": "free",
+          "atWord": "游离",
+          "atRatio": 0.79
+        },
+        {
+          "id": "bound",
+          "atWord": "附着",
+          "atRatio": 0.863
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "rbc",
+          "atRatio": 0.34
+        },
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "free",
+          "atRatio": 0.79
+        }
+      ]
+    },
+    {
+      "shotId": "S03",
+      "beats": 22,
+      "holdBeats": 1,
+      "carryOver": false,
+      "cam": "pan",
+      "subtitleText": "细胞合成蛋白质越活跃，核糖体便越多；按沉降系数划分，原核细胞是 70S，真核细胞则是 80S。",
+      "ttsText": "细胞合成蛋白质越活跃，核糖体便越多；按沉降系数划分，原核细胞是70S，真核细胞则是80S。",
+      "emphasisWords": [
+        "70S",
+        "80S"
+      ],
+      "cues": [
+        {
+          "id": "s70",
+          "atWord": "70S",
+          "atRatio": 0.676
+        },
+        {
+          "id": "s80",
+          "atWord": "80S",
+          "atRatio": 0.897
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-EXPAND-01",
+          "atCue": "s70",
+          "atRatio": 0.676
+        }
+      ]
+    },
+    {
+      "shotId": "S04",
+      "beats": 24,
+      "holdBeats": 1,
+      "carryOver": true,
+      "cam": "static",
+      "subtitleText": "沉降系数取决于分子质量与三维形状，并非简单相加，譬如原核 70S 正是由 50S 大亚基与 30S 小亚基组成。",
+      "ttsText": "沉降系数取决于分子质量与三维形状，并非简单相加，譬如原核70S正是由50S大亚基与30S小亚基组成。",
+      "emphasisWords": [
+        "并非简单相加",
+        "50S 大亚基",
+        "30S 小亚基"
+      ],
+      "cues": [
+        {
+          "id": "cross",
+          "atWord": "并非简单相加",
+          "atRatio": 0.341
+        },
+        {
+          "id": "split50",
+          "atWord": "50S",
+          "atRatio": 0.646
+        },
+        {
+          "id": "split30",
+          "atWord": "30S",
+          "atRatio": 0.793
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-SPLIT-01",
+          "atCue": "split50",
+          "atRatio": 0.646
+        }
+      ]
+    },
+    {
+      "shotId": "S05",
+      "beats": 30,
+      "holdBeats": 1,
+      "carryOver": true,
+      "cam": "zoom-out",
+      "subtitleText": "拆开来看，原核 50S 含 5S 与 23S 核糖体 RNA（简称 rRNA），30S 含 16S；真核 60S 与 40S 则多出 5.8S，蛋白也更多。",
+      "ttsText": "拆开来看，原核50S含5S与23S核糖体RNA，30S含16S；真核60S与40S则多出5.8S，蛋白也更多。",
+      "emphasisWords": [
+        "5S",
+        "23S",
+        "16S",
+        "5.8S"
+      ],
+      "cues": [
+        {
+          "id": "prok50",
+          "atWord": "23S",
+          "atRatio": 0.252
+        },
+        {
+          "id": "prok30",
+          "atWord": "16S",
+          "atRatio": 0.524
+        },
+        {
+          "id": "euk",
+          "atWord": "5.8S",
+          "atRatio": 0.83
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "prok50",
+          "atRatio": 0.252
+        },
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "euk",
+          "atRatio": 0.83
+        }
+      ]
+    },
+    {
+      "shotId": "S06",
+      "beats": 19,
+      "holdBeats": 1,
+      "carryOver": false,
+      "cam": "zoom-in",
+      "subtitleText": "平时大小亚基各自游离在细胞质基质中，待小亚基先结合信使 RNA（简称 mRNA）后大亚基才装配，合成终止后再解离。",
+      "ttsText": "平时大小亚基各自游离在细胞质基质中，待小亚基先结合信使RNA后大亚基才装配，合成终止后再解离。",
+      "emphasisWords": [
+        "小亚基",
+        "信使 RNA",
+        "大亚基",
+        "解离"
+      ],
+      "cues": [
+        {
+          "id": "ssu",
+          "atWord": "小亚基",
+          "atRatio": 0.065
+        },
+        {
+          "id": "lsu",
+          "atWord": "大亚基",
+          "atRatio": 0.625
+        },
+        {
+          "id": "dissoc",
+          "atWord": "解离",
+          "atRatio": 0.894
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-SNAP-01",
+          "atCue": "lsu",
+          "atRatio": 0.625
+        }
+      ]
+    },
+    {
+      "shotId": "S07",
+      "beats": 20,
+      "holdBeats": 1,
+      "carryOver": true,
+      "cam": "zoom-in",
+      "subtitleText": "合体后的核糖体内部留出四个 RNA 结合位点，除了底部的 mRNA 结合位点，上方还有三个转运 RNA（简称 tRNA）工位。",
+      "ttsText": "合体后的核糖体内部留出四个RNA结合位点，除了底部的mRNA结合位点，上方还有三个转运RNA工位。",
+      "emphasisWords": [
+        "四个 RNA 结合位点",
+        "mRNA 结合位点",
+        "三个转运 RNA"
+      ],
+      "cues": [
+        {
+          "id": "mrna",
+          "atWord": "mRNA结合位点",
+          "atRatio": 0.498
+        },
+        {
+          "id": "trna3",
+          "atWord": "转运RNA",
+          "atRatio": 0.794
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "mrna",
+          "atRatio": 0.498
+        },
+        {
+          "id": "SFX-EXPAND-01",
+          "atCue": "trna3",
+          "atRatio": 0.794
+        }
+      ]
+    },
+    {
+      "shotId": "S08",
+      "beats": 27,
+      "holdBeats": 1,
+      "carryOver": true,
+      "cam": "static",
+      "subtitleText": "这三个工位依序是接收新氨酰 tRNA 的 A 位点、挂着延伸肽链的 P 位点，以及送走空 tRNA 的 E 位点。",
+      "ttsText": "这三个工位依序是接收新氨酰tRNA的A位点、挂着延伸肽链的P位点，以及送走空tRNA的E位点。",
+      "emphasisWords": [
+        "A 位点",
+        "P 位点",
+        "E 位点"
+      ],
+      "cues": [
+        {
+          "id": "siteA",
+          "atWord": "A位点",
+          "atRatio": 0.382
+        },
+        {
+          "id": "siteP",
+          "atWord": "P位点",
+          "atRatio": 0.614
+        },
+        {
+          "id": "siteE",
+          "atWord": "E位点",
+          "atRatio": 0.906
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "siteA",
+          "atRatio": 0.382
+        },
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "siteP",
+          "atRatio": 0.614
+        },
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "siteE",
+          "atRatio": 0.906
+        }
+      ]
+    },
+    {
+      "shotId": "S09",
+      "beats": 23,
+      "holdBeats": 1,
+      "carryOver": true,
+      "cam": "zoom-in",
+      "subtitleText": "奇妙的是，大小亚基结合面核心反倒没有核糖体蛋白分布，蛋白的球形域居于表面，仅把伸展尾部探进内部 rRNA。",
+      "ttsText": "奇妙的是，大小亚基结合面核心反倒没有核糖体蛋白分布，蛋白的球形域居于表面，仅把伸展尾部探进内部rRNA。",
+      "emphasisWords": [
+        "没有核糖体蛋白",
+        "球形域居于表面",
+        "伸展尾部"
+      ],
+      "cues": [
+        {
+          "id": "nopro",
+          "atWord": "没有核糖体蛋白",
+          "atRatio": 0.292
+        },
+        {
+          "id": "glob",
+          "atWord": "球形域",
+          "atRatio": 0.525
+        },
+        {
+          "id": "tail",
+          "atWord": "伸展尾部",
+          "atRatio": 0.708
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-FLOW-01",
+          "atCue": "nopro",
+          "atRatio": 0.292
+        }
+      ]
+    },
+    {
+      "shotId": "S10",
+      "beats": 23,
+      "holdBeats": 1,
+      "carryOver": false,
+      "cam": "pan",
+      "subtitleText": "因此真正承担肽酰转移酶催化以及结合各种 RNA 的是 rRNA，而核糖体蛋白主要帮助 rRNA 折叠并微调构象。",
+      "ttsText": "因此真正承担肽酰转移酶催化以及结合各种RNA的是rRNA，而核糖体蛋白主要帮助rRNA折叠并微调构象。",
+      "emphasisWords": [
+        "肽酰转移酶催化",
+        "rRNA",
+        "核糖体蛋白",
+        "折叠并微调构象"
+      ],
+      "cues": [
+        {
+          "id": "rrna",
+          "atWord": "rRNA",
+          "atRatio": 0.452
+        },
+        {
+          "id": "rpro",
+          "atWord": "核糖体蛋白",
+          "atRatio": 0.547
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "rrna",
+          "atRatio": 0.452
+        },
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "rpro",
+          "atRatio": 0.547
+        }
+      ]
+    },
+    {
+      "shotId": "S11",
+      "beats": 18,
+      "holdBeats": 2,
+      "carryOver": false,
+      "cam": "zoom-out",
+      "subtitleText": "换言之，核糖体并非传统蛋白酶主导的机器，它的催化核心由 RNA 构成，实质正是一种核酶。",
+      "ttsText": "换言之，核糖体并非传统蛋白酶主导的机器，它的催化核心由RNA构成，实质正是一种核酶。",
+      "emphasisWords": [
+        "催化核心",
+        "RNA",
+        "核酶"
+      ],
+      "cues": [
+        {
+          "id": "core",
+          "atWord": "催化核心",
+          "atRatio": 0.496
+        },
+        {
+          "id": "ribozyme",
+          "atWord": "核酶",
+          "atRatio": 0.924
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "ribozyme",
+          "atRatio": 0.924
+        }
+      ]
+    }
+  ]
+}

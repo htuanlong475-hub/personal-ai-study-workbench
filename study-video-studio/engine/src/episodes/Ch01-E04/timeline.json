@@ -1,0 +1,314 @@
+{
+  "episodeId": "Ch01-E04",
+  "title": "抢同一份误差，还是各学各的？SPE 与 TE 之争",
+  "complexity": "L3",
+  "fps": 30,
+  "bpm": 120,
+  "timingMode": "local-gsv-ruanmei",
+  "hasAudioTrack": true,
+  "voicePreset": "ruanmei",
+  "totalBeats": 189,
+  "totalSec": 94.5,
+  "totalFrames": 2835,
+  "shots": [
+    {
+      "shotId": "S01",
+      "beats": 14,
+      "holdBeats": 1,
+      "subtitleText": "隐式慢系统到底吃哪种误差来更新记忆，运动适应领域为此整整争论了十年。",
+      "ttsText": "隐式慢系统到底吃哪种误差来更新记忆，运动适应领域为此整整争论了十年。",
+      "emphasisWords": [
+        "哪种误差",
+        "争论了十年"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "哪种误差",
+          "atRatio": 0.225
+        },
+        {
+          "id": "c2",
+          "atWord": "争论了十年",
+          "atRatio": 0.782
+        }
+      ]
+    },
+    {
+      "shotId": "S02",
+      "beats": 15,
+      "holdBeats": 1,
+      "subtitleText": "假设光标向左拧歪四十五度而你刻意往右偏瞄三十度，此时会出现两把不同的尺子。",
+      "ttsText": "假设光标向左拧歪四十五度而你刻意往右偏瞄三十度，此时会出现两把不同的尺子。",
+      "emphasisWords": [
+        "偏瞄三十度",
+        "不同的尺子"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "偏瞄三十度",
+          "atRatio": 0.473
+        },
+        {
+          "id": "c2",
+          "atWord": "不同的尺子",
+          "atRatio": 0.79
+        }
+      ]
+    },
+    {
+      "shotId": "S03",
+      "beats": 13,
+      "holdBeats": 1,
+      "subtitleText": "第一把尺子叫任务误差（简称 TE），它只盯靶心，觉得光标离目标只差十五度。",
+      "ttsText": "第一把尺子叫任务误差，它只盯靶心，觉得光标离目标只差十五度。",
+      "emphasisWords": [
+        "任务误差",
+        "只盯靶心"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "任务误差",
+          "atRatio": 0.206
+        },
+        {
+          "id": "c2",
+          "atWord": "只盯靶心",
+          "atRatio": 0.386
+        }
+      ]
+    },
+    {
+      "shotId": "S04",
+      "beats": 12,
+      "holdBeats": 1,
+      "subtitleText": "第二把尺子叫感觉预测误差（简称 SPE），它盯的是你原本瞄准的那三十度方向。",
+      "ttsText": "第二把尺子叫感觉预测误差，它盯的是你原本瞄准的那三十度方向。",
+      "emphasisWords": [
+        "感觉预测误差",
+        "瞄准的"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "感觉预测误差",
+          "atRatio": 0.219
+        },
+        {
+          "id": "c2",
+          "atWord": "瞄准的",
+          "atRatio": 0.652
+        }
+      ]
+    },
+    {
+      "shotId": "S05",
+      "beats": 16,
+      "holdBeats": 1,
+      "subtitleText": "如果刻意偏瞄一枪打中靶心，任务误差瞬间归零，竞争假说下的慢系统就没误差可吃。",
+      "ttsText": "如果刻意偏瞄一枪打中靶心，任务误差瞬间归零，竞争假说下的慢系统就没误差可吃。",
+      "emphasisWords": [
+        "瞬间归零",
+        "没误差可吃"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "瞬间归零",
+          "atRatio": 0.427
+        },
+        {
+          "id": "c2",
+          "atWord": "没误差可吃",
+          "atRatio": 0.826
+        }
+      ]
+    },
+    {
+      "shotId": "S06",
+      "beats": 14,
+      "holdBeats": 1,
+      "subtitleText": "但按感觉预测误差，光标依然严重偏离你的瞄准方向，慢系统照样能独立学习。",
+      "ttsText": "但按感觉预测误差，光标依然严重偏离你的瞄准方向，慢系统照样能独立学习。",
+      "emphasisWords": [
+        "偏离你的瞄准方向",
+        "独立学习"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "偏离你的瞄准方向",
+          "atRatio": 0.44
+        },
+        {
+          "id": "c2",
+          "atWord": "独立学习",
+          "atRatio": 0.863
+        }
+      ]
+    },
+    {
+      "shotId": "S07",
+      "beats": 15,
+      "holdBeats": 1,
+      "subtitleText": "为了不再空口争论，研究者引入一个零到一的竞争权重旋钮，把两派写进同一公式。",
+      "ttsText": "为了不再空口争论，研究者引入一个零到一的竞争权重旋钮，把两派写进同一公式。",
+      "emphasisWords": [
+        "竞争权重旋钮",
+        "同一公式"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "竞争权重旋钮",
+          "atRatio": 0.531
+        },
+        {
+          "id": "c2",
+          "atWord": "同一公式",
+          "atRatio": 0.846
+        }
+      ]
+    },
+    {
+      "shotId": "S08",
+      "beats": 12,
+      "holdBeats": 1,
+      "subtitleText": "权重拧到零代表完全不扣除显式偏瞄，两套系统各干各的互不耽误。",
+      "ttsText": "权重拧到零代表完全不扣除显式偏瞄，两套系统各干各的互不耽误。",
+      "emphasisWords": [
+        "拧到零",
+        "互不耽误"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "拧到零",
+          "atRatio": 0.07
+        },
+        {
+          "id": "c2",
+          "atWord": "互不耽误",
+          "atRatio": 0.823
+        }
+      ]
+    },
+    {
+      "shotId": "S09",
+      "beats": 14,
+      "holdBeats": 1,
+      "subtitleText": "权重拧到一代表全额扣除显式补偿，拧在零和一之间则是程度可调的软竞争。",
+      "ttsText": "权重拧到一代表全额扣除显式补偿，拧在零和一之间则是程度可调的软竞争。",
+      "emphasisWords": [
+        "全额扣除",
+        "软竞争"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "全额扣除",
+          "atRatio": 0.2
+        },
+        {
+          "id": "c2",
+          "atWord": "软竞争",
+          "atRatio": 0.864
+        }
+      ]
+    },
+    {
+      "shotId": "S10",
+      "beats": 16,
+      "holdBeats": 1,
+      "subtitleText": "注意权重为一且刚好抵消时误差信号归零，这不代表实验出错，也不代表旧记忆消失。",
+      "ttsText": "注意权重为一且刚好抵消时误差信号归零，这不代表实验出错，也不代表旧记忆消失。",
+      "emphasisWords": [
+        "误差信号归零",
+        "旧记忆"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "误差信号归零",
+          "atRatio": 0.305
+        },
+        {
+          "id": "c2",
+          "atWord": "旧记忆",
+          "atRatio": 0.79
+        }
+      ]
+    },
+    {
+      "shotId": "S11",
+      "beats": 16,
+      "holdBeats": 1,
+      "subtitleText": "只看正向适应时两条曲线长得很像，必须靠 B 相大反转与二次无反馈才能分出胜负。",
+      "ttsText": "只看正向适应时两条曲线长得很像，必须靠逆向相位大反转与二次无反馈才能分出胜负。",
+      "emphasisWords": [
+        "大反转",
+        "分出胜负"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "大反转",
+          "atRatio": 0.564
+        },
+        {
+          "id": "c2",
+          "atWord": "分出胜负",
+          "atRatio": 0.854
+        }
+      ]
+    },
+    {
+      "shotId": "S12",
+      "beats": 15,
+      "holdBeats": 1,
+      "subtitleText": "在本课题的大样本初学队列里，模型比较的整体证据明显偏向独立并行的感觉预测误差。",
+      "ttsText": "在本课题的大样本初学队列里，模型比较的整体证据明显偏向独立并行的感觉预测误差。",
+      "emphasisWords": [
+        "大样本",
+        "感觉预测误差"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "大样本",
+          "atRatio": 0.121
+        },
+        {
+          "id": "c2",
+          "atWord": "感觉预测误差",
+          "atRatio": 0.785
+        }
+      ]
+    },
+    {
+      "shotId": "S13",
+      "beats": 17,
+      "holdBeats": 2,
+      "subtitleText": "但模型胜出只代表当前数据集与评分标准支持它，不能直接等同于某块脑区的因果证明。",
+      "ttsText": "但模型胜出只代表当前数据集与评分标准支持它，不能直接等同于某块脑区的因果证明。",
+      "emphasisWords": [
+        "当前数据集",
+        "因果证明"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "当前数据集",
+          "atRatio": 0.211
+        },
+        {
+          "id": "c2",
+          "atWord": "因果证明",
+          "atRatio": 0.844
+        }
+      ]
+    }
+  ]
+}

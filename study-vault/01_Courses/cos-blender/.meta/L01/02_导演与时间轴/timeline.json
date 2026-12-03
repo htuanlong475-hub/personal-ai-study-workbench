@@ -1,0 +1,350 @@
+{
+  "episodeId": "L01",
+  "title": "搭台与透视（AI 模型导入 · 前后景分层 · 纸片人对齐焦距景深）",
+  "bpm": 60,
+  "totalSec": 589.3,
+  "shots": [
+    {
+      "shotId": "ch01_c01",
+      "beats": 9.86,
+      "holdBeats": 0,
+      "subtitleText": "很多拍 Cos 的朋友想做废墟教堂大合成，在网上下了三维模型，打开布兰德却被满屏按钮直接劝退。"
+    },
+    {
+      "shotId": "ch01_c02",
+      "beats": 10.74,
+      "holdBeats": 0,
+      "subtitleText": "其实咱们根本不用花几十个小时去学建模，只要会用现成的 AI 模型文件，十分钟就能摆出完美透视直接送进 PS！"
+    },
+    {
+      "shotId": "ch01_c03",
+      "beats": 11.28,
+      "holdBeats": 0,
+      "subtitleText": "整个系列一共三节课：今天第一节学导入 AI 模型、前后景分层，以及用纸片人替身把焦距和景深对齐实拍。"
+    },
+    {
+      "shotId": "ch01_c04",
+      "beats": 12.6,
+      "holdBeats": 0,
+      "subtitleText": "第二节学三节点去掉廉价塑料感与实拍打光，第三节学真倒影和分层导 PS。而且软件百分百离线免费，不用开代理！"
+    },
+    {
+      "shotId": "ch01_c05",
+      "beats": 10.28,
+      "holdBeats": 0,
+      "subtitleText": "首次打开软件先做两步防坑设置：鼠标移到左上角点击编辑，点开最底下的偏好设置，切到左侧界面一栏。"
+    },
+    {
+      "shotId": "ch01_c06",
+      "beats": 12.04,
+      "holdBeats": 0,
+      "subtitleText": "把语言改成简体中文，注意取消勾选新建数据，避免以后材质和脚本认错名字；再把分辨率缩放调到一点一五，小字看得更清。"
+    },
+    {
+      "shotId": "ch01_c07",
+      "beats": 9.86,
+      "holdBeats": 0,
+      "subtitleText": "现在把咱们准备好的哥特拱门模型导进来。先左键点选默认立方体，按一下 X 键再点删除清空舞台。"
+    },
+    {
+      "shotId": "ch01_c08",
+      "beats": 11.08,
+      "holdBeats": 0,
+      "subtitleText": "接着鼠标移到左上角，依次点击文件、导入，选择列表里带通用三维模型字样的这一项，选中 AI 生成的模型文件点导入。"
+    },
+    {
+      "shotId": "ch01_c09",
+      "beats": 10.74,
+      "holdBeats": 0,
+      "subtitleText": "刚导进来的 AI 模型常有个致命毛病：代表旋转中心的橙色小原点偏在很远的地方，一旋转模型就会甩出画面！"
+    },
+    {
+      "shotId": "ch01_c10",
+      "beats": 9.1,
+      "holdBeats": 0,
+      "subtitleText": "把鼠标停在三维视口里，左键选中拱门，点击鼠标右键，找到设置原点，点击原点到几何中心。"
+    },
+    {
+      "shotId": "ch01_c11",
+      "beats": 7.24,
+      "holdBeats": 0,
+      "subtitleText": "看，橙色小原点立刻回到拱门正中心，现在旋转缩放就稳如泰山了。"
+    },
+    {
+      "shotId": "ch01_c12",
+      "beats": 12.82,
+      "holdBeats": 0,
+      "subtitleText": "AI 模型导进来尺寸往往不准，选中拱门按 S 键拖动缩放，左键确认调到大概三米多高；拖歪了点右键就能立刻取消。"
+    },
+    {
+      "shotId": "ch01_c13",
+      "beats": 12.88,
+      "holdBeats": 0,
+      "subtitleText": "缩放完千万别忘按 Control 加 A，在弹出菜单里点击缩放，让右侧变换栏里的缩放值归回一，后面加修改器和景深才不会算错比例！"
+    },
+    {
+      "shotId": "ch02_gap",
+      "beats": 2.48,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "ch02_c14",
+      "beats": 10.28,
+      "holdBeats": 0,
+      "subtitleText": "在三维舞台里走动全靠鼠标滚轮：鼠标停在三维视口里，按住鼠标中键不放拖动，就能绕着拱门自由旋转观察。"
+    },
+    {
+      "shotId": "ch02_c15",
+      "beats": 9.9,
+      "holdBeats": 0,
+      "subtitleText": "按住 Shift 加鼠标中键是上下左右平移画面，前后滚动滚轮则是拉近和推远，花十秒练熟这三个动作就够用了。"
+    },
+    {
+      "shotId": "ch02_c16",
+      "beats": 16.5,
+      "holdBeats": 0,
+      "subtitleText": "摆道具记住三个字母：鼠标停在视口选中拱门，按 G 键移动、R 键旋转、S 键缩放，再敲一下 X、Y 或 Z 就能锁死单轴，左键确认、右键反悔。"
+    },
+    {
+      "shotId": "ch02_c17",
+      "beats": 8.22,
+      "holdBeats": 0,
+      "subtitleText": "如果按下字母没反应，九成是开着中文输入法或者误按了大写锁定，立刻切回英文输入法！"
+    },
+    {
+      "shotId": "ch02_c18",
+      "beats": 14.02,
+      "holdBeats": 0,
+      "subtitleText": "只有一个拱门画面太空，咱们复制一排哥特柱廊。鼠标停在三维视口选中拱门，按住 Shift 加 D，注意这时模型已经粘在鼠标上进入自由移动状态！"
+    },
+    {
+      "shotId": "ch02_c19",
+      "beats": 12.78,
+      "holdBeats": 0,
+      "subtitleText": "立刻敲一下 Y 键锁死纵深绿轴，往后拖出一段距离点击左键确认；如果想让副本留在原地不动，按完 Shift 加 D 直接点右键就行。"
+    },
+    {
+      "shotId": "ch02_c20",
+      "beats": 8.52,
+      "holdBeats": 0,
+      "subtitleText": "这里避一个超级高频的新手坑：千万不要习惯性按 Control 加 C 和 Control 加 V 去复制模型！"
+    },
+    {
+      "shotId": "ch02_c21",
+      "beats": 11.68,
+      "holdBeats": 0,
+      "subtitleText": "那样复制出来的副本会严丝合缝叠在原模型肚子里，你根本看不见，但渲染时两层重叠表面会疯狂打架，爆出满屏闪烁黑斑！"
+    },
+    {
+      "shotId": "ch02_c22",
+      "beats": 10.28,
+      "holdBeats": 0,
+      "subtitleText": "Cos 大合成要出层次感，不能只有背景，还得在镜头最前面放一根断柱做前景遮挡，让人物像真的站在废墟深处。"
+    },
+    {
+      "shotId": "ch02_c23",
+      "beats": 10.42,
+      "holdBeats": 0,
+      "subtitleText": "再复制一根残柱拖到镜头前方偏左的位置，下一步咱们把背景和前景分开打包，方便后面分别导出透明层给 PS！"
+    },
+    {
+      "shotId": "ch02_c24",
+      "beats": 8.66,
+      "holdBeats": 0,
+      "subtitleText": "很多新手看别人点右上角大纲里的小相机开关，自己打开软件却找不到，因为默认状态下它藏起来了！"
+    },
+    {
+      "shotId": "ch02_c25",
+      "beats": 12.32,
+      "holdBeats": 0,
+      "subtitleText": "把鼠标移到右上角大纲视图顶部，点开那个筛选漏斗图标，在最上面限制列里把小相机图标点亮，大纲右侧就会立刻多出一排渲染小相机。"
+    },
+    {
+      "shotId": "ch02_c26",
+      "beats": 14.74,
+      "holdBeats": 0,
+      "subtitleText": "在大纲空白处右键新建两个集合，分别改名背景和前景，把对应模型拖进去。以后点掉前景小相机就能只渲背景，点掉背景小相机就能单渲前景遮挡！"
+    },
+    {
+      "shotId": "ch03_gap",
+      "beats": 2.48,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "ch03_c27",
+      "beats": 11.62,
+      "holdBeats": 0,
+      "subtitleText": "前半段场景骨架已经全搭好了！看拉杆划过白模到对准实拍人物的透视蜕变，接下来咱们直接架设电影摄像机锁定神仙构图！"
+    },
+    {
+      "shotId": "ch03_c28",
+      "beats": 11.94,
+      "holdBeats": 0,
+      "subtitleText": "想要所见即所得调出大片机位，先把鼠标移到三维视口右侧工具列，点击那个小摄像机图标，或者按小键盘零，钻进相机取景框里。"
+    },
+    {
+      "shotId": "ch03_c29",
+      "beats": 8.18,
+      "holdBeats": 0,
+      "subtitleText": "你会发现画面出现一个亮框，但现在一转滚轮就会立刻弹出相机视角，所以必须做下一步锁定！"
+    },
+    {
+      "shotId": "ch03_c30",
+      "beats": 8.38,
+      "holdBeats": 0,
+      "subtitleText": "鼠标停在三维视口里按一下键盘 N 键，展开右侧隐藏侧栏，点击里面的视图标签。"
+    },
+    {
+      "shotId": "ch03_c31",
+      "beats": 11.96,
+      "holdBeats": 0,
+      "subtitleText": "找到并勾选「摄像机到视图方位」！现在框边变成虚线，你直接像平时一样用鼠标中键旋转滚轮缩放，相机就会跟着你丝滑找构图。"
+    },
+    {
+      "shotId": "ch03_c32",
+      "beats": 8.12,
+      "holdBeats": 0,
+      "subtitleText": "切记！构图满意后一定要立刻取消勾选，防止后面不小心手滑把定好的机位转歪！"
+    },
+    {
+      "shotId": "ch03_c33",
+      "beats": 9.76,
+      "holdBeats": 0,
+      "subtitleText": "怎么保证你的三维废墟跟实拍人物比例不违和？把抠好透明底的实拍人物当成纸片人立进场景里当活标尺！"
+    },
+    {
+      "shotId": "ch03_c34",
+      "beats": 13.74,
+      "holdBeats": 0,
+      "subtitleText": "鼠标在三维视口里按住 Shift 加 A，点开图像，注意一定要选最下面的「网格平面」，千万别选参考或背景，只有网格平面才能参与真实遮挡和投影！"
+    },
+    {
+      "shotId": "ch03_c35",
+      "beats": 11.6,
+      "holdBeats": 0,
+      "subtitleText": "在弹窗里选中扣好透明底的人物图片导入，记得切到视口右上角第三个材质预览球，这样就能直接看清带透明通道的人物立牌，没有黑边。"
+    },
+    {
+      "shotId": "ch03_c36",
+      "beats": 9.26,
+      "holdBeats": 0,
+      "subtitleText": "选中人物立牌，按 R 再按 Z 转向正对摄像机，再把人物拖进前后景之间的中景走廊正中央。"
+    },
+    {
+      "shotId": "ch03_c37",
+      "beats": 11.92,
+      "holdBeats": 0,
+      "subtitleText": "最关键的真实尺度对齐来了！展开右侧 N 侧栏的变换尺寸，把人物立牌的 Z 轴高度直接输入一点六八米，对应真人身高。"
+    },
+    {
+      "shotId": "ch03_c38",
+      "beats": 12.44,
+      "holdBeats": 0,
+      "subtitleText": "立牌一锁定真人身高，你一眼就能看出旁边的拱门是不是太矮像狗洞！直接把拱门按真人比例拉高到四米半，宏伟教堂的气场瞬间就出来了。"
+    },
+    {
+      "shotId": "ch03_c39",
+      "beats": 9.9,
+      "holdBeats": 0,
+      "subtitleText": "现在确认一下前后景穿插是否穿帮：切进相机视角，微调前景残柱位置让它刚好挡住人物衣角或背景一侧。"
+    },
+    {
+      "shotId": "ch03_c40",
+      "beats": 12.48,
+      "holdBeats": 0,
+      "subtitleText": "顺手提醒一句，后面调完镜头别忘了检查人物立牌底部刚好贴紧地面，不要悬空也不要半截插进地里，这样下节课阴影才能严丝合缝！"
+    },
+    {
+      "shotId": "ch04_gap",
+      "beats": 2.5,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "ch04_c41",
+      "beats": 6,
+      "holdBeats": 0,
+      "subtitleText": "为什么很多人合成出来一眼假？头号元凶就是镜头焦距没对上实拍！"
+    },
+    {
+      "shotId": "ch04_c42",
+      "beats": 6.86,
+      "holdBeats": 0,
+      "subtitleText": "在大纲点选摄像机，再点右下角绿色小摄像机数据图标，找到第一项「焦距」。"
+    },
+    {
+      "shotId": "ch04_c43",
+      "beats": 10.34,
+      "holdBeats": 0,
+      "subtitleText": "记住黄金铁律：你摄影师现场用八十五毫米人像头拍的照，布兰德这里就填八十五；用三十五毫米拍的就填三十五！"
+    },
+    {
+      "shotId": "ch04_c44",
+      "beats": 12.58,
+      "holdBeats": 0,
+      "subtitleText": "直接看实测物理因果对比：左边是二十四毫米大广角，近大远小畸变极强，背景柱子猛烈向中间倾斜，人物显得特别小且透视夸张。"
+    },
+    {
+      "shotId": "ch04_c45",
+      "beats": 10.48,
+      "holdBeats": 0,
+      "subtitleText": "拉杆滑到右边八十五毫米人像定焦，空间被温柔压缩，背景柱子笔直挺拔，和棚拍人像的立体透视严丝合缝！"
+    },
+    {
+      "shotId": "ch04_c46",
+      "beats": 9.16,
+      "holdBeats": 0,
+      "subtitleText": "透视对齐后，再把真实的相机虚化加上去。在同一个相机面板里勾选「景深」复选框，把它展开。"
+    },
+    {
+      "shotId": "ch04_c47",
+      "beats": 12.96,
+      "holdBeats": 0,
+      "subtitleText": "千万别手调对焦距离去瞎猜！直接点一下「焦点物体」右边的小吸管，把鼠标移到三维视口里点一下咱们的纸片人替身，焦点就自动焊死在人物身上了！"
+    },
+    {
+      "shotId": "ch04_c48",
+      "beats": 8.42,
+      "holdBeats": 0,
+      "subtitleText": "接下来看「光圈」数值的物理因果律：光圈数越小背景越糊，光圈数越大画面越清晰。"
+    },
+    {
+      "shotId": "ch04_c49",
+      "beats": 10.62,
+      "holdBeats": 0,
+      "subtitleText": "把光圈拧到一点四，背景废墟全糊成色块失去了建筑细节；拧到十一，远处柱子跟人物一样死清晰像贴纸。"
+    },
+    {
+      "shotId": "ch04_c50",
+      "beats": 8.88,
+      "holdBeats": 0,
+      "subtitleText": "Cos 大合成最推荐把光圈稳在二点八到四之间，前景微虚、人物锐利、背景保留结构层次！"
+    },
+    {
+      "shotId": "ch04_c51",
+      "beats": 10.92,
+      "holdBeats": 0,
+      "subtitleText": "出工前做一次前后景分层自检：去大纲点掉前景集合的小相机，再点掉背景集合的小相机，确认每一层都能干净独立隐藏。"
+    },
+    {
+      "shotId": "ch04_c52",
+      "beats": 10.06,
+      "holdBeats": 0,
+      "subtitleText": "最后务必按 Control 加 S 把这个对好透视的工程保存好，下节课咱们直接在这个工程里去塑料感、打冷暖实拍光！"
+    },
+    {
+      "shotId": "ch04_c53",
+      "beats": 9.56,
+      "holdBeats": 0,
+      "subtitleText": "今天这十三分钟你已经打通了 Cos 合成最难的透视与镜头关！把这页核心快捷键和参数口诀截屏存下来。"
+    },
+    {
+      "shotId": "ch04_c54",
+      "beats": 11.22,
+      "holdBeats": 0,
+      "subtitleText": "下节课咱们给这片哥特废墟去掉廉价塑料反光，打上跟实拍人物严丝合缝的冷暖光影，点赞收藏不迷路，下期见！"
+    }
+  ]
+}

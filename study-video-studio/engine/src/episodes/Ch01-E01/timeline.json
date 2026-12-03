@@ -1,0 +1,148 @@
+{
+  "episodeId": "Ch01-E01",
+  "title": "光标歪了却打中靶心，大脑到底做了什么？",
+  "complexity": "L1",
+  "fps": 30,
+  "bpm": 120,
+  "timingMode": "local-gsv-ruanmei",
+  "hasAudioTrack": true,
+  "voicePreset": "ruanmei",
+  "totalBeats": 83,
+  "totalSec": 41.5,
+  "totalFrames": 1245,
+  "shots": [
+    {
+      "shotId": "S01",
+      "beats": 12,
+      "holdBeats": 1,
+      "subtitleText": "屏幕光标突然旋转四十五度，试过几十次后你又能稳稳点中靶心。",
+      "ttsText": "屏幕光标突然旋转四十五度，试过几十次后你又能稳稳点中靶心。",
+      "emphasisWords": [
+        "旋转四十五度",
+        "点中靶心"
+      ],
+      "cues": [
+        {
+          "id": "rotate",
+          "atWord": "旋转四十五度",
+          "atRatio": 0.192
+        },
+        {
+          "id": "hit",
+          "atWord": "点中靶心",
+          "atRatio": 0.775
+        }
+      ]
+    },
+    {
+      "shotId": "S02",
+      "beats": 15,
+      "holdBeats": 1,
+      "subtitleText": "但这背后藏着两股力量：第一股是自动校准，反复出错后身体悄悄改写动作。",
+      "ttsText": "但这背后藏着两股力量，第一股是自动校准，反复出错后身体悄悄改写动作。",
+      "emphasisWords": [
+        "自动校准",
+        "悄悄改写"
+      ],
+      "cues": [
+        {
+          "id": "implicit",
+          "atWord": "自动校准",
+          "atRatio": 0.395
+        }
+      ]
+    },
+    {
+      "shotId": "S03",
+      "beats": 13,
+      "holdBeats": 1,
+      "subtitleText": "第二股是有意识偏瞄，你发现光标歪了就主动把手往反方向多推一点。",
+      "ttsText": "第二股是有意识偏瞄，你发现光标歪了就主动把手往反方向多推一点。",
+      "emphasisWords": [
+        "有意识偏瞄",
+        "反方向多推"
+      ],
+      "cues": [
+        {
+          "id": "explicit",
+          "atWord": "有意识偏瞄",
+          "atRatio": 0.141
+        },
+        {
+          "id": "aim",
+          "atWord": "反方向多推",
+          "atRatio": 0.714
+        }
+      ]
+    },
+    {
+      "shotId": "S04",
+      "beats": 14,
+      "holdBeats": 1,
+      "subtitleText": "只看打中靶心根本分不清内部比例，甚至两种调整方向相反还会彼此抵消。",
+      "ttsText": "只看打中靶心根本分不清内部比例，甚至两种调整方向相反还会彼此抵消。",
+      "emphasisWords": [
+        "分不清",
+        "彼此抵消"
+      ],
+      "cues": [
+        {
+          "id": "mix",
+          "atWord": "分不清",
+          "atRatio": 0.227
+        },
+        {
+          "id": "cancel",
+          "atWord": "彼此抵消",
+          "atRatio": 0.798
+        }
+      ]
+    },
+    {
+      "shotId": "S05",
+      "beats": 14,
+      "holdBeats": 1,
+      "subtitleText": "计算认知模型把这些猜想写成逐试次数学规则，一题一题和真实数据对账。",
+      "ttsText": "计算认知模型把这些猜想写成逐试次数学规则，一题一题和真实数据对账。",
+      "emphasisWords": [
+        "逐试次",
+        "数据对账"
+      ],
+      "cues": [
+        {
+          "id": "rule",
+          "atWord": "逐试次",
+          "atRatio": 0.372
+        },
+        {
+          "id": "fit",
+          "atWord": "数据对账",
+          "atRatio": 0.79
+        }
+      ]
+    },
+    {
+      "shotId": "S06",
+      "beats": 15,
+      "holdBeats": 2,
+      "subtitleText": "请记住，模型参数只是反推出来的行为过程变量，不等于直接测到了脑区活动。",
+      "ttsText": "请记住，模型参数只是反推出来的行为过程变量，不等于直接测到了脑区活动。",
+      "emphasisWords": [
+        "过程变量",
+        "脑区活动"
+      ],
+      "cues": [
+        {
+          "id": "latent",
+          "atWord": "过程变量",
+          "atRatio": 0.502
+        },
+        {
+          "id": "boundary",
+          "atWord": "脑区活动",
+          "atRatio": 0.854
+        }
+      ]
+    }
+  ]
+}

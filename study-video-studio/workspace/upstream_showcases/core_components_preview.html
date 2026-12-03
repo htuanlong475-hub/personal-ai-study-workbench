@@ -1,0 +1,3051 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>通用视觉组件库 · 14 个核心底座实景检阅</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      /* Swiss Archival Gallery Shell */
+      --shell-bg: #F6F4EF;
+      --shell-surface: #FCFBF8;
+      --shell-surface-alt: #EFECE4;
+      --shell-hairline: #DFDBD2;
+      --shell-hairline-strong: #C9C3B8;
+      --shell-ink: #171614;
+      --shell-muted: #5E5A53;
+      --shell-subtle: #858077;
+      --keep-bg: #EAF3EE;
+      --keep-ink: #1F5B42;
+      --keep-border: #B8D6C6;
+      --drop-bg: #F7ECE9;
+      --drop-ink: #9A3B2D;
+      --drop-border: #E0BEB7;
+
+      --font-serif: "Georgia", "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+      --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* 3-Discipline Live Stage Tokens (Component #3) */
+    [data-stage-theme="math"] {
+      --st-bg: #0B0E14;
+      --st-surface: #121824;
+      --st-ink: #F2EFE9;
+      --st-muted: #9AA3B5;
+      --st-accent: #5EC2E0;
+      --st-accent-2: #E6B450;
+      --st-accent-soft: rgba(94, 194, 224, 0.18);
+      --st-accent-2-soft: rgba(230, 180, 80, 0.22);
+      --st-hairline: rgba(242, 239, 233, 0.16);
+      --st-hairline-strong: rgba(242, 239, 233, 0.30);
+      --st-font-display: var(--font-serif);
+      --st-font-body: var(--font-sans);
+      --st-blend: screen;
+      --st-tag: "数学 · 暗黑黑板";
+      --st-glow: 0 0 12px rgba(94, 194, 224, 0.55);
+    }
+
+    [data-stage-theme="psych"] {
+      --st-bg: #FAF9F6;
+      --st-surface: #FFFFFF;
+      --st-ink: #1B1A17;
+      --st-muted: #68635B;
+      --st-accent: #C84B31;
+      --st-accent-2: #2D6F7E;
+      --st-accent-soft: rgba(200, 75, 49, 0.14);
+      --st-accent-2-soft: rgba(45, 111, 126, 0.16);
+      --st-hairline: rgba(27, 26, 23, 0.13);
+      --st-hairline-strong: rgba(27, 26, 23, 0.26);
+      --st-font-display: var(--font-serif);
+      --st-font-body: var(--font-sans);
+      --st-blend: multiply;
+      --st-tag: "心理 · 暖白期刊";
+      --st-glow: none;
+    }
+
+    [data-stage-theme="bio"] {
+      --st-bg: #F1E9DA;
+      --st-surface: #F8F3E8;
+      --st-ink: #191815;
+      --st-muted: #5C564C;
+      --st-accent: #2D6A4F;
+      --st-accent-2: #B04B12;
+      --st-accent-soft: rgba(45, 106, 79, 0.16);
+      --st-accent-2-soft: rgba(176, 75, 18, 0.20);
+      --st-hairline: rgba(25, 24, 21, 0.15);
+      --st-hairline-strong: rgba(25, 24, 21, 0.28);
+      --st-font-display: var(--font-sans);
+      --st-font-body: var(--font-sans);
+      --st-blend: multiply;
+      --st-tag: "生化 · 奶油包豪斯";
+      --st-glow: none;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--shell-bg);
+      color: var(--shell-ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--shell-bg);
+      color: var(--shell-ink);
+      line-height: 1.55;
+      padding-bottom: 84px;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Sticky Editorial Masthead */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(246, 244, 239, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--shell-hairline);
+    }
+
+    .masthead-inner {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 14px 28px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .masthead-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--shell-subtle);
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--shell-ink);
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--shell-muted);
+    }
+
+    /* Global 3-Discipline Theme Switcher */
+    .theme-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+      background: var(--shell-surface-alt);
+      border: 1px solid var(--shell-hairline);
+      border-radius: 6px;
+      flex-wrap: wrap;
+    }
+
+    .theme-switcher-label {
+      font-size: 11px;
+      color: var(--shell-muted);
+      padding: 0 8px 0 6px;
+      font-weight: 500;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--shell-muted);
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--shell-ink);
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .theme-btn.is-active {
+      background: var(--shell-surface);
+      color: var(--shell-ink);
+      border-color: var(--shell-hairline-strong);
+    }
+
+    .theme-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+      display: inline-block;
+      flex: none;
+    }
+
+    .masthead-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--shell-hairline);
+      flex-wrap: wrap;
+    }
+
+    .group-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .group-pill {
+      font-size: 12px;
+      color: var(--shell-muted);
+      text-decoration: none;
+      padding: 4px 10px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .group-pill:hover {
+      color: var(--shell-ink);
+      background: var(--shell-surface);
+      border-color: var(--shell-hairline);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 4px;
+      border: 1px solid var(--shell-hairline-strong);
+      background: var(--shell-surface);
+      color: var(--shell-ink);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--shell-surface-alt);
+    }
+
+    /* Main Catalog */
+    .catalog {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 28px 28px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .group-section {
+      scroll-margin-top: 118px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .group-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--shell-hairline-strong);
+      flex-wrap: wrap;
+    }
+
+    .group-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .group-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--shell-subtle);
+    }
+
+    .group-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--shell-ink);
+    }
+
+    .group-desc {
+      font-size: 12.5px;
+      color: var(--shell-muted);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 980px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .masthead-inner, .catalog {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+
+    /* Component Card */
+    .comp-card {
+      background: var(--shell-surface);
+      border: 1px solid var(--shell-hairline);
+      border-radius: 6px;
+      padding: 20px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .comp-card.is-dropped {
+      opacity: 0.56;
+      border-style: dashed;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-index {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--shell-subtle);
+      padding: 1px 6px;
+      border: 1px solid var(--shell-hairline);
+      border-radius: 3px;
+      background: var(--shell-bg);
+    }
+
+    .card-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--shell-ink);
+      letter-spacing: -0.01em;
+    }
+
+    .card-id-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--shell-muted);
+      padding: 1px 7px;
+      background: var(--shell-surface-alt);
+      border-radius: 3px;
+    }
+
+    .decision-btn {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--keep-border);
+      background: var(--keep-bg);
+      color: var(--keep-ink);
+      transition: all 0.15s ease;
+    }
+
+    .decision-btn.is-dropped {
+      border-color: var(--drop-border);
+      background: var(--drop-bg);
+      color: var(--drop-ink);
+    }
+
+    .card-explain {
+      font-size: 13px;
+      color: var(--shell-ink);
+      line-height: 1.55;
+    }
+
+    .card-fit-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--shell-hairline);
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--shell-muted);
+    }
+
+    @media (max-width: 600px) {
+      .card-fit-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+
+    .fit-label {
+      font-weight: 600;
+      color: var(--shell-ink);
+      margin-right: 4px;
+    }
+
+    .fit-label.avoid {
+      color: var(--drop-ink);
+    }
+
+    /* Live Theme-Reactive Stage */
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stage {
+      position: relative;
+      height: 260px;
+      border-radius: 4px;
+      border: 1px solid var(--st-hairline);
+      background: var(--st-bg);
+      color: var(--st-ink);
+      font-family: var(--st-font-body);
+      overflow: hidden;
+      transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease;
+      user-select: none;
+    }
+
+    .stage-corner-badge {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      z-index: 10;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      color: var(--st-muted);
+      border: 1px solid var(--st-hairline);
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .stage-corner-badge::after {
+      content: var(--st-tag);
+    }
+
+    .stage-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-height: 30px;
+    }
+
+    .stage-subcontrols {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      padding: 4px 10px;
+      font-size: 11.5px;
+      border-radius: 4px;
+      border: 1px solid var(--shell-hairline-strong);
+      background: var(--shell-bg);
+      color: var(--shell-muted);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .ctrl-btn:hover {
+      color: var(--shell-ink);
+      border-color: var(--shell-ink);
+    }
+
+    .ctrl-btn.is-active {
+      background: var(--shell-ink);
+      color: var(--shell-bg);
+      border-color: var(--shell-ink);
+    }
+
+    .replay-btn {
+      padding: 4px 11px;
+      font-size: 11.5px;
+      font-weight: 500;
+      border-radius: 4px;
+      border: 1px solid var(--shell-hairline-strong);
+      background: var(--shell-surface);
+      color: var(--shell-ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+      transition: background-color 0.14s ease;
+    }
+
+    .replay-btn:hover {
+      background: var(--shell-surface-alt);
+    }
+
+    /* Sticky Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 70;
+      background: rgba(252, 251, 248, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--shell-hairline-strong);
+      height: 60px;
+    }
+
+    .bottom-inner {
+      max-width: 1340px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .bottom-status {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .count-strong {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--shell-ink);
+    }
+
+    .dropped-hint {
+      font-size: 12px;
+      color: var(--shell-muted);
+    }
+
+    .bottom-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      padding: 8px 16px;
+      border-radius: 4px;
+      border: 1px solid var(--shell-ink);
+      background: var(--shell-ink);
+      color: var(--shell-bg);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    .btn-primary.is-copied {
+      background: var(--keep-ink);
+      border-color: var(--keep-ink);
+      color: #fff;
+    }
+
+    /* =======================================================
+       INDIVIDUAL STAGE STYLES (1-14)
+       ======================================================= */
+
+    /* Stage 01: Elastic Timeline */
+    .s01-inner {
+      padding: 20px 24px 18px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s01-top-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 11.5px;
+      color: var(--st-muted);
+    }
+    .s01-duration {
+      font-family: var(--font-mono);
+      color: var(--st-accent);
+      font-weight: 600;
+    }
+    .s01-track-box {
+      position: relative;
+      padding: 14px 0 8px;
+      border-top: 1px solid var(--st-hairline);
+      border-bottom: 1px solid var(--st-hairline);
+    }
+    .s01-playhead {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0%;
+      width: 1.5px;
+      background: var(--st-accent-2);
+      z-index: 4;
+      pointer-events: none;
+    }
+    .s01-playhead::before {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: -3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--st-accent-2);
+    }
+    .s01-phrases {
+      display: grid;
+      grid-template-columns: 1.1fr 1.5fr 1.0fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .s01-phrase-label {
+      font-size: 11px;
+      color: var(--st-muted);
+      border-left: 2px solid var(--st-hairline-strong);
+      padding-left: 7px;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+    .s01-phrase-label.is-lit {
+      color: var(--st-ink);
+      border-left-color: var(--st-accent);
+    }
+    .s01-wave {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 48px;
+      gap: 3px;
+    }
+    .s01-bar {
+      flex: 1;
+      border-radius: 2px;
+      background: var(--st-hairline-strong);
+      transition: background-color 0.15s ease;
+    }
+    .s01-bar.is-passed {
+      background: var(--st-accent);
+    }
+    .s01-beats {
+      display: grid;
+      grid-template-columns: 1.1fr 1.5fr 1.0fr;
+      gap: 8px;
+    }
+    .s01-beat-card {
+      padding: 6px 8px;
+      border-top: 1px solid var(--st-hairline);
+      font-size: 11px;
+      color: var(--st-muted);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .s01-beat-card strong {
+      display: block;
+      font-size: 12px;
+      color: var(--st-ink);
+      font-weight: 600;
+      margin-bottom: 1px;
+    }
+    .s01-beat-card.is-lit {
+      border-top: 2px solid var(--st-accent);
+      color: var(--st-ink);
+    }
+    .s01-slider-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--shell-muted);
+    }
+    .s01-slider-wrap input[type="range"] {
+      width: 110px;
+      accent-color: var(--shell-ink);
+      cursor: pointer;
+    }
+
+    /* Stage 02: Easing Curves Race */
+    .s02-inner {
+      padding: 26px 24px 20px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      gap: 14px;
+    }
+    .s02-lane {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    .s02-curve-box {
+      width: 56px;
+      height: 56px;
+      border: 1px solid var(--st-hairline);
+      border-radius: 3px;
+      background: var(--st-surface);
+      padding: 6px;
+    }
+    .s02-track-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .s02-lane-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+    }
+    .s02-lane-title {
+      font-weight: 600;
+      color: var(--st-ink);
+    }
+    .s02-lane-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--st-muted);
+    }
+    .s02-rail {
+      position: relative;
+      height: 22px;
+      border-bottom: 1px solid var(--st-hairline-strong);
+      display: flex;
+      align-items: center;
+    }
+    .s02-tick {
+      position: absolute;
+      bottom: -4px;
+      width: 1px;
+      height: 7px;
+      background: var(--st-hairline-strong);
+    }
+    .s02-puck {
+      position: relative;
+      width: 24px;
+      height: 12px;
+      border-radius: 2px;
+      background: var(--st-muted);
+    }
+    .s02-puck.is-eo {
+      background: var(--st-accent);
+    }
+
+    /* Stage 03: 3-Theme Triptych */
+    .s03-inner {
+      padding: 28px 18px 18px;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+    .s03-mini {
+      border-radius: 4px;
+      padding: 14px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      border: 1px solid var(--st-hairline);
+      background: var(--st-bg);
+      color: var(--st-ink);
+      font-family: var(--st-font-body);
+      position: relative;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .s03-mini:hover {
+      transform: translateY(-2px);
+    }
+    .s03-mini.is-current {
+      outline: 2px solid var(--st-accent);
+      outline-offset: 1px;
+    }
+    .s03-mini-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: var(--st-muted);
+    }
+    .s03-mini-active {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--st-accent);
+      font-weight: 600;
+    }
+    .s03-mini-title {
+      font-family: var(--st-font-display);
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .s03-mini-val {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--st-accent);
+      letter-spacing: -0.02em;
+    }
+    .s03-mini-rule {
+      height: 1px;
+      background: var(--st-hairline);
+    }
+    .s03-mini-note {
+      font-size: 10.5px;
+      color: var(--st-muted);
+    }
+
+    /* Stage 04: Frameless Layouts vs Boxed Slop */
+    .s04-inner {
+      height: 100%;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .s04-layout {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: 24px;
+      align-items: center;
+      transition: all 0.25s ease;
+    }
+    .s04-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .s04-divider {
+      height: 118px;
+      background: var(--st-hairline-strong);
+    }
+    .s04-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--st-accent);
+    }
+    .s04-heading {
+      font-family: var(--st-font-display);
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--st-ink);
+    }
+    .s04-body {
+      font-size: 12.5px;
+      color: var(--st-muted);
+      line-height: 1.55;
+    }
+    /* Old Boxed Mode */
+    .s04-layout.is-boxed {
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .s04-layout.is-boxed .s04-divider {
+      display: none;
+    }
+    .s04-layout.is-boxed .s04-col {
+      background: var(--st-surface);
+      border: 2px solid var(--st-hairline-strong);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    }
+    .s04-layout.is-boxed .s04-kicker {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--st-accent-soft);
+      border: 1px solid var(--st-accent);
+    }
+    .s04-layout.is-boxed .s04-heading {
+      font-size: 16px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--st-accent-soft);
+    }
+
+    /* Stage 05: CameraRig Zoom + Pan */
+    .s05-hud {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      z-index: 8;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--st-accent);
+      padding: 2px 7px;
+      border: 1px solid var(--st-hairline);
+      border-radius: 3px;
+      background: var(--st-bg);
+    }
+    .s05-world {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-origin: 0 0;
+    }
+    .s05-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+    .s05-node-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--st-muted);
+      margin: 0 auto 6px;
+    }
+    .s05-node.is-target .s05-node-dot {
+      background: var(--st-accent);
+      box-shadow: var(--st-glow);
+    }
+    .s05-node-title {
+      font-family: var(--st-font-display);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--st-ink);
+      white-space: nowrap;
+    }
+    .s05-node-sub {
+      font-size: 10.5px;
+      color: var(--st-muted);
+      white-space: nowrap;
+    }
+    .s05-detail-reveal {
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px solid var(--st-accent);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--st-accent);
+      opacity: 0;
+      white-space: nowrap;
+    }
+
+    /* Stage 06: CameraCut Matched-Velocity */
+    .s06-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .s06-shot {
+      position: absolute;
+      width: 78%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      will-change: transform, filter;
+    }
+    .s06-shot-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--st-accent);
+    }
+    .s06-shot-title {
+      font-family: var(--st-font-display);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--st-ink);
+    }
+    .s06-shot-desc {
+      font-size: 13px;
+      color: var(--st-muted);
+      border-left: 2px solid var(--st-accent);
+      padding-left: 10px;
+    }
+    .s06-phase-pill {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--st-muted);
+    }
+
+    /* Stage 07: StaggerGroup */
+    .s07-inner {
+      height: 100%;
+      padding: 36px 24px 20px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      align-items: center;
+    }
+    .s07-item {
+      border-top: 2px solid var(--st-accent);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .s07-item.is-center {
+      border-top-color: var(--st-accent-2);
+    }
+    .s07-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--st-accent);
+    }
+    .s07-item.is-center .s07-num {
+      color: var(--st-accent-2);
+    }
+    .s07-label {
+      font-family: var(--st-font-display);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--st-ink);
+    }
+    .s07-note {
+      font-size: 11px;
+      color: var(--st-muted);
+      line-height: 1.4;
+    }
+
+    /* Stage 08: SplitMaskText */
+    .s08-inner {
+      height: 100%;
+      padding: 26px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+    .s08-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--st-accent);
+    }
+    .s08-headline {
+      font-family: var(--st-font-display);
+      font-size: 25px;
+      font-weight: 600;
+      line-height: 1.36;
+      color: var(--st-ink);
+    }
+    .s08-rule {
+      width: 64px;
+      height: 2px;
+      background: var(--st-accent);
+      transform-origin: left center;
+    }
+
+    /* Stage 09: RoughAnnotation */
+    .s09-inner {
+      height: 100%;
+      padding: 26px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+    .s09-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--st-muted);
+      letter-spacing: 0.06em;
+    }
+    .s09-sentence-wrap {
+      position: relative;
+      font-family: var(--st-font-display);
+      font-size: 19px;
+      line-height: 1.75;
+      color: var(--st-ink);
+      padding-left: 24px;
+    }
+    .s09-mark {
+      position: relative;
+      display: inline-block;
+      padding: 0 1px;
+    }
+    .s09-svg {
+      position: absolute;
+      inset: -6px -8px;
+      width: calc(100% + 16px);
+      height: calc(100% + 12px);
+      overflow: visible;
+      pointer-events: none;
+    }
+    .s09-svg.is-highlight {
+      mix-blend-mode: var(--st-blend);
+    }
+    .s09-bracket-svg {
+      position: absolute;
+      left: 0;
+      top: 4px;
+      width: 14px;
+      height: calc(100% - 8px);
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    /* Stage 10: NumberTicker */
+    .s10-inner {
+      height: 100%;
+      padding: 24px 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+    }
+    .s10-metric {
+      padding: 8px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-right: 1px solid var(--st-hairline);
+    }
+    .s10-metric:last-child {
+      border-right: none;
+    }
+    .s10-label {
+      font-size: 11.5px;
+      color: var(--st-muted);
+    }
+    .s10-val-row {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .s10-num {
+      font-family: var(--font-mono);
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--st-ink);
+    }
+    .s10-num.is-accent {
+      color: var(--st-accent);
+    }
+    .s10-unit {
+      font-size: 13px;
+      color: var(--st-muted);
+    }
+    .s10-bar {
+      height: 2px;
+      width: 36px;
+      background: var(--st-accent);
+      transform-origin: left center;
+    }
+
+    /* Stage 11: CalloutLine */
+    .s11-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    .s11-caption {
+      font-family: var(--st-font-body);
+      font-size: 11.5px;
+      fill: var(--st-ink);
+      font-weight: 500;
+    }
+    .s11-subcap {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      fill: var(--st-muted);
+    }
+
+    /* Stage 12: DrawPath + MorphPath */
+    .s12-inner {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      align-items: center;
+      padding: 18px 20px;
+      gap: 12px;
+    }
+    .s12-pane {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+    }
+    .s12-divider {
+      height: 165px;
+      background: var(--st-hairline);
+    }
+    .s12-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--st-muted);
+      text-align: center;
+    }
+    .s12-label strong {
+      color: var(--st-accent);
+      font-weight: 600;
+    }
+
+    /* Stage 13: SignalBeam */
+    .s13-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    .s13-node-text {
+      font-family: var(--st-font-display);
+      font-size: 13px;
+      font-weight: 600;
+      fill: var(--st-ink);
+    }
+    .s13-node-sub {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      fill: var(--st-muted);
+    }
+
+    /* Stage 14: StageGrain + LightLeak */
+    .s14-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 36px;
+    }
+    .s14-grain-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0.085;
+      transition: opacity 0.25s ease;
+    }
+    .s14-grain-layer.is-off {
+      opacity: 0;
+    }
+    .s14-leak {
+      position: absolute;
+      top: -30%;
+      left: -45%;
+      width: 55%;
+      height: 160%;
+      transform: rotate(18deg);
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+      background: linear-gradient(90deg, transparent 0%, var(--st-accent-2-soft) 45%, var(--st-accent-soft) 65%, transparent 100%);
+      filter: blur(22px);
+    }
+    .s14-beat {
+      position: absolute;
+      width: 78%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .s14-beat-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--st-accent);
+      letter-spacing: 0.08em;
+    }
+    .s14-beat-title {
+      font-family: var(--st-font-display);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--st-ink);
+    }
+    .s14-beat-desc {
+      font-size: 12.5px;
+      color: var(--st-muted);
+    }
+    .s14-grain-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      z-index: 6;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--st-muted);
+    }
+  </style>
+</head>
+<body data-stage-theme="math">
+
+  <!-- Sticky Top Masthead -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-top">
+        <div class="brand-block">
+          <span class="brand-kicker">STUDY-VIDEO-STUDIO · CORE COMPONENT GALLERY</span>
+          <h1 class="brand-title">通用视觉组件库 · 14 个核心底座实景检阅</h1>
+          <p class="brand-sub">真实 GSAP 3.15.1 引擎实时驱动 · 切换右侧学科主题，看所有组件自动换肤</p>
+        </div>
+
+        <div class="theme-switcher" role="group" aria-label="三科实时主题切换">
+          <span class="theme-switcher-label">三科全局皮肤</span>
+          <button type="button" class="theme-btn is-active" data-set-theme="math">
+            <span class="theme-swatch" style="background:#0B0E14;"></span>
+            数学 · 暗黑黑板 (#0B0E14)
+          </button>
+          <button type="button" class="theme-btn" data-set-theme="psych">
+            <span class="theme-swatch" style="background:#FAF9F6;"></span>
+            心理 · 暖白期刊 (#FAF9F6)
+          </button>
+          <button type="button" class="theme-btn" data-set-theme="bio">
+            <span class="theme-swatch" style="background:#F1E9DA;"></span>
+            生化 · 奶油包豪斯 (#F1E9DA)
+          </button>
+        </div>
+      </div>
+
+      <div class="masthead-nav">
+        <nav class="group-links" aria-label="组件分组导航">
+          <a class="group-pill" href="#group-1">第一组：节奏与手感 (3)</a>
+          <a class="group-pill" href="#group-2">第二组：镜头与排版 (4)</a>
+          <a class="group-pill" href="#group-3">第三组：文字与重点标注 (4)</a>
+          <a class="group-pill" href="#group-4">第四组：连接、演化与画面质感 (3)</a>
+        </nav>
+        <div class="nav-actions">
+          <button type="button" class="btn-ghost" id="replay-all-btn">↻ 全部重播</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="catalog">
+
+    <!-- ==================== 第一组：节奏与手感 ==================== -->
+    <section class="group-section" id="group-1">
+      <div class="group-header">
+        <div class="group-title-wrap">
+          <span class="group-num">GROUP 01</span>
+          <h2 class="group-title">第一组：节奏与手感</h2>
+        </div>
+        <span class="group-desc">决定画面动得顺不顺、跟不跟得上配音、能不能跨学科自动换肤</span>
+      </div>
+
+      <div class="cards-grid">
+
+        <!-- 01. 配音弹性节拍器 -->
+        <article class="comp-card" data-comp-id="elasticTimeline" data-comp-name="配音弹性节拍器">
+          <div class="card-head">
+            <div class="card-title-group">
+              <div class="card-title-row">
+                <span class="card-index">01</span>
+                <h3 class="card-name">配音弹性节拍器</h3>
+                <code class="card-id-tag">elasticTimeline</code>
+              </div>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="elasticTimeline">✅ 放进通用包</button>
+          </div>
+          <p class="card-explain">让画面动画自动跟着配音语速伸缩，慢读不空等、快读不抢拍，音画永远严丝合缝。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>所有带旁白口播的分步推导、节拍卡点镜头</div>
+            <div><span class="fit-label avoid">别用于：</span>无配音的纯背景循环或固定物理时钟模拟</div>
+          </div>
+
+          <div class="stage-wrap">
+            <div class="stage" id="stage-01">
+              <div class="stage-corner-badge"></div>
+              <div class="s01-inner">
+                <div class="s01-top-meta">
+                  <span>口播语速：<strong id="s01-speed-readout">1.00× 标准</strong></span>
+                  <span>总时长：<span class="s01-duration" id="s01-dur-readout">4.80s</span></span>
+                </div>
+                <div class="s01-track-box">
+                  <div class="s01-playhead" id="s01-playhead"></div>
+                  <div class="s01-phrases" id="s01-phrases">
+                    <div class="s01-phrase-label" data-seg="0">① 抛出直觉误区 (0–1.4s)</div>
+                    <div class="s01-phrase-label" data-seg="1">② 给出核心关系 (1.4–3.4s)</div>
+                    <div class="s01-phrase-label" data-seg="2">③ 总结收敛结论 (3.4–4.8s)</div>
+                  </div>
+                  <div class="s01-wave" id="s01-wave"></div>
+                </div>
+                <div class="s01-beats" id="s01-beats">
+                  <div class="s01-beat-card" data-seg="0"><strong>画面节拍 A</strong>标题浮现入场</div>
+                  <div class="s01-beat-card" data-seg="1"><strong>画面节拍 B</strong>推近公式细节</div>
+                  <div class="s01-beat-card" data-seg="2"><strong>画面节拍 C</strong>荧光笔标重点</div>
+                </div>
+              </div>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <label class="s01-slider-wrap">
+                  <span>0.7× 慢读</span>
+                  <input type="range" id="s01-speed-slider" min="0.7" max="1.4" step="0.05" value="1.0" />
+                  <span>1.4× 快读</span>
+                </label>
+              </div>
+              <button type="button" class="replay-btn" data-replay="01">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02. 丝滑缓动曲线 -->
+        <article class="comp-card" data-comp-id="curves" data-comp-name="丝滑缓动曲线">
+          <div class="card-head">
+            <div class="card-title-group">
+              <div class="card-title-row">
+                <span class="card-index">02</span>
+                <h3 class="card-name">丝滑缓动曲线</h3>
+                <code class="card-id-tag">curves + GSAP</code>
+              </div>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="curves">✅ 放进通用包</button>
+          </div>
+          <p class="card-explain">用“快起慢停”的物理阻尼替代生硬匀速，画面一动就有电影级高级手感，彻底告别 PPT 感。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>镜头推拉、元素位移、文字浮现等一切转场</div>
+            <div><span class="fit-label avoid">别用于：</span>需要表达机械匀速扫描或秒针计时的场景</div>
+          </div>
+
+          <div class="stage-wrap">
+            <div class="stage" id="stage-02">
+              <div class="stage-corner-badge"></div>
+              <div class="s02-inner">
+                <div class="s02-lane">
+                  <svg class="s02-curve-box" viewBox="0 0 44 44">
+                    <line x1="4" y1="40" x2="40" y2="4" stroke="var(--st-muted)" stroke-width="2" />
+                  </svg>
+                  <div class="s02-track-wrap">
+                    <div class="s02-lane-head">
+                      <span class="s02-lane-title">生硬匀速 (PPT 感)</span>
+                      <span class="s02-lane-tag" id="s02-vel-linear">linear · 撞墙急停</span>
+                    </div>
+                    <div class="s02-rail">
+                      <span class="s02-tick" style="left:0%"></span>
+                      <span class="s02-tick" style="left:50%"></span>
+                      <span class="s02-tick" style="left:100%"></span>
+                      <div class="s02-puck" id="s02-puck-linear"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="s02-lane">
+                  <svg class="s02-curve-box" viewBox="0 0 44 44">
+                    <path d="M4,40 C10,6 16,4 40,4" fill="none" stroke="var(--st-accent)" stroke-width="2.2" />
+                  </svg>
+                  <div class="s02-track-wrap">
+                    <div class="s02-lane-head">
+                      <span class="s02-lane-title">电影级阻尼曲线 (HyperFrames EO)</span>
+                      <span class="s02-lane-tag" id="s02-vel-eo">CustomEase · 顺滑刹停</span>
+                    </div>
+                    <div class="s02-rail">
+                      <span class="s02-tick" style="left:0%"></span>
+                      <span class="s02-tick" style="left:50%"></span>
+                      <span class="s02-tick" style="left:100%"></span>
+                      <div class="s02-puck is-eo" id="s02-puck-eo"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <span style="font-size:11.5px; color:var(--shell-muted);">上下两条轨道同时出发，观察落位瞬间的刹停感</span>
+              </div>
+              <button type="button" class="replay-btn" data-replay="02">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03. 三科自动换肤器 -->
+        <article class="comp-card" data-comp-id="ThemeTokenContext" data-comp-name="三科自动换肤器">
+          <div class="card-head">
+            <div class="card-title-group">
+              <div class="card-title-row">
+                <span class="card-index">03</span>
+                <h3 class="card-name">三科自动换肤器</h3>
+                <code class="card-id-tag">ThemeTokenContext</code>
+              </div>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="ThemeTokenContext">✅ 放进通用包</button>
+          </div>
+          <p class="card-explain">同一套组件结构只写一遍，自动读取当前学科配色、字体与底质，三科切换零改代码。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>全部 14 个通用组件与跨学科复用模板</div>
+            <div><span class="fit-label avoid">别用于：</span>必须写死单一固定品牌色的片头片尾</div>
+          </div>
+
+          <div class="stage-wrap">
+            <div class="stage" id="stage-03">
+              <div class="s03-inner">
+                <div class="s03-mini is-current" data-stage-theme="math" data-pick-theme="math">
+                  <div class="s03-mini-head">
+                    <span>数学 · 黑板</span>
+                    <span class="s03-mini-active">● 当前</span>
+                  </div>
+                  <div>
+                    <div class="s03-mini-title">收敛速率</div>
+                    <div class="s03-mini-val">68.2%</div>
+                  </div>
+                  <svg width="100%" height="26" viewBox="0 0 120 26">
+                    <path class="s03-spark" d="M2,22 C28,22 44,6 72,8 C94,10 104,4 118,3" fill="none" stroke="var(--st-accent)" stroke-width="1.8" />
+                  </svg>
+                  <div class="s03-mini-rule"></div>
+                  <div class="s03-mini-note">衬线字体 + 暗黑高对比</div>
+                </div>
+
+                <div class="s03-mini" data-stage-theme="psych" data-pick-theme="psych">
+                  <div class="s03-mini-head">
+                    <span>心理 · 期刊</span>
+                    <span class="s03-mini-active"></span>
+                  </div>
+                  <div>
+                    <div class="s03-mini-title">记忆保持</div>
+                    <div class="s03-mini-val">68.2%</div>
+                  </div>
+                  <svg width="100%" height="26" viewBox="0 0 120 26">
+                    <path class="s03-spark" d="M2,22 C28,22 44,6 72,8 C94,10 104,4 118,3" fill="none" stroke="var(--st-accent)" stroke-width="1.8" />
+                  </svg>
+                  <div class="s03-mini-rule"></div>
+                  <div class="s03-mini-note">暖白纸面 + 陶土红重点</div>
+                </div>
+
+                <div class="s03-mini" data-stage-theme="bio" data-pick-theme="bio">
+                  <div class="s03-mini-head">
+                    <span>生化 · 包豪斯</span>
+                    <span class="s03-mini-active"></span>
+                  </div>
+                  <div>
+                    <div class="s03-mini-title">酶促活性</div>
+                    <div class="s03-mini-val">68.2%</div>
+                  </div>
+                  <svg width="100%" height="26" viewBox="0 0 120 26">
+                    <path class="s03-spark" d="M2,22 C28,22 44,6 72,8 C94,10 104,4 118,3" fill="none" stroke="var(--st-accent)" stroke-width="1.8" />
+                  </svg>
+                  <div class="s03-mini-rule"></div>
+                  <div class="s03-mini-note">几何无衬线 + 森绿赭石</div>
+                </div>
+              </div>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <span style="font-size:11.5px; color:var(--shell-muted);">点击任意一张小卡片，也能直接切换全页三科皮肤</span>
+              </div>
+              <button type="button" class="replay-btn" data-replay="03">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== 第二组：镜头与排版 ==================== -->
+    <section class="group-section" id="group-2">
+      <div class="group-header">
+        <div class="group-title-wrap">
+          <span class="group-num">GROUP 02</span>
+          <h2 class="group-title">第二组：镜头与排版</h2>
+        </div>
+        <span class="group-desc">拿掉廉价卡片边框，用留白、摄影机推拉和顺滑切镜组织全屏空间</span>
+      </div>
+
+      <div class="cards-grid">
+
+        <!-- 04. 无框干净构图 -->
+        <article class="comp-card" data-comp-id="Layouts" data-comp-name="无框干净构图">
+          <div class="card-head">
+            <div class="card-title-group">
+              <div class="card-title-row">
+                <span class="card-index">04</span>
+                <h3 class="card-name">无框干净构图</h3>
+                <code class="card-id-tag">Layouts 去框版</code>
+              </div>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="Layouts">✅ 放进通用包</button>
+          </div>
+          <p class="card-explain">拿掉臃肿的圆角大卡片套壳，改用大留白、极细发丝线和字号反差，画面立刻像学术期刊一样透气。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>概念对比、双栏结论、知识拆解与金句屏</div>
+            <div><span class="fit-label avoid">别用于：</span>需要刻意模拟电脑弹窗或便利贴的局部 UI</div>
+          </div>
+
+          <div class="stage-wrap">
+            <div class="stage" id="stage-04">
+              <div class="stage-corner-badge"></div>
+              <div class="s04-inner">
+                <div class="s04-layout" id="s04-layout">
+                  <div class="s04-col">
+                    <span class="s04-kicker">SYSTEM 01 · 快思考</span>
+                    <h4 class="s04-heading">自动直觉反应</h4>
+                    <p class="s04-body">无需刻意消耗精力，依靠经验与启发式在毫秒间完成判断。</p>
+                  </div>
+                  <div class="s04-divider"></div>
+                  <div class="s04-col">
+                    <span class="s04-kicker">SYSTEM 02 · 慢思考</span>
+                    <h4 class="s04-heading">刻意理性推演</h4>
+                    <p class="s04-body">调动工作记忆逐条检验前提，速度较慢但能纠正直觉偏差。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <button type="button" class="ctrl-btn is-active" data-s04-mode="clean">新版：无框留白</button>
+                <button type="button" class="ctrl-btn" data-s04-mode="boxed">旧版：圆角卡片套壳</button>
+              </div>
+              <button type="button" class="replay-btn" data-replay="04">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05. 推拉聚焦镜头 -->
+        <article class="comp-card" data-comp-id="CameraRig" data-comp-name="推拉聚焦镜头">
+          <div class="card-head">
+            <div class="card-title-group">
+              <div class="card-title-row">
+                <span class="card-index">05</span>
+                <h3 class="card-name">推拉聚焦镜头</h3>
+                <code class="card-id-tag">CameraRig</code>
+              </div>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="CameraRig">✅ 放进通用包</button>
+          </div>
+          <p class="card-explain">像摄影机一样在画布上连续平滑推近细节再拉回全景，代替生硬的幻灯片硬切。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>从总览结构图推进到关键节点、局部公式放大</div>
+            <div><span class="fit-label avoid">别用于：</span>两个毫无关联的独立章节硬切换</div>
+          </div>
+
+          <div class="stage-wrap">
+            <div class="stage" id="stage-05">
+              <div class="stage-corner-badge"></div>
+              <div class="s05-hud" id="s05-hud">1.00× 全景概览</div>
+              <div class="s05-world" id="s05-world">
+                <svg width="100%" height="100%" viewBox="0 0 560 260" style="position:absolute; inset:0;">
+                  <line x1="115" y1="130" x2="365" y2="96" stroke="var(--st-hairline-strong)" stroke-width="1.2" />
+                  <line x1="365" y1="96" x2="435" y2="195" stroke="var(--st-hairline-strong)" stroke-width="1.2" stroke-dasharray="4 4" />
+                </svg>
+                <div class="s05-node" style="left: 20%; top: 50%;">
+                  <div class="s05-node-dot"></div>
+                  <div class="s05-node-title">前额叶皮层</div>
+                  <div class="s05-node-sub">工作记忆暂存</div>
+                </div>
+                <div class="s05-node is-target" style="left: 65%; top: 37%;">
+                  <div class="s05-node-dot"></div>
+                  <div class="s05-node-title">海马体 CA1 回路</div>
+                  <div class="s05-node-sub">长时程增强关键位点</div>
+                  <div class="s05-detail-reveal" id="s05-detail">突触权重 Δw = η · xᵢ · yⱼ</div>
+                </div>
+                <div class="s05-node" style="left: 78%; top: 76%;">
+                  <div class="s05-node-dot"></div>
+                  <div class="s05-node-title">杏仁核阈值</div>
+                  <div class="s05-node-sub">情绪唤醒调制</div>
+                </div>
+              </div>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <span style="font-size:11.5px; color:var(--shell-muted);">连续镜头：1.00× 全景 → 2.05× 推近「海马体」→ 拉回</span>
+              </div>
+              <button type="button" class="replay-btn" data-replay="05">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 06. 同向无缝切镜 -->
+        <article class="comp-card" data-comp-id="CameraCut" data-comp-name="同向无缝切镜">
+          <div class="card-head">
+            <div class="card-title-group">
+              <div class="card-title-row">
+                <span class="card-index">06</span>
+                <h3 class="card-name">同向无缝切镜</h3>
+                <code class="card-id-tag">CameraCut</code>
+              </div>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="CameraCut">✅ 放进通用包</button>
+          </div>
+          <p class="card-explain">上一镜向左加速冲出、下一镜以同样速度接力滑入并稳稳刹停，剪辑像一镜到底。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>同一节内“案例 A → 案例 B”或“条件 1 → 条件 2”</div>
+            <div><span class="fit-label avoid">别用于：</span>需要留出长停顿喘息的章节大转场</div>
+          </div>
+
+          <div class="stage-wrap">
+            <div class="stage" id="stage-06">
+              <div class="stage-corner-badge"></div>
+              <div class="s06-viewport">
+                <div class="s06-shot" id="s06-shot-a">
+                  <span class="s06-shot-kicker">SHOT A · 经典条件反射</span>
+                  <h4 class="s06-shot-title">铃声触发预期性唾液分泌</h4>
+                  <p class="s06-shot-desc">中性刺激与无条件刺激反复配对后，建立自动联结。</p>
+                </div>
+                <div class="s06-shot" id="s06-shot-b">
+                  <span class="s06-shot-kicker">SHOT B · 操作性条件反射</span>
+                  <h4 class="s06-shot-title">压杆后获得奖赏强化行为</h4>
+                  <p class="s06-shot-desc">行为后果的奖惩反向塑造未来发生概率，形成主动习得。</p>
+                </div>
+                <div class="s06-phase-pill" id="s06-phase">准备切镜…</div>
+              </div>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <span style="font-size:11.5px; color:var(--shell-muted);">左冲加速 + 轻微动态模糊 + 右侧同速接力刹停</span>
+              </div>
+              <button type="button" class="replay-btn" data-replay="06">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 07. 错峰呼吸出场 -->
+        <article class="comp-card" data-comp-id="StaggerGroup" data-comp-name="错峰呼吸出场">
+          <div class="card-head">
+            <div class="card-title-group">
+              <div class="card-title-row">
+                <span class="card-index">07</span>
+                <h3 class="card-name">错峰呼吸出场</h3>
+                <code class="card-id-tag">StaggerGroup</code>
+              </div>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="StaggerGroup">✅ 放进通用包</button>
+          </div>
+          <p class="card-explain">让多个元素按“先中心后两侧”的波浪错峰进场，告别全屏内容同时啪一下弹出的廉价感。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>多栏要点、流程步骤、对比项与多柱图表入场</div>
+            <div><span class="fit-label avoid">别用于：</span>必须同一毫秒齐闪对齐的硬核触发对比</div>
+          </div>
+
+          <div class="stage-wrap">
+            <div class="stage" id="stage-07">
+              <div class="stage-corner-badge"></div>
+              <div class="s07-inner" id="s07-grid">
+                <div class="s07-item">
+                  <span class="s07-num">01</span>
+                  <span class="s07-label">感知</span>
+                  <span class="s07-note">注意捕获信号</span>
+                </div>
+                <div class="s07-item">
+                  <span class="s07-num">02</span>
+                  <span class="s07-label">编码</span>
+                  <span class="s07-note">提取语义表征</span>
+                </div>
+                <div class="s07-item is-center">
+                  <span class="s07-num">03 ★</span>
+                  <span class="s07-label">巩固</span>
+                  <span class="s07-note">核心中枢先落位</span>
+                </div>
+                <div class="s07-item">
+                  <span class="s07-num">04</span>
+                  <span class="s07-label">提取</span>
+                  <span class="s07-note">线索激活重建</span>
+                </div>
+                <div class="s07-item">
+                  <span class="s07-num">05</span>
+                  <span class="s07-label">迁移</span>
+                  <span class="s07-note">跨情境泛化</span>
+                </div>
+              </div>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <button type="button" class="ctrl-btn is-active" data-s07-mode="stagger">错峰呼吸 (中心波浪)</button>
+                <button type="button" class="ctrl-btn" data-s07-mode="pop">同时硬弹出 (反例)</button>
+              </div>
+              <button type="button" class="replay-btn" data-replay="07">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== 第三组：文字与重点标注 ==================== -->
+    <section class="group-section" id="group-3">
+      <div class="group-header">
+        <div class="group-title-wrap">
+          <span class="group-num">GROUP 03</span>
+          <h2 class="group-title">第三组：文字与重点标注</h2>
+        </div>
+        <span class="group-desc">让大标题利落出现、关键数据定格看清、手绘划重点像老师在身边讲课</span>
+      </div>
+
+      <div class="cards-grid">
+
+        <!-- 08. 裁切浮现大标题 -->
+        <article class="comp-card" data-comp-id="SplitMaskText" data-comp-name="裁切浮现大标题">
+          <div class="card-head">
+            <div class="card-title-group">
+              <div class="card-title-row">
+                <span class="card-index">08</span>
+                <h3 class="card-name">裁切浮现大标题</h3>
+                <code class="card-id-tag">SplitMaskText</code>
+              </div>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="SplitMaskText">✅ 放进通用包</button>
+          </div>
+          <p class="card-explain">文字从隐形裁切缝隙里一行行利落升起，干净利落不晃眼，由真实 GSAP SplitText 驱动。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>章节主标题、核心命题金句、片头定调句</div>
+            <div><span class="fit-label avoid">别用于：</span>超过 40 字的大段正文（正文应直接可读）</div>
+          </div>
+
+          <div class="stage-wrap">
+            <div class="stage" id="stage-08">
+              <div class="stage-corner-badge"></div>
+              <div class="s08-inner">
+                <span class="s08-kicker" id="s08-kicker">GSAP SPLITTEXT · MASK: LINES</span>
+                <div class="s08-headline" id="s08-headline">记忆不是原样录像，<br>而是每一次提取时的<br>重新建构与改写。</div>
+                <div class="s08-rule" id="s08-rule"></div>
+              </div>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <span style="font-size:11.5px; color:var(--shell-muted);">真实 SplitText mask:"lines" 逐行裁切升起</span>
+              </div>
+              <button type="button" class="replay-btn" data-replay="08">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 09. 手绘圈选与荧光笔 -->
+        <article class="comp-card" data-comp-id="RoughAnnotation" data-comp-name="手绘圈选与荧光笔">
+          <div class="card-head">
+            <div class="card-title-group">
+              <div class="card-title-row">
+                <span class="card-index">09</span>
+                <h3 class="card-name">手绘圈选与荧光笔</h3>
+                <code class="card-id-tag">RoughAnnotation</code>
+              </div>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="RoughAnnotation">✅ 放进通用包</button>
+          </div>
+          <p class="card-explain">讲到哪就用真实手绘感的高亮、画圈、下划线或大括号实时标出来，帮观众一秒抓重点。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>旁白读到关键词时同步划重点、圈出核心变量</div>
+            <div><span class="fit-label avoid">别用于：</span>整段文字到处涂色（每屏最多标 1–2 处）</div>
+          </div>
+
+          <div class="stage-wrap">
+            <div class="stage" id="stage-09">
+              <div class="stage-corner-badge"></div>
+              <div class="s09-inner">
+                <span class="s09-kicker">同步旁白标重点 · 支持 4 种手绘笔触</span>
+                <div class="s09-sentence-wrap" id="s09-sentence">
+                  <svg class="s09-bracket-svg" id="s09-svg-bracket" viewBox="0 0 14 100" preserveAspectRatio="none">
+                    <path class="s09-path-bracket" d="M 11 2 Q 3 4 4 22 L 4 42 Q 4 49 0 50 Q 4 51 4 58 L 4 78 Q 3 96 11 98" fill="none" stroke="var(--st-accent-2)" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                  当复习间隔逐渐拉长，<span class="s09-mark" id="s09-mark-main">遗忘曲线斜率<svg class="s09-svg is-highlight" id="s09-svg-highlight" viewBox="0 0 140 34" preserveAspectRatio="none">
+                      <path class="s09-path-hi" d="M 3 19 Q 45 16 137 18" fill="none" stroke="var(--st-accent-2-soft)" stroke-width="18" stroke-linecap="round" />
+                      <path class="s09-path-hi" d="M 6 22 Q 72 20 134 21" fill="none" stroke="var(--st-accent-2-soft)" stroke-width="10" stroke-linecap="round" />
+                    </svg>
+                    <svg class="s09-svg" id="s09-svg-circle" viewBox="0 0 140 42" preserveAspectRatio="none">
+                      <path class="s09-path-cir" d="M 14 10 C 48 2, 118 4, 134 19 C 141 31, 98 39, 44 37 C 6 35, -2 19, 18 11" fill="none" stroke="var(--st-accent)" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <svg class="s09-svg" id="s09-svg-underline" viewBox="0 0 140 34" preserveAspectRatio="none">
+                      <path class="s09-path-ul" d="M 2 30 Q 38 33 74 29 T 138 31" fill="none" stroke="var(--st-accent)" stroke-width="2.2" stroke-linecap="round" />
+                      <path class="s09-path-ul" d="M 8 34 Q 65 36 130 33" fill="none" stroke="var(--st-accent)" stroke-width="1.4" stroke-linecap="round" />
+                    </svg></span>会趋于平缓；此时一次主动提取即可让保持率显著回升。
+                </div>
+              </div>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <button type="button" class="ctrl-btn is-active" data-s09-mode="highlight">荧光高亮</button>
+                <button type="button" class="ctrl-btn" data-s09-mode="circle">手绘圆圈</button>
+                <button type="button" class="ctrl-btn" data-s09-mode="underline">波浪下划线</button>
+                <button type="button" class="ctrl-btn" data-s09-mode="bracket">侧边大括号</button>
+              </div>
+              <button type="button" class="replay-btn" data-replay="09">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10. 核心数字滚动定格 -->
+        <article class="comp-card" data-comp-id="NumberTicker" data-comp-name="核心数字滚动定格">
+          <div class="card-head">
+            <div class="card-title-group">
+              <div class="card-title-row">
+                <span class="card-index">10</span>
+                <h3 class="card-name">核心数字滚动定格</h3>
+                <code class="card-id-tag">NumberTicker</code>
+              </div>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="NumberTicker">✅ 放进通用包</button>
+          </div>
+          <p class="card-explain">关键数据用等宽数字快速滚动并减速定格，不抖动不错位，专治“数字念完观众还没看清”。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>样本人数、实验均值、变化幅度等核心量化结论</div>
+            <div><span class="fit-label avoid">别用于：</span>普通历史年份或不需要强调量级的序号</div>
+          </div>
+
+          <div class="stage-wrap">
+            <div class="stage" id="stage-10">
+              <div class="stage-corner-badge"></div>
+              <div class="s10-inner">
+                <div class="s10-metric">
+                  <span class="s10-label">追踪样本量</span>
+                  <div class="s10-val-row">
+                    <span class="s10-num" id="s10-val-1">1,747</span>
+                    <span class="s10-unit">人</span>
+                  </div>
+                  <div class="s10-bar" id="s10-bar-1"></div>
+                </div>
+                <div class="s10-metric">
+                  <span class="s10-label">受试者均龄</span>
+                  <div class="s10-val-row">
+                    <span class="s10-num" id="s10-val-2">41.3</span>
+                    <span class="s10-unit">岁</span>
+                  </div>
+                  <div class="s10-bar" id="s10-bar-2"></div>
+                </div>
+                <div class="s10-metric">
+                  <span class="s10-label">视角偏转角</span>
+                  <div class="s10-val-row">
+                    <span class="s10-num is-accent" id="s10-val-3">+14.73</span>
+                    <span class="s10-unit">°</span>
+                  </div>
+                  <div class="s10-bar" id="s10-bar-3"></div>
+                </div>
+              </div>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <span style="font-size:11.5px; color:var(--shell-muted);">tabular-nums 等宽字距 + CustomEase 减速定格，零横向晃动</span>
+              </div>
+              <button type="button" class="replay-btn" data-replay="10">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 11. 极细引线标注 -->
+        <article class="comp-card" data-comp-id="CalloutLine" data-comp-name="极细引线标注">
+          <div class="card-head">
+            <div class="card-title-group">
+              <div class="card-title-row">
+                <span class="card-index">11</span>
+                <h3 class="card-name">极细引线标注</h3>
+                <code class="card-id-tag">CalloutLine</code>
+              </div>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="CalloutLine">✅ 放进通用包</button>
+          </div>
+          <p class="card-explain">用一条 1px 折线配一个小圆点和无框小字直接指向细节，绝不用笨重的卡通气泡框。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>函数拐点、实验曲线峰值、解剖/几何细节注解</div>
+            <div><span class="fit-label avoid">别用于：</span>超过 15 字的长句说明（引线旁只放短标签）</div>
+          </div>
+
+          <div class="stage-wrap">
+            <div class="stage" id="stage-11">
+              <div class="stage-corner-badge"></div>
+              <div class="s11-inner">
+                <svg width="100%" height="100%" viewBox="0 0 560 260">
+                  <!-- Baseline axis -->
+                  <line x1="60" y1="205" x2="500" y2="205" stroke="var(--st-hairline)" stroke-width="1" />
+                  <!-- Clean response curve -->
+                  <path id="s11-curve" d="M 75 198 C 145 196, 185 78, 250 78 C 315 78, 355 154, 480 156" fill="none" stroke="var(--st-ink)" stroke-width="2" stroke-linecap="round" />
+
+                  <!-- Callout 1: Peak -->
+                  <circle id="s11-dot-1" cx="250" cy="78" r="3.5" fill="var(--st-accent)" />
+                  <path id="s11-line-1" d="M 250 78 L 222 44 L 146 44" fill="none" stroke="var(--st-accent)" stroke-width="1.2" />
+                  <g id="s11-txt-1">
+                    <text x="140" y="40" text-anchor="end" class="s11-caption">黄金拐点</text>
+                    <text x="140" y="54" text-anchor="end" class="s11-subcap">τ = 0.62 s</text>
+                  </g>
+
+                  <!-- Callout 2: Plateau -->
+                  <circle id="s11-dot-2" cx="425" cy="154" r="3.5" fill="var(--st-accent-2)" />
+                  <path id="s11-line-2" d="M 425 154 L 448 118 L 496 118" fill="none" stroke="var(--st-accent-2)" stroke-width="1.2" />
+                  <g id="s11-txt-2">
+                    <text x="496" y="109" text-anchor="end" class="s11-caption">稳态平台期</text>
+                    <text x="496" y="132" text-anchor="end" class="s11-subcap">增益趋近饱和</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <span style="font-size:11.5px; color:var(--shell-muted);">由 GSAP DrawSVG 实时生长的 1px 折线引出无框注释</span>
+              </div>
+              <button type="button" class="replay-btn" data-replay="11">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== 第四组：连接、演化与画面质感 ==================== -->
+    <section class="group-section" id="group-4">
+      <div class="group-header">
+        <div class="group-title-wrap">
+          <span class="group-num">GROUP 04</span>
+          <h2 class="group-title">第四组：连接、演化与画面质感</h2>
+        </div>
+        <span class="group-desc">用线条生长、形态变形、因果脉冲与纸纹柔光，让抽象机制变得肉眼可见</span>
+      </div>
+
+      <div class="cards-grid">
+
+        <!-- 12. 矢量描边与形状变形 -->
+        <article class="comp-card" data-comp-id="DrawAndMorph" data-comp-name="矢量描边与形状变形">
+          <div class="card-head">
+            <div class="card-title-group">
+              <div class="card-title-row">
+                <span class="card-index">12</span>
+                <h3 class="card-name">矢量描边与形状变形</h3>
+                <code class="card-id-tag">DrawPath + MorphPath</code>
+              </div>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="DrawAndMorph">✅ 放进通用包</button>
+          </div>
+          <p class="card-explain">线条带光点一笔顺滑画出，旧图形直接丝滑变形演化成新图形，由 DrawSVG 与 MorphSVG 真实驱动。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>几何辅助线生长、公式演化、状态分布转换</div>
+            <div><span class="fit-label avoid">别用于：</span>位图照片或实拍截图之间硬变形</div>
+          </div>
+
+          <div class="stage-wrap">
+            <div class="stage" id="stage-12">
+              <div class="stage-corner-badge"></div>
+              <div class="s12-inner">
+                <!-- Left: DrawSVG + Traveling Tip -->
+                <div class="s12-pane">
+                  <svg width="210" height="165" viewBox="0 0 210 165">
+                    <path d="M 15 135 L 195 135" stroke="var(--st-hairline)" stroke-width="1" />
+                    <path id="s12-draw-path" d="M 20 130 C 48 130, 56 36, 98 36 C 140 36, 142 112, 190 66" fill="none" stroke="var(--st-accent)" stroke-width="2.4" stroke-linecap="round" />
+                    <circle id="s12-tip-dot" cx="20" cy="130" r="4" fill="var(--st-accent-2)" />
+                  </svg>
+                  <div class="s12-label"><strong>DrawSVG</strong> · 描边带笔尖光点</div>
+                </div>
+
+                <div class="s12-divider"></div>
+
+                <!-- Right: MorphSVG -->
+                <div class="s12-pane">
+                  <svg width="200" height="165" viewBox="0 0 200 165">
+                    <!-- Hidden morph targets -->
+                    <defs>
+                      <path id="s12-shape-a" d="M 100,28 C 130,28 154,52 154,82 C 154,112 130,136 100,136 C 70,136 46,112 46,82 C 46,52 70,28 100,28 Z" />
+                      <path id="s12-shape-b" d="M 100,48 C 146,48 176,63 176,82 C 176,101 146,116 100,116 C 54,116 24,101 24,82 C 24,63 54,48 100,48 Z" />
+                      <path id="s12-shape-c" d="M 100,26 L 164,132 L 36,132 Z" />
+                    </defs>
+                    <path id="s12-morph-shape" d="M 100,28 C 130,28 154,52 154,82 C 154,112 130,136 100,136 C 70,136 46,112 46,82 C 46,52 70,28 100,28 Z" fill="var(--st-accent-soft)" stroke="var(--st-accent)" stroke-width="2.2" />
+                  </svg>
+                  <div class="s12-label"><strong>MorphSVG</strong> · <span id="s12-morph-tag">态 A：圆域假设</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <button type="button" class="ctrl-btn is-active" data-s12-shape="a">态 A · 圆域</button>
+                <button type="button" class="ctrl-btn" data-s12-shape="b">态 B · 扁平分布</button>
+                <button type="button" class="ctrl-btn" data-s12-shape="c">态 C · 稳态三角</button>
+              </div>
+              <button type="button" class="replay-btn" data-replay="12">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 13. 定向信号脉冲 -->
+        <article class="comp-card" data-comp-id="SignalBeam" data-comp-name="定向信号脉冲">
+          <div class="card-head">
+            <div class="card-title-group">
+              <div class="card-title-row">
+                <span class="card-index">13</span>
+                <h3 class="card-name">定向信号脉冲</h3>
+                <code class="card-id-tag">SignalBeam</code>
+              </div>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="SignalBeam">✅ 放进通用包</button>
+          </div>
+          <p class="card-explain">让细小信号沿着弯曲路径平稳流向目标节点，一眼看清“谁激活谁、谁抑制谁”的因果链条。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>神经传导通路、负反馈闭环、数据与能量流向</div>
+            <div><span class="fit-label avoid">别用于：</span>超过 5 条线同时乱飞的高密度拓扑网（会显杂乱）</div>
+          </div>
+
+          <div class="stage-wrap">
+            <div class="stage" id="stage-13">
+              <div class="stage-corner-badge"></div>
+              <div class="s13-inner">
+                <svg width="100%" height="100%" viewBox="0 0 560 260">
+                  <!-- Base faint pathways -->
+                  <path id="s13-fwd-path" d="M 95 110 C 165 68, 215 68, 280 110 C 345 152, 395 152, 465 110" fill="none" stroke="var(--st-hairline-strong)" stroke-width="1.6" />
+                  <path id="s13-fb-path" d="M 465 110 C 390 212, 170 212, 95 110" fill="none" stroke="var(--st-hairline)" stroke-width="1.3" stroke-dasharray="4 4" />
+
+                  <!-- Soft pulse trail segments -->
+                  <path id="s13-fwd-trail" d="M 95 110 C 165 68, 215 68, 280 110 C 345 152, 395 152, 465 110" fill="none" stroke="var(--st-accent)" stroke-width="2.4" stroke-linecap="round" />
+                  <path id="s13-fb-trail" d="M 465 110 C 390 212, 170 212, 95 110" fill="none" stroke="var(--st-accent-2)" stroke-width="2" stroke-linecap="round" />
+
+                  <!-- Traveling signal beads -->
+                  <circle id="s13-bead-fwd" cx="95" cy="110" r="4.5" fill="var(--st-accent)" style="filter: drop-shadow(0 0 4px var(--st-accent));" />
+                  <circle id="s13-bead-fb" cx="465" cy="110" r="4" fill="var(--st-accent-2)" />
+
+                  <!-- Nodes -->
+                  <g>
+                    <circle cx="95" cy="110" r="7" fill="var(--st-bg)" stroke="var(--st-ink)" stroke-width="1.8" />
+                    <text x="95" y="84" text-anchor="middle" class="s13-node-text">输入刺激</text>
+                    <text x="95" y="138" text-anchor="middle" class="s13-node-sub">RECEPTOR</text>
+                  </g>
+                  <g>
+                    <circle cx="280" cy="110" r="7" fill="var(--st-bg)" stroke="var(--st-accent)" stroke-width="2" />
+                    <text x="280" y="84" text-anchor="middle" class="s13-node-text">中枢整合</text>
+                    <text x="280" y="138" text-anchor="middle" class="s13-node-sub">INTEGRATOR</text>
+                  </g>
+                  <g>
+                    <circle cx="465" cy="110" r="7" fill="var(--st-bg)" stroke="var(--st-ink)" stroke-width="1.8" />
+                    <text x="465" y="84" text-anchor="middle" class="s13-node-text">行为输出</text>
+                    <text x="465" y="138" text-anchor="middle" class="s13-node-sub">EFFECTOR</text>
+                  </g>
+
+                  <text x="280" y="205" text-anchor="middle" class="s13-node-sub">负反馈校正回路</text>
+                </svg>
+              </div>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <span style="font-size:11.5px; color:var(--shell-muted);">MotionPath + DrawSVG 沿弯曲路径平稳传导，无刺眼霓虹</span>
+              </div>
+              <button type="button" class="replay-btn" data-replay="13">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 14. 微噪点底质 + 柔和光影转场 -->
+        <article class="comp-card" data-comp-id="StageGrainAndLightLeak" data-comp-name="微噪点底质 + 柔和光影转场">
+          <div class="card-head">
+            <div class="card-title-group">
+              <div class="card-title-row">
+                <span class="card-index">14</span>
+                <h3 class="card-name">微噪点底质 + 柔和光影转场</h3>
+                <code class="card-id-tag">StageGrain + LightLeak</code>
+              </div>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="StageGrainAndLightLeak">✅ 放进通用包</button>
+          </div>
+          <p class="card-explain">给纯色屏幕加上极细微的纸纹颗粒去“塑料感”，并在段落切换时扫过一道柔光，过渡更舒服。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>背景去纯平塑料感、篇章之间的柔光过渡</div>
+            <div><span class="fit-label avoid">别用于：</span>过重颗粒盖住小字阅读，或刺眼的白屏闪光</div>
+          </div>
+
+          <div class="stage-wrap">
+            <div class="stage" id="stage-14">
+              <div class="stage-corner-badge"></div>
+              <div class="s14-inner">
+                <!-- Inline SVG Paper / Film Micro-Grain Overlay -->
+                <svg class="s14-grain-layer" id="s14-grain" width="100%" height="100%">
+                  <filter id="paperGrainFilter">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+                    <feColorMatrix type="saturate" values="0" />
+                  </filter>
+                  <rect width="100%" height="100%" filter="url(#paperGrainFilter)" />
+                </svg>
+
+                <!-- Soft Optical Light-Leak Sweep -->
+                <div class="s14-leak" id="s14-leak"></div>
+
+                <!-- Two Frameless Beats -->
+                <div class="s14-beat" id="s14-beat-a">
+                  <span class="s14-beat-kicker">ACT 01 · 提出观察</span>
+                  <h4 class="s14-beat-title">为什么单纯多读几遍效果很有限？</h4>
+                  <p class="s14-beat-desc">重复阅读带来熟悉感错觉，大脑并未真正练习检索路径。</p>
+                </div>
+
+                <div class="s14-beat" id="s14-beat-b" style="opacity:0;">
+                  <span class="s14-beat-kicker">ACT 02 · 揭示机制</span>
+                  <h4 class="s14-beat-title">闭卷提取强迫神经网络重建联结</h4>
+                  <p class="s14-beat-desc">每一次微小的提取困难，都会加深长时记忆的留存强度。</p>
+                </div>
+
+                <div class="s14-grain-badge" id="s14-grain-badge">纸纹微噪点：ON (8.5% 柔化)</div>
+              </div>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <button type="button" class="ctrl-btn is-active" id="s14-grain-toggle">微噪点：开</button>
+                <button type="button" class="ctrl-btn" id="s14-leak-trigger">触发柔光转场</button>
+              </div>
+              <button type="button" class="replay-btn" data-replay="14">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sticky Bottom Summary & Copy Bar -->
+  <footer class="bottom-bar">
+    <div class="bottom-inner">
+      <div class="bottom-status">
+        <span>已保留 <span class="count-strong" id="kept-count">14 / 14</span> 个通用组件</span>
+        <span class="dropped-hint" id="dropped-hint">全部保留中，可随时点卡片右上角调整取舍</span>
+      </div>
+      <div class="bottom-actions">
+        <button type="button" class="btn-ghost" id="reset-keep-btn" style="display:none;">全部恢复保留</button>
+        <button type="button" class="btn-primary" id="copy-list-btn">一键复制我的通用包清单</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Real Local GSAP 3.15.1 (Zero External CDNs) -->
+  <script src="real-gsap/node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="real-gsap/node_modules/gsap/dist/CustomEase.min.js"></script>
+  <script src="real-gsap/node_modules/gsap/dist/SplitText.min.js"></script>
+  <script src="real-gsap/node_modules/gsap/dist/DrawSVGPlugin.min.js"></script>
+  <script src="real-gsap/node_modules/gsap/dist/MorphSVGPlugin.min.js"></script>
+  <script src="real-gsap/node_modules/gsap/dist/MotionPathPlugin.min.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      if (typeof gsap === "undefined") {
+        console.error("GSAP failed to load from local dist.");
+        return;
+      }
+
+      gsap.registerPlugin(CustomEase, SplitText, DrawSVGPlugin, MorphSVGPlugin, MotionPathPlugin);
+
+      // Register calibrated HyperFrames / editorial motion curves
+      CustomEase.create("hfEO", "M0,0 C0.16,1 0.3,1 1,1");
+      CustomEase.create("hfIn", "M0,0 C0.55,0 0.85,0.2 1,1");
+      CustomEase.create("hfOut", "M0,0 C0.15,0.8 0.35,1 1,1");
+
+      // =========================================================
+      // 1. GLOBAL 3-DISCIPLINE THEME SWITCHER
+      // =========================================================
+      const themeBtns = Array.from(document.querySelectorAll("[data-set-theme]"));
+      const triptychCards = Array.from(document.querySelectorAll("[data-pick-theme]"));
+
+      function setGlobalTheme(theme) {
+        document.body.setAttribute("data-stage-theme", theme);
+        themeBtns.forEach((btn) => {
+          btn.classList.toggle("is-active", btn.dataset.setTheme === theme);
+        });
+        triptychCards.forEach((card) => {
+          const isCur = card.dataset.pickTheme === theme;
+          card.classList.toggle("is-current", isCur);
+          const tag = card.querySelector(".s03-mini-active");
+          if (tag) tag.textContent = isCur ? "● 当前" : "";
+        });
+      }
+
+      themeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => setGlobalTheme(btn.dataset.setTheme));
+      });
+      triptychCards.forEach((card) => {
+        card.addEventListener("click", () => setGlobalTheme(card.dataset.pickTheme));
+      });
+
+      // =========================================================
+      // 2. KEEP / DROP DECISION STATE + COPY BAR
+      // =========================================================
+      const compCards = Array.from(document.querySelectorAll(".comp-card"));
+      const stateKeep = new Map();
+      compCards.forEach((card) => stateKeep.set(card.dataset.compId, true));
+
+      const keptCountEl = document.getElementById("kept-count");
+      const droppedHintEl = document.getElementById("dropped-hint");
+      const resetKeepBtn = document.getElementById("reset-keep-btn");
+      const copyListBtn = document.getElementById("copy-list-btn");
+
+      function refreshDecisionUI() {
+        const total = compCards.length;
+        let kept = 0;
+        const droppedNames = [];
+        compCards.forEach((card) => {
+          const id = card.dataset.compId;
+          const isKept = stateKeep.get(id);
+          if (isKept) kept += 1;
+          else droppedNames.push(card.dataset.compName);
+          card.classList.toggle("is-dropped", !isKept);
+          const btn = card.querySelector("[data-toggle-keep]");
+          if (btn) {
+            btn.classList.toggle("is-dropped", !isKept);
+            btn.textContent = isKept ? "✅ 放进通用包" : "❌ 先砍掉";
+          }
+        });
+        keptCountEl.textContent = kept + " / " + total;
+        if (droppedNames.length === 0) {
+          droppedHintEl.textContent = "全部保留中，可随时点卡片右上角调整取舍";
+          resetKeepBtn.style.display = "none";
+        } else {
+          droppedHintEl.textContent = "已先砍掉 " + droppedNames.length + " 个：" + droppedNames.join("、");
+          resetKeepBtn.style.display = "inline-flex";
+        }
+      }
+
+      document.querySelectorAll("[data-toggle-keep]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.toggleKeep;
+          stateKeep.set(id, !stateKeep.get(id));
+          refreshDecisionUI();
+        });
+      });
+
+      resetKeepBtn.addEventListener("click", () => {
+        stateKeep.forEach((_, k) => stateKeep.set(k, true));
+        refreshDecisionUI();
+      });
+
+      copyListBtn.addEventListener("click", async () => {
+        const keptLines = [];
+        const droppedLines = [];
+        compCards.forEach((card, idx) => {
+          const id = card.dataset.compId;
+          const name = card.dataset.compName;
+          const num = String(idx + 1).padStart(2, "0");
+          const line = `- ${num}. ${name} (\`${id}\`)`;
+          if (stateKeep.get(id)) keptLines.push(line);
+          else droppedLines.push(line);
+        });
+
+        const summary = [
+          `【study-video-studio 通用包组件筛选结果 (${keptLines.length}/14 保留)】`,
+          "",
+          "✅ 放进通用包：",
+          ...keptLines,
+          "",
+          droppedLines.length ? "❌ 本轮先砍掉：\n" + droppedLines.join("\n") : "❌ 本轮先砍掉：无"
+        ].join("\n");
+
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(summary);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = summary;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          copyListBtn.classList.add("is-copied");
+          copyListBtn.textContent = "✓ 已复制通用包清单";
+          setTimeout(() => {
+            copyListBtn.classList.remove("is-copied");
+            copyListBtn.textContent = "一键复制我的通用包清单";
+          }, 2000);
+        } catch (err) {
+          console.warn("Copy failed:", err);
+        }
+      });
+
+      // =========================================================
+      // 3. STAGE CONTROLLERS (CLEAN TIMELINE MANAGEMENT)
+      // =========================================================
+      const controllers = {};
+      const activeTimelines = {};
+
+      function resetTimeline(key) {
+        if (activeTimelines[key]) {
+          activeTimelines[key].kill();
+          activeTimelines[key] = null;
+        }
+      }
+
+      // --- Stage 01: elasticTimeline ---
+      (function setup01() {
+        const waveEl = document.getElementById("s01-wave");
+        const heights = [18, 28, 38, 24, 34, 42, 20, 14, 26, 36, 44, 30, 22, 40, 46, 32, 26, 38, 18, 12, 28, 36, 44, 32, 22, 34, 26, 16];
+        heights.forEach((h, i) => {
+          const bar = document.createElement("div");
+          bar.className = "s01-bar";
+          bar.style.height = h + "px";
+          bar.dataset.idx = String(i);
+          waveEl.appendChild(bar);
+        });
+
+        const bars = Array.from(waveEl.querySelectorAll(".s01-bar"));
+        const phrases = Array.from(document.querySelectorAll("#s01-phrases .s01-phrase-label"));
+        const beats = Array.from(document.querySelectorAll("#s01-beats .s01-beat-card"));
+        const playhead = document.getElementById("s01-playhead");
+        const slider = document.getElementById("s01-speed-slider");
+        const speedReadout = document.getElementById("s01-speed-readout");
+        const durReadout = document.getElementById("s01-dur-readout");
+        const baseDur = 4.8;
+        let currentSpeed = 1.0;
+
+        function updateVisualState(progress) {
+          const seg = progress < 0.30 ? 0 : progress < 0.70 ? 1 : 2;
+          phrases.forEach((el, i) => el.classList.toggle("is-lit", i === seg));
+          beats.forEach((el, i) => el.classList.toggle("is-lit", i === seg));
+          const cutoff = Math.floor(progress * bars.length);
+          bars.forEach((bar, i) => bar.classList.toggle("is-passed", i <= cutoff));
+        }
+
+        function updateReadouts(speed) {
+          const tag = speed < 0.9 ? "慢读" : speed > 1.15 ? "快读" : "标准";
+          speedReadout.textContent = speed.toFixed(2) + "× " + tag;
+          durReadout.textContent = (baseDur / speed).toFixed(2) + "s";
+        }
+
+        slider.addEventListener("input", () => {
+          currentSpeed = parseFloat(slider.value);
+          updateReadouts(currentSpeed);
+          if (activeTimelines["01"]) {
+            activeTimelines["01"].timeScale(currentSpeed);
+          }
+        });
+
+        controllers["01"] = function play01() {
+          resetTimeline("01");
+          updateReadouts(currentSpeed);
+          gsap.set(playhead, { left: "0%" });
+          updateVisualState(0);
+
+          const proxy = { p: 0 };
+          const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.45 });
+          tl.to(proxy, {
+            p: 1,
+            duration: baseDur,
+            ease: "none",
+            onUpdate: () => {
+              playhead.style.left = (proxy.p * 100).toFixed(2) + "%";
+              updateVisualState(proxy.p);
+            }
+          });
+          tl.timeScale(currentSpeed);
+          activeTimelines["01"] = tl;
+        };
+      })();
+
+      // --- Stage 02: Easing Race ---
+      (function setup02() {
+        const puckLinear = document.getElementById("s02-puck-linear");
+        const puckEO = document.getElementById("s02-puck-eo");
+        const velLinear = document.getElementById("s02-vel-linear");
+        const velEO = document.getElementById("s02-vel-eo");
+
+        controllers["02"] = function play02() {
+          resetTimeline("02");
+          const rail = puckLinear.parentElement;
+          const dist = Math.max(180, rail.clientWidth - 26);
+          gsap.set([puckLinear, puckEO], { x: 0 });
+
+          const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.9 });
+          tl.to(puckLinear, {
+            x: dist,
+            duration: 1.75,
+            ease: "none",
+            onStart: () => { velLinear.textContent = "linear · 恒速移动"; },
+            onComplete: () => { velLinear.textContent = "linear · 撞墙急停"; }
+          }, 0);
+
+          tl.to(puckEO, {
+            x: dist,
+            duration: 1.75,
+            ease: "hfEO",
+            onStart: () => { velEO.textContent = "CustomEase · 迅速启动"; },
+            onUpdate: function () {
+              if (this.progress() > 0.35) velEO.textContent = "CustomEase · 丝滑减速落位";
+            }
+          }, 0);
+          activeTimelines["02"] = tl;
+        };
+      })();
+
+      // --- Stage 03: Theme Triptych ---
+      (function setup03() {
+        const sparks = document.querySelectorAll("#stage-03 .s03-spark");
+        const vals = document.querySelectorAll("#stage-03 .s03-mini-val");
+
+        controllers["03"] = function play03() {
+          resetTimeline("03");
+          gsap.set(sparks, { drawSVG: "0%" });
+          gsap.set(vals, { opacity: 0, y: 8 });
+          const tl = gsap.timeline();
+          tl.to(vals, { opacity: 1, y: 0, duration: 0.55, stagger: 0.08, ease: "hfEO" }, 0)
+            .to(sparks, { drawSVG: "100%", duration: 0.9, stagger: 0.08, ease: "hfEO" }, 0.1);
+          activeTimelines["03"] = tl;
+        };
+      })();
+
+      // --- Stage 04: Frameless Layouts vs Boxed ---
+      (function setup04() {
+        const layout = document.getElementById("s04-layout");
+        const btns = Array.from(document.querySelectorAll("[data-s04-mode]"));
+        let mode = "clean";
+
+        function applyMode(nextMode, animate) {
+          mode = nextMode;
+          btns.forEach((b) => b.classList.toggle("is-active", b.dataset.s04Mode === mode));
+          layout.classList.toggle("is-boxed", mode === "boxed");
+          if (animate) {
+            resetTimeline("04");
+            const cols = layout.querySelectorAll(".s04-col");
+            const tl = gsap.timeline();
+            tl.fromTo(cols, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.55, stagger: 0.1, ease: "hfEO" });
+            activeTimelines["04"] = tl;
+          }
+        }
+
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => applyMode(btn.dataset.s04Mode, true));
+        });
+
+        controllers["04"] = function play04() {
+          applyMode(mode, true);
+        };
+      })();
+
+      // --- Stage 05: CameraRig ---
+      (function setup05() {
+        const world = document.getElementById("s05-world");
+        const hud = document.getElementById("s05-hud");
+        const detail = document.getElementById("s05-detail");
+
+        controllers["05"] = function play05() {
+          resetTimeline("05");
+          gsap.set(world, { scale: 1, x: 0, y: 0, transformOrigin: "50% 50%" });
+          gsap.set(detail, { opacity: 0 });
+          hud.textContent = "1.00× 全景概览";
+
+          const w = world.clientWidth || 560;
+          const h = world.clientHeight || 260;
+          // Focus on node at left: 65%, top: 37%
+          const targetX = -(w * 0.65 - w * 0.5) * 1.95;
+          const targetY = -(h * 0.37 - h * 0.5) * 1.95;
+
+          const proxy = { zoom: 1.0 };
+          const tl = gsap.timeline();
+          tl.to(world, {
+            scale: 2.05,
+            x: targetX,
+            y: targetY,
+            duration: 1.45,
+            ease: "hfEO",
+            onUpdate: () => {
+              const s = gsap.getProperty(world, "scale");
+              hud.textContent = Number(s).toFixed(2) + "× 推近局部";
+            }
+          }, 0.45)
+            .to(detail, { opacity: 1, duration: 0.4, ease: "hfEO" }, 1.2)
+            .to({}, { duration: 1.05 })
+            .to(detail, { opacity: 0, duration: 0.35 }, ">")
+            .to(world, {
+              scale: 1,
+              x: 0,
+              y: 0,
+              duration: 1.3,
+              ease: "hfEO",
+              onUpdate: () => {
+                const s = gsap.getProperty(world, "scale");
+                hud.textContent = Number(s).toFixed(2) + "× " + (s < 1.05 ? "回到全景" : "拉回中");
+              }
+            }, "<0.05");
+          activeTimelines["05"] = tl;
+        };
+      })();
+
+      // --- Stage 06: CameraCut ---
+      (function setup06() {
+        const shotA = document.getElementById("s06-shot-a");
+        const shotB = document.getElementById("s06-shot-b");
+        const phase = document.getElementById("s06-phase");
+
+        controllers["06"] = function play06() {
+          resetTimeline("06");
+          const w = shotA.parentElement.clientWidth || 560;
+          gsap.set(shotA, { x: 0, opacity: 1, filter: "blur(0px)" });
+          gsap.set(shotB, { x: w * 0.95, opacity: 0.9, filter: "blur(5px)" });
+          phase.textContent = "镜头 A 定格阅读";
+
+          const tl = gsap.timeline();
+          tl.to({}, { duration: 0.85 })
+            .to(shotA, {
+              x: -w * 0.95,
+              opacity: 0.4,
+              filter: "blur(5px)",
+              duration: 0.36,
+              ease: "hfIn",
+              onStart: () => { phase.textContent = "镜头 A 向左加速冲出…"; }
+            })
+            .to(shotB, {
+              x: 0,
+              opacity: 1,
+              filter: "blur(0px)",
+              duration: 0.56,
+              ease: "hfOut",
+              onStart: () => { phase.textContent = "镜头 B 同速接力刹停"; },
+              onComplete: () => { phase.textContent = "无缝落位完成"; }
+            }, "-=0.06");
+          activeTimelines["06"] = tl;
+        };
+      })();
+
+      // --- Stage 07: StaggerGroup ---
+      (function setup07() {
+        const items = Array.from(document.querySelectorAll("#s07-grid .s07-item"));
+        const btns = Array.from(document.querySelectorAll("[data-s07-mode]"));
+        let mode = "stagger";
+
+        function play07() {
+          resetTimeline("07");
+          const tl = gsap.timeline();
+          if (mode === "stagger") {
+            gsap.set(items, { opacity: 0, y: 20 });
+            tl.to(items, {
+              opacity: 1,
+              y: 0,
+              duration: 0.65,
+              ease: "hfEO",
+              stagger: { each: 0.09, from: "center" }
+            });
+          } else {
+            gsap.set(items, { opacity: 0, scale: 0.94, y: 0 });
+            tl.to(items, {
+              opacity: 1,
+              scale: 1,
+              duration: 0.14,
+              ease: "none",
+              stagger: 0
+            });
+          }
+          activeTimelines["07"] = tl;
+        }
+
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            mode = btn.dataset.s07Mode;
+            btns.forEach((b) => b.classList.toggle("is-active", b.dataset.s07Mode === mode));
+            play07();
+          });
+        });
+
+        controllers["07"] = play07;
+      })();
+
+      // --- Stage 08: SplitMaskText (REAL GSAP SplitText) ---
+      (function setup08() {
+        const headline = document.getElementById("s08-headline");
+        const kicker = document.getElementById("s08-kicker");
+        const rule = document.getElementById("s08-rule");
+        let splitInstance = null;
+
+        controllers["08"] = function play08() {
+          resetTimeline("08");
+          if (splitInstance) {
+            splitInstance.revert();
+            splitInstance = null;
+          }
+          splitInstance = SplitText.create(headline, {
+            type: "lines",
+            mask: "lines"
+          });
+
+          gsap.set(kicker, { opacity: 0, y: 6 });
+          gsap.set(rule, { scaleX: 0 });
+          gsap.set(splitInstance.lines, { yPercent: 112 });
+
+          const tl = gsap.timeline();
+          tl.to(kicker, { opacity: 1, y: 0, duration: 0.45, ease: "hfEO" }, 0)
+            .to(splitInstance.lines, {
+              yPercent: 0,
+              duration: 0.85,
+              stagger: 0.12,
+              ease: "hfEO"
+            }, 0.08)
+            .to(rule, { scaleX: 1, duration: 0.6, ease: "hfEO" }, 0.38);
+          activeTimelines["08"] = tl;
+        };
+      })();
+
+      // --- Stage 09: RoughAnnotation ---
+      (function setup09() {
+        const btns = Array.from(document.querySelectorAll("[data-s09-mode]"));
+        const hiPaths = document.querySelectorAll("#s09-svg-highlight path");
+        const cirPaths = document.querySelectorAll("#s09-svg-circle path");
+        const ulPaths = document.querySelectorAll("#s09-svg-underline path");
+        const brPaths = document.querySelectorAll("#s09-svg-bracket path");
+        let mode = "highlight";
+
+        function hideAll() {
+          gsap.set([hiPaths, cirPaths, ulPaths, brPaths], { drawSVG: "0%", opacity: 0 });
+        }
+
+        function play09() {
+          resetTimeline("09");
+          hideAll();
+          const tl = gsap.timeline();
+          if (mode === "highlight") {
+            gsap.set(hiPaths, { opacity: 1 });
+            tl.to(hiPaths, { drawSVG: "100%", duration: 0.55, stagger: 0.16, ease: "hfEO" });
+          } else if (mode === "circle") {
+            gsap.set(cirPaths, { opacity: 1 });
+            tl.to(cirPaths, { drawSVG: "100%", duration: 0.72, ease: "hfEO" });
+          } else if (mode === "underline") {
+            gsap.set(ulPaths, { opacity: 1 });
+            tl.to(ulPaths, { drawSVG: "100%", duration: 0.55, stagger: 0.14, ease: "hfEO" });
+          } else if (mode === "bracket") {
+            gsap.set(brPaths, { opacity: 1 });
+            tl.to(brPaths, { drawSVG: "100%", duration: 0.65, ease: "hfEO" });
+          }
+          activeTimelines["09"] = tl;
+        }
+
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            mode = btn.dataset.s09Mode;
+            btns.forEach((b) => b.classList.toggle("is-active", b.dataset.s09Mode === mode));
+            play09();
+          });
+        });
+
+        controllers["09"] = play09;
+      })();
+
+      // --- Stage 10: NumberTicker ---
+      (function setup10() {
+        const el1 = document.getElementById("s10-val-1");
+        const el2 = document.getElementById("s10-val-2");
+        const el3 = document.getElementById("s10-val-3");
+        const bars = [
+          document.getElementById("s10-bar-1"),
+          document.getElementById("s10-bar-2"),
+          document.getElementById("s10-bar-3")
+        ];
+
+        controllers["10"] = function play10() {
+          resetTimeline("10");
+          const p = { v1: 0, v2: 0, v3: 0 };
+          el1.textContent = "0";
+          el2.textContent = "0.0";
+          el3.textContent = "+0.00";
+          gsap.set(bars, { scaleX: 0 });
+
+          const tl = gsap.timeline();
+          tl.to(p, {
+            v1: 1747,
+            duration: 1.3,
+            ease: "hfEO",
+            onUpdate: () => {
+              el1.textContent = Math.round(p.v1).toLocaleString("en-US");
+            }
+          }, 0)
+            .to(p, {
+              v2: 41.3,
+              duration: 1.35,
+              ease: "hfEO",
+              onUpdate: () => {
+                el2.textContent = p.v2.toFixed(1);
+              }
+            }, 0.08)
+            .to(p, {
+              v3: 14.73,
+              duration: 1.45,
+              ease: "hfEO",
+              onUpdate: () => {
+                el3.textContent = "+" + p.v3.toFixed(2);
+              }
+            }, 0.16)
+            .to(bars, { scaleX: 1, duration: 0.6, stagger: 0.08, ease: "hfEO" }, 0.25);
+
+          activeTimelines["10"] = tl;
+        };
+      })();
+
+      // --- Stage 11: CalloutLine ---
+      (function setup11() {
+        const curve = document.getElementById("s11-curve");
+        const dot1 = document.getElementById("s11-dot-1");
+        const line1 = document.getElementById("s11-line-1");
+        const txt1 = document.getElementById("s11-txt-1");
+        const dot2 = document.getElementById("s11-dot-2");
+        const line2 = document.getElementById("s11-line-2");
+        const txt2 = document.getElementById("s11-txt-2");
+
+        controllers["11"] = function play11() {
+          resetTimeline("11");
+          gsap.set([curve, line1, line2], { drawSVG: "0%" });
+          gsap.set([dot1, dot2], { scale: 0, transformOrigin: "50% 50%" });
+          gsap.set([txt1, txt2], { opacity: 0, y: 4 });
+
+          const tl = gsap.timeline();
+          tl.to(curve, { drawSVG: "100%", duration: 0.85, ease: "hfEO" }, 0)
+            .to(dot1, { scale: 1, duration: 0.25, ease: "back.out(2)" }, 0.45)
+            .to(line1, { drawSVG: "100%", duration: 0.5, ease: "hfEO" }, 0.55)
+            .to(txt1, { opacity: 1, y: 0, duration: 0.4, ease: "hfEO" }, 0.78)
+            .to(dot2, { scale: 1, duration: 0.25, ease: "back.out(2)" }, 0.85)
+            .to(line2, { drawSVG: "100%", duration: 0.5, ease: "hfEO" }, 0.95)
+            .to(txt2, { opacity: 1, y: 0, duration: 0.4, ease: "hfEO" }, 1.15);
+          activeTimelines["11"] = tl;
+        };
+      })();
+
+      // --- Stage 12: DrawPath + MorphPath ---
+      (function setup12() {
+        const drawPath = document.getElementById("s12-draw-path");
+        const tipDot = document.getElementById("s12-tip-dot");
+        const morphShape = document.getElementById("s12-morph-shape");
+        const morphTag = document.getElementById("s12-morph-tag");
+        const btns = Array.from(document.querySelectorAll("[data-s12-shape]"));
+
+        const shapeMeta = {
+          a: { sel: "#s12-shape-a", label: "态 A：圆域假设" },
+          b: { sel: "#s12-shape-b", label: "态 B：扁平分布" },
+          c: { sel: "#s12-shape-c", label: "态 C：稳态三角" }
+        };
+
+        function morphTo(key) {
+          btns.forEach((b) => b.classList.toggle("is-active", b.dataset.s12Shape === key));
+          morphTag.textContent = shapeMeta[key].label;
+          gsap.to(morphShape, {
+            morphSVG: shapeMeta[key].sel,
+            duration: 0.75,
+            ease: "hfEO"
+          });
+        }
+
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => morphTo(btn.dataset.s12Shape));
+        });
+
+        controllers["12"] = function play12() {
+          resetTimeline("12");
+          gsap.set(drawPath, { drawSVG: "0%" });
+          gsap.set(tipDot, { opacity: 1 });
+          gsap.set(morphShape, { morphSVG: "#s12-shape-a" });
+          btns.forEach((b) => b.classList.toggle("is-active", b.dataset.s12Shape === "a"));
+          morphTag.textContent = shapeMeta.a.label;
+
+          const tl = gsap.timeline();
+          tl.to(drawPath, { drawSVG: "100%", duration: 1.35, ease: "hfEO" }, 0)
+            .to(tipDot, {
+              motionPath: { path: drawPath, align: drawPath, alignOrigin: [0.5, 0.5] },
+              duration: 1.35,
+              ease: "hfEO"
+            }, 0)
+            .to(morphShape, {
+              morphSVG: "#s12-shape-b",
+              duration: 0.75,
+              ease: "hfEO",
+              onStart: () => {
+                btns.forEach((b) => b.classList.toggle("is-active", b.dataset.s12Shape === "b"));
+                morphTag.textContent = shapeMeta.b.label;
+              }
+            }, 0.35)
+            .to(morphShape, {
+              morphSVG: "#s12-shape-c",
+              duration: 0.75,
+              ease: "hfEO",
+              onStart: () => {
+                btns.forEach((b) => b.classList.toggle("is-active", b.dataset.s12Shape === "c"));
+                morphTag.textContent = shapeMeta.c.label;
+              }
+            }, 1.35);
+
+          activeTimelines["12"] = tl;
+        };
+      })();
+
+      // --- Stage 13: SignalBeam ---
+      (function setup13() {
+        const fwdPath = document.getElementById("s13-fwd-path");
+        const fbPath = document.getElementById("s13-fb-path");
+        const fwdTrail = document.getElementById("s13-fwd-trail");
+        const fbTrail = document.getElementById("s13-fb-trail");
+        const beadFwd = document.getElementById("s13-bead-fwd");
+        const beadFb = document.getElementById("s13-bead-fb");
+
+        controllers["13"] = function play13() {
+          resetTimeline("13");
+          gsap.set(fwdTrail, { drawSVG: "0% 0%" });
+          gsap.set(fbTrail, { drawSVG: "0% 0%" });
+          gsap.set(beadFwd, { opacity: 1 });
+          gsap.set(beadFb, { opacity: 0 });
+
+          const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.45 });
+          tl.to(beadFwd, {
+            motionPath: { path: fwdPath, align: fwdPath, alignOrigin: [0.5, 0.5] },
+            duration: 1.45,
+            ease: "sine.inOut"
+          }, 0)
+            .fromTo(fwdTrail, { drawSVG: "0% 10%" }, { drawSVG: "90% 100%", duration: 1.45, ease: "sine.inOut" }, 0)
+            .set(beadFwd, { opacity: 0.25 }, 1.45)
+            .set(beadFb, { opacity: 1 }, 1.5)
+            .to(beadFb, {
+              motionPath: { path: fbPath, align: fbPath, alignOrigin: [0.5, 0.5] },
+              duration: 1.35,
+              ease: "sine.inOut"
+            }, 1.5)
+            .fromTo(fbTrail, { drawSVG: "0% 12%" }, { drawSVG: "88% 100%", duration: 1.35, ease: "sine.inOut" }, 1.5)
+            .set(beadFb, { opacity: 0 }, 2.85);
+
+          activeTimelines["13"] = tl;
+        };
+      })();
+
+      // --- Stage 14: StageGrain + LightLeak ---
+      (function setup14() {
+        const grainLayer = document.getElementById("s14-grain");
+        const grainBadge = document.getElementById("s14-grain-badge");
+        const grainToggle = document.getElementById("s14-grain-toggle");
+        const leakTrigger = document.getElementById("s14-leak-trigger");
+        const leak = document.getElementById("s14-leak");
+        const beatA = document.getElementById("s14-beat-a");
+        const beatB = document.getElementById("s14-beat-b");
+
+        let grainOn = true;
+        let showingB = false;
+
+        grainToggle.addEventListener("click", () => {
+          grainOn = !grainOn;
+          grainLayer.classList.toggle("is-off", !grainOn);
+          grainToggle.classList.toggle("is-active", grainOn);
+          grainToggle.textContent = grainOn ? "微噪点：开" : "微噪点：关";
+          grainBadge.textContent = grainOn ? "纸纹微噪点：ON (8.5% 柔化)" : "纸纹微噪点：OFF (纯平底色)";
+        });
+
+        function runLightLeakSweep() {
+          resetTimeline("14");
+          const fromEl = showingB ? beatB : beatA;
+          const toEl = showingB ? beatA : beatB;
+          showingB = !showingB;
+
+          gsap.set(leak, { xPercent: 0, opacity: 0 });
+          const tl = gsap.timeline();
+          tl.to(leak, { xPercent: 280, opacity: 0.95, duration: 0.55, ease: "sine.in" }, 0)
+            .to(leak, { xPercent: 480, opacity: 0, duration: 0.65, ease: "sine.out" }, 0.55)
+            .to(fromEl, { opacity: 0, y: -6, duration: 0.45, ease: "hfIn" }, 0.15)
+            .fromTo(toEl, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "hfEO" }, 0.42);
+          activeTimelines["14"] = tl;
+        }
+
+        leakTrigger.addEventListener("click", runLightLeakSweep);
+
+        controllers["14"] = function play14() {
+          showingB = false;
+          gsap.set(beatA, { opacity: 1, y: 0 });
+          gsap.set(beatB, { opacity: 0, y: 10 });
+          gsap.set(leak, { xPercent: 0, opacity: 0 });
+          runLightLeakSweep();
+        };
+      })();
+
+      // =========================================================
+      // 4. REPLAY BUTTONS + INTERSECTION OBSERVER AUTO-PLAY
+      // =========================================================
+      document.querySelectorAll("[data-replay]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.replay;
+          if (controllers[id]) controllers[id]();
+        });
+      });
+
+      document.getElementById("replay-all-btn").addEventListener("click", () => {
+        Object.keys(controllers).sort().forEach((id) => controllers[id]());
+      });
+
+      const playedOnce = new Set();
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const stageId = entry.target.id.replace("stage-", "");
+            if (!playedOnce.has(stageId) && controllers[stageId]) {
+              playedOnce.add(stageId);
+              controllers[stageId]();
+            }
+          }
+        });
+      }, { threshold: 0.25 });
+
+      document.querySelectorAll(".stage[id^='stage-']").forEach((el) => observer.observe(el));
+
+      // Immediately ensure top-row stages start smoothly even before scroll
+      requestAnimationFrame(() => {
+        ["01", "02"].forEach((id) => {
+          if (!playedOnce.has(id) && controllers[id]) {
+            playedOnce.add(id);
+            controllers[id]();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

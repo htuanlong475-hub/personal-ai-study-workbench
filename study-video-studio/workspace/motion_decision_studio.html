@@ -1,0 +1,4399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Video Studio · 动效架构与去 AI 化视觉决策工作台</title>
+<style>
+:root {
+  --bg-paper: #F6F4EF;
+  --bg-tint: #EFECE4;
+  --bg-sheet: #FAF9F5;
+  --ink-primary: #171614;
+  --ink-secondary: #43403A;
+  --ink-muted: #666159;
+  --rule-hair: #DFDBD2;
+  --rule-strong: #171614;
+  --accent-vermilion: #C84B31;
+  --accent-cobalt: #1E4FA3;
+  --accent-teal: #1D6F63;
+  --accent-amber: #A66E14;
+  --font-serif: "Georgia", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STZhongsong", serif;
+  --font-sans: "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", "Consolas", "Courier New", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 0 0 96px 0;
+  background: var(--bg-paper);
+  color: var(--ink-primary);
+  overflow-x: hidden;
+}
+
+/* Editorial Grid Container */
+.page-shell {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 36px;
+}
+
+@media (max-width: 1100px) {
+  .page-shell { padding: 0 20px; }
+}
+
+/* Typography & Hairlines */
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.serif { font-family: var(--font-serif); }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 1px;
+  background: var(--accent-vermilion);
+}
+
+/* Masthead */
+.masthead {
+  padding: 26px 0 28px;
+  border-bottom: 2px solid var(--rule-strong);
+}
+
+.masthead-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule-hair);
+  margin-bottom: 22px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.masthead-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 40px;
+  align-items: end;
+}
+
+@media (max-width: 980px) {
+  .masthead-grid { grid-template-columns: 1fr; gap: 20px; }
+}
+
+.masthead h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  margin: 8px 0 14px;
+  color: var(--ink-primary);
+}
+
+.masthead-lead {
+  font-size: 15.5px;
+  color: var(--ink-secondary);
+  margin: 0;
+  max-width: 68ch;
+}
+
+.verdict-ledger {
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-hair);
+  padding: 12px 0;
+}
+
+.verdict-row {
+  display: grid;
+  grid-template-columns: 126px 1fr;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--rule-hair);
+  font-size: 13px;
+  align-items: baseline;
+}
+
+.verdict-row:last-child { border-bottom: none; }
+
+.verdict-tier {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.tier-native { color: var(--accent-teal); }
+.tier-bridge { color: var(--accent-cobalt); }
+.tier-pattern { color: var(--accent-amber); }
+.tier-track { color: var(--accent-vermilion); }
+
+/* Presets & Filter Strip */
+.control-band {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--rule-hair);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.preset-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1020px) {
+  .preset-strip { grid-template-columns: 1fr; }
+}
+
+.preset-btn {
+  appearance: none;
+  text-align: left;
+  background: var(--bg-sheet);
+  border: 1px solid var(--rule-hair);
+  border-top: 2px solid var(--ink-primary);
+  padding: 14px 16px;
+  cursor: pointer;
+  color: var(--ink-primary);
+  transition: background-color 140ms ease, border-color 140ms ease;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.preset-btn:hover {
+  background: var(--bg-tint);
+  border-color: var(--ink-primary);
+}
+
+.preset-btn.is-active {
+  background: #EFE9DC;
+  border-color: var(--accent-vermilion);
+  border-top: 3px solid var(--accent-vermilion);
+}
+
+.preset-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.preset-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--accent-vermilion);
+  font-weight: 600;
+}
+
+.preset-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.preset-desc {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.48;
+}
+
+.filter-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 6px;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-right: 4px;
+  letter-spacing: 0.06em;
+}
+
+.chip-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--rule-hair);
+  padding: 5px 11px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+
+.chip-btn:hover {
+  border-color: var(--ink-primary);
+  color: var(--ink-primary);
+}
+
+.chip-btn.is-active {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--bg-paper);
+}
+
+.clear-link {
+  appearance: none;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--ink-muted);
+  padding: 2px 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.clear-link:hover {
+  color: var(--accent-vermilion);
+  border-color: var(--accent-vermilion);
+}
+
+/* Section Headers */
+.section-block {
+  padding: 36px 0;
+  border-bottom: 1px solid var(--rule-hair);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.section-header h2 {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  margin: 6px 0 4px;
+  letter-spacing: -0.01em;
+}
+
+.section-note {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  max-width: 70ch;
+  margin: 0;
+}
+
+/* Framed 16:9 Cinema Stage */
+.stage-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--ink-primary);
+  background: #0B0E14;
+  overflow: hidden;
+  user-select: none;
+}
+
+.stage-frame svg,
+.stage-frame canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Transport Controls Bar */
+.transport-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 9px 12px;
+  background: var(--bg-sheet);
+  border: 1px solid var(--rule-hair);
+  border-top: none;
+  font-size: 12px;
+}
+
+.t-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--rule-hair);
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-primary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.t-btn:hover {
+  border-color: var(--ink-primary);
+  background: var(--bg-tint);
+}
+
+.t-btn.is-active {
+  background: var(--ink-primary);
+  color: var(--bg-paper);
+  border-color: var(--ink-primary);
+}
+
+.t-btn.is-warn.is-active {
+  background: var(--accent-vermilion);
+  border-color: var(--accent-vermilion);
+  color: #FFFFFF;
+}
+
+.t-btn.is-good.is-active {
+  background: var(--accent-teal);
+  border-color: var(--accent-teal);
+  color: #FFFFFF;
+}
+
+.scrubber-wrap {
+  flex: 1 1 180px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 160px;
+}
+
+.scrubber {
+  flex: 1;
+  accent-color: var(--accent-vermilion);
+  cursor: pointer;
+  height: 4px;
+}
+
+.frame-readout {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.seg-group {
+  display: inline-flex;
+  border: 1px solid var(--rule-hair);
+}
+
+.seg-group .t-btn {
+  border: none;
+  border-right: 1px solid var(--rule-hair);
+  padding: 4px 9px;
+}
+
+.seg-group .t-btn:last-child { border-right: none; }
+
+/* Before vs After Section */
+.ba-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.ba-captions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-hair);
+}
+
+@media (max-width: 860px) {
+  .ba-captions { grid-template-columns: 1fr; }
+}
+
+.ba-cap h4 {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  margin: 0 0 4px;
+}
+
+.ba-cap p {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+/* Booktabs Comparison Matrix */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table.booktabs {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid var(--rule-strong);
+  border-bottom: 2px solid var(--rule-strong);
+  font-size: 13px;
+  text-align: left;
+}
+
+table.booktabs thead th {
+  border-bottom: 1px solid var(--rule-strong);
+  padding: 11px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+table.booktabs thead th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+table.booktabs thead th.sortable:hover {
+  color: var(--ink-primary);
+}
+
+table.booktabs thead th.is-sorted {
+  color: var(--accent-vermilion);
+}
+
+table.booktabs tbody tr {
+  border-bottom: 1px solid var(--rule-hair);
+  cursor: pointer;
+  transition: background-color 110ms ease;
+}
+
+table.booktabs tbody tr:last-child { border-bottom: none; }
+
+table.booktabs tbody tr:hover {
+  background: var(--bg-tint);
+}
+
+table.booktabs tbody tr.is-hidden-row {
+  display: none;
+}
+
+table.booktabs td {
+  padding: 11px 10px;
+  vertical-align: top;
+}
+
+.repo-cell-name {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--ink-primary);
+}
+
+.repo-cell-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.score-bar-cell {
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+.mini-meter {
+  display: inline-block;
+  width: 34px;
+  height: 3px;
+  background: var(--rule-hair);
+  vertical-align: middle;
+  margin-left: 6px;
+  position: relative;
+}
+
+.mini-meter > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--ink-primary);
+}
+
+.flag-note {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 1px 5px;
+  border: 1px solid var(--rule-hair);
+  color: var(--ink-secondary);
+  margin-top: 3px;
+}
+
+.flag-note.warn {
+  border-color: rgba(200, 75, 49, 0.45);
+  color: var(--accent-vermilion);
+}
+
+.flag-note.good {
+  border-color: rgba(29, 111, 99, 0.45);
+  color: var(--accent-teal);
+}
+
+/* Specimen Plates */
+.plates-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.specimen-plate {
+  padding: 36px 0;
+  border-bottom: 1.5px solid var(--ink-primary);
+}
+
+.specimen-plate.is-filtered-out {
+  display: none;
+}
+
+.plate-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule-hair);
+  margin-bottom: 22px;
+}
+
+.plate-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--accent-vermilion);
+  font-weight: 600;
+}
+
+.plate-title {
+  font-family: var(--font-serif);
+  font-size: 25px;
+  font-weight: 700;
+  margin: 4px 0 4px;
+  line-height: 1.2;
+}
+
+.plate-subtitle {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.plate-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.spec-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 8px;
+  border: 1px solid var(--rule-hair);
+  background: var(--bg-sheet);
+  color: var(--ink-secondary);
+}
+
+.spec-tag.accent-warn {
+  border-color: rgba(200, 75, 49, 0.5);
+  color: var(--accent-vermilion);
+}
+
+.spec-tag.accent-good {
+  border-color: rgba(29, 111, 99, 0.5);
+  color: var(--accent-teal);
+}
+
+.spec-tag.accent-cobalt {
+  border-color: rgba(30, 79, 163, 0.5);
+  color: var(--accent-cobalt);
+}
+
+.plate-grid {
+  display: grid;
+  grid-template-columns: 1.48fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 1120px) {
+  .plate-grid { grid-template-columns: 1fr; }
+}
+
+.plate-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.audit-block {
+  border-top: 1px solid var(--rule-strong);
+  padding-top: 10px;
+}
+
+.audit-block h4 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 0 0 8px;
+}
+
+.audit-list {
+  margin: 0;
+  padding-left: 17px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.audit-list li {
+  margin-bottom: 5px;
+}
+
+.audit-list strong {
+  color: var(--ink-primary);
+}
+
+.pitfall-list {
+  margin: 0;
+  padding-left: 17px;
+  font-size: 12.5px;
+  color: #5C2E24;
+}
+
+.pitfall-list li { margin-bottom: 4px; }
+
+/* Adoption Checkboxes */
+.adoption-block {
+  border-top: 2px solid var(--ink-primary);
+  padding-top: 10px;
+}
+
+.adoption-block h4 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  margin: 0 0 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.adopt-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 9px 10px;
+  border: 1px solid var(--rule-hair);
+  background: var(--bg-sheet);
+  margin-bottom: 7px;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.adopt-item:hover {
+  border-color: var(--ink-primary);
+}
+
+.adopt-item.is-checked {
+  background: #EFE9DC;
+  border-color: var(--accent-vermilion);
+}
+
+.adopt-item input[type="checkbox"] {
+  margin-top: 3px;
+  accent-color: var(--accent-vermilion);
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.adopt-tier-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-cobalt);
+  font-weight: 700;
+}
+
+.adopt-tier-badge.tier-quick { color: var(--accent-teal); }
+.adopt-tier-badge.tier-med { color: var(--accent-cobalt); }
+.adopt-tier-badge.tier-deep { color: var(--accent-vermilion); }
+
+.adopt-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.38;
+}
+
+.adopt-paths {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  margin-top: 3px;
+  word-break: break-all;
+}
+
+/* Repo-specific extra interactive strips */
+.sub-controls-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--bg-tint);
+  border: 1px solid var(--rule-hair);
+  border-top: none;
+  font-size: 12px;
+}
+
+.mini-slider-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.mini-slider-group input[type="range"] {
+  width: 105px;
+  accent-color: var(--accent-cobalt);
+}
+
+/* Theatre.js Interactive Split Workbench inside 16:9 Stage */
+.theatre-workbench {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1.28fr 1fr;
+  background: #0B0E14;
+}
+
+.theatre-stage-pane {
+  position: relative;
+  border-right: 1px solid rgba(148, 163, 184, 0.2);
+  overflow: hidden;
+}
+
+.theatre-inspector-pane {
+  background: #121722;
+  color: #E2E8F0;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 11.5px;
+  overflow: hidden;
+}
+
+.theatre-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.theatre-tab {
+  appearance: none;
+  flex: 1;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #94A3B8;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 4px 5px;
+  cursor: pointer;
+}
+
+.theatre-tab.is-active {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: #38BDF8;
+  color: #F1F5F9;
+}
+
+.theatre-bezier-box {
+  position: relative;
+  flex: 1;
+  min-height: 140px;
+  background: #0B0E14;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.theatre-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.theatre-chip {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #CBD5E1;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+.theatre-chip:hover {
+  border-color: #38BDF8;
+  color: #38BDF8;
+}
+
+.theatre-json-preview {
+  margin: 0;
+  padding: 6px 8px;
+  background: #070A0F;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1.38;
+  color: #94A3B8;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow: hidden;
+}
+
+/* Sticky Bottom Decision Bar */
+.sticky-basket {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  background: #171614;
+  color: #F6F4EF;
+  border-top: 2px solid var(--accent-vermilion);
+  padding: 11px 36px;
+}
+
+.sticky-basket-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.basket-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 13px;
+}
+
+.basket-count {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13.5px;
+  color: #F4D345;
+}
+
+.basket-warnings {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #FCA5A5;
+}
+
+.basket-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-editorial-light {
+  appearance: none;
+  background: transparent;
+  border: 1px solid rgba(246, 244, 239, 0.4);
+  color: #F6F4EF;
+  padding: 7px 14px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.btn-editorial-light:hover {
+  border-color: #F6F4EF;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-editorial-primary {
+  appearance: none;
+  background: var(--accent-vermilion);
+  border: 1px solid var(--accent-vermilion);
+  color: #FFFFFF;
+  padding: 7px 16px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-editorial-primary:hover {
+  background: #B03E26;
+}
+
+/* Decision Drawer */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 22, 20, 0.45);
+  z-index: 100;
+  display: none;
+  justify-content: flex-end;
+}
+
+.drawer-backdrop.is-open {
+  display: flex;
+}
+
+.decision-drawer {
+  width: min(680px, 100vw);
+  height: 100%;
+  background: var(--bg-paper);
+  color: var(--ink-primary);
+  border-left: 2px solid var(--ink-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-head {
+  padding: 18px 24px;
+  border-bottom: 1.5px solid var(--ink-primary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drawer-head h3 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  margin: 0;
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.drawer-foot {
+  padding: 14px 24px;
+  border-top: 1px solid var(--rule-hair);
+  background: var(--bg-sheet);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.brief-box {
+  width: 100%;
+  min-height: 260px;
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  background: #171614;
+  color: #F6F4EF;
+  border: 1px solid var(--ink-primary);
+  resize: vertical;
+}
+
+.drawer-selected-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.drawer-selected-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--rule-hair);
+  background: var(--bg-sheet);
+  font-size: 12.5px;
+}
+
+.remove-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-vermilion);
+  cursor: pointer;
+}
+
+.drawer-license-box {
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent-vermilion);
+  background: #F4E8E3;
+  font-size: 12.5px;
+  color: #4A1F16;
+}
+</style>
+</head>
+<body>
+
+<div class="page-shell">
+
+  <!-- SECTION 1: EDITORIAL MASTHEAD & SYNTHESIS VERDICT -->
+  <header class="masthead">
+    <div class="masthead-meta">
+      <span>SPECIMEN FOLIO NO. 01 · STUDY-VIDEO-STUDIO VISUAL &amp; MOTION AUDIT</span>
+      <span>TARGET: D:\AGENT\STUDY-VIDEO-STUDIO\ · REMOTION 4.0.548 · ZERO-CDN OFFLINE WORKBENCH</span>
+    </div>
+
+    <div class="masthead-grid">
+      <div>
+        <span class="eyebrow">8 路源码实测与去 AI 卡片味工程决策台</span>
+        <h1>从「圆角卡片 PPT」到电影级科研视听语言</h1>
+        <p class="masthead-lead">
+          针对 <code>bio</code>（奶油包豪斯 <code>#F1E9DA</code>）、<code>math</code>（暗黑 3b1b <code>#0B0E14</code>）、<code>psych</code>（暖白期刊 <code>#FAF9F6</code>）三科模板普遍存在的「多层卡片套壳、生硬 <code>easeOutCubic</code>、静态硬切」痛点，以下基于 8 份仓库源码实时核验报告，给出可交互的 60fps 现场试验台、协议风险边界与可一键导出的分阶段落地方案。
+        </p>
+      </div>
+
+      <div class="verdict-ledger" aria-label="Integration Role Classification">
+        <div class="verdict-row">
+          <span class="verdict-tier tier-native">NATIVE · 原生直用</span>
+          <span><strong>Remotion 4.0.548 + Skills</strong> — 本地 <code>node_modules</code> 已是 4.0.548，仅需升级 <code>package.json</code> 并引入 MIT 路径/手绘批注/噪声包。</span>
+        </div>
+        <div class="verdict-row">
+          <span class="verdict-tier tier-bridge">BRIDGEABLE · 确定性桥接</span>
+          <span><strong>GSAP 3.15.1</strong>（Webflow 全免）· <strong>HyperFrames</strong>（Apache-2.0 算法移植）· <strong>Theatre.js 0.7.2</strong>（Studio 为 AGPL-3.0 仅限本地）。</span>
+        </div>
+        <div class="verdict-row">
+          <span class="verdict-tier tier-pattern">PATTERN · 严选范式转译</span>
+          <span><strong>Magic UI</strong>（MIT · 79 组件仅严选 8 项，剔除霓虹 SaaS 卡片）· <strong>Vibe-Motion</strong>（已停更无 LICENSE · 仅转译数学/光影公式）。</span>
+        </div>
+        <div class="verdict-row">
+          <span class="verdict-tier tier-track">DUAL TRACK · 移植 + 可选独立轨</span>
+          <span><strong>ManimGL 1.7.2</strong>（MIT · WebGPU + 缺本地 LaTeX）· <strong>Motion Canvas 3.17.2</strong>（MIT · 非 React JSX，适合作范式移植或 L3 预渲轨）。</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PRESETS & FILTERS -->
+  <section class="control-band" aria-label="Decision Presets and Filters">
+    <div class="preset-strip" id="preset-strip">
+      <button type="button" class="preset-btn is-active" data-preset="gold">
+        <div class="preset-head">
+          <span class="preset-code">PRESET 01 · RECOMMENDED</span>
+          <span class="mono" style="font-size:11px;color:var(--ink-muted)">11 项</span>
+        </div>
+        <div class="preset-title">推荐黄金组合：零引擎切换极致去AI味</div>
+        <div class="preset-desc">坚守 Remotion + elasticTimeline + 云端 .zip 纯净链路，集齐去卡片化版式、EO/EI 切点匹配、RoughNotation、SignalBeam、DrawSVG 脉冲与无框黑板变形。</div>
+      </button>
+
+      <button type="button" class="preset-btn" data-preset="quick">
+        <div class="preset-head">
+          <span class="preset-code">PRESET 02 · FASTEST ROI</span>
+          <span class="mono" style="font-size:11px;color:var(--ink-muted)">5 项</span>
+        </div>
+        <div class="preset-title">极简速赢组合：最小改动立竿见影</div>
+        <div class="preset-desc">半天内可落地：仅改 <code>Layouts.tsx</code> / <code>FormulaBlock</code> / <code>EditorialCard</code> 去卡片套壳，升级 <code>curves.ts</code> 与纸张/黑板微噪点，几乎零新依赖。</div>
+      </button>
+
+      <button type="button" class="preset-btn" data-preset="fullstack">
+        <div class="preset-head">
+          <span class="preset-code">PRESET 03 · HIGH CEILING</span>
+          <span class="mono" style="font-size:11px;color:var(--ink-muted)">21 项</span>
+        </div>
+        <div class="preset-title">全栈高阶组合：含3D/曲线精修/Manim混合</div>
+        <div class="preset-desc">面向旗舰 L3 剧集：加入 WorldPan 连续长画布、MorphSVG、Theatre.js 本地曲线精修工作流与 Manim 3D/ODE 独立预渲通道。</div>
+      </button>
+    </div>
+
+    <div class="filter-toolbar">
+      <div class="filter-group" id="tier-filters">
+        <span class="filter-label">兼容层级:</span>
+        <button type="button" class="chip-btn is-active" data-tier="all">全部 8 项</button>
+        <button type="button" class="chip-btn" data-tier="native">Native 原生</button>
+        <button type="button" class="chip-btn" data-tier="bridge">Bridgeable 可桥接</button>
+        <button type="button" class="chip-btn" data-tier="pattern">Pattern-Only 范式移植</button>
+        <button type="button" class="chip-btn" data-tier="track">Optional Track 可选独立轨</button>
+      </div>
+
+      <div class="filter-group" id="pack-filters">
+        <span class="filter-label">学科映射:</span>
+        <button type="button" class="chip-btn is-active" data-pack="all">全部学科</button>
+        <button type="button" class="chip-btn" data-pack="math">Math 暗黑 3b1b</button>
+        <button type="button" class="chip-btn" data-pack="psych">Psych 暖白期刊</button>
+        <button type="button" class="chip-btn" data-pack="bio">Bio 奶油包豪斯</button>
+        <button type="button" class="chip-btn" data-pack="shared">Motion / Layouts 共享层</button>
+      </div>
+
+      <button type="button" class="clear-link" id="clear-basket-btn">清空全部勾选</button>
+    </div>
+  </section>
+
+  <!-- SECTION 2: BEFORE VS AFTER LIVE COMPARISON STAGE -->
+  <section class="section-block" id="before-after-section">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">PLATE 00 · LIVE DIAGNOSTIC COMPARISON</span>
+        <h2>「去 AI 卡片味」现场对比台：改造前 vs 改造后</h2>
+        <p class="section-note">
+          直接对照当前 <code>FormulaBlock.tsx</code>（三层嵌套圆角框）、<code>EditorialCard.tsx</code>（白底圆角投影卡）与 <code>Layouts.tsx</code>（<code>CompareDual</code> 双栏盒子）在去掉外框、换用 <code>EO / spring(damping:200) / RoughNotation / SignalBeam</code> 后的真实观感。
+        </p>
+      </div>
+    </div>
+
+    <div class="ba-controls">
+      <div class="seg-group" id="ba-mode-group">
+        <button type="button" class="t-btn" data-ba-mode="before">Before · 当前 AI 卡片套壳版</button>
+        <button type="button" class="t-btn is-active" data-ba-mode="split">Split · 左右同框对照</button>
+        <button type="button" class="t-btn is-good" data-ba-mode="after">After · 去卡片化编辑部 / 3b1b 版</button>
+      </div>
+      <div class="seg-group" id="ba-theme-group">
+        <button type="button" class="t-btn is-active" data-ba-theme="math">Math 暗黑 3b1b (#0B0E14)</button>
+        <button type="button" class="t-btn" data-ba-theme="psych">Psych 暖白期刊 (#FAF9F6)</button>
+      </div>
+    </div>
+
+    <div class="stage-frame" id="ba-stage-frame">
+      <svg id="ba-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    <div class="transport-bar" data-transport="ba">
+      <button type="button" class="t-btn is-active" data-role="play">Pause</button>
+      <div class="scrubber-wrap">
+        <input type="range" class="scrubber" data-role="scrub" min="0" max="1000" value="580">
+        <span class="frame-readout" data-role="readout">087 / 150f · u=0.58</span>
+      </div>
+      <button type="button" class="t-btn" data-role="slow">0.25x 慢放</button>
+    </div>
+
+    <div class="ba-captions">
+      <div class="ba-cap">
+        <h4>⛔ Before 诊断：为何当前成片显出「AI 味」</h4>
+        <p id="ba-before-desc"><code>FormulaBlock</code> 存在「外卡 <code>rx=16</code> + 行级小框 <code>rx=12</code> + 图例胶囊」三层套壳；<code>CoordinatePlane</code> 被锁进带边框矩形框；所有元素同步用平庸的 <code>easeOutCubic + translateY(12px)</code> 整体滑入。</p>
+      </div>
+      <div class="ba-cap">
+        <h4>✅ After 方案：无框直出 + 物理级动势耦合</h4>
+        <p id="ba-after-desc">拆掉全部外框投影，让公式与坐标网格（径向渐隐边缘）直接浮于无边界暗黑板；标题由遮罩裁切切入，导数项用 <code>TransformMatchingTex</code> 位移重组，<code>ValueTracker</code> 单源联动切点、切线与数值读数。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: 8-REPO BOOKTABS COMPARISON MATRIX -->
+  <section class="section-block" id="matrix-section">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">SECTION 02 · COMPARATIVE ENGINEERING LEDGER</span>
+        <h2>8 仓库源码实测对比矩阵（点击表头排序 · 点击行直达试验台）</h2>
+        <p class="section-note">
+          四维评分统一按 <strong>1–5 分（5 = 最优 / 最轻便省事）</strong> 标准化，便于横向比较；括号内保留各调研报告原口径工作量提示。版本、开源协议与本地主机环境差异已逐项核实。
+        </p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="booktabs" id="repo-matrix-table">
+        <thead>
+          <tr>
+            <th class="sortable" data-sort="order">仓库 / 定位 ↕</th>
+            <th>核实版本与开源协议（含风险提示）</th>
+            <th>Remotion 兼容层级</th>
+            <th class="sortable" data-sort="visual">视觉提升 ↕</th>
+            <th class="sortable" data-sort="ease">落地轻便度 ↕</th>
+            <th class="sortable" data-sort="remotion">Remotion 契合 ↕</th>
+            <th class="sortable" data-sort="cloud">云端包友好 ↕</th>
+            <th>一句话建筑师定论</th>
+          </tr>
+        </thead>
+        <tbody id="matrix-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 4: 8 INTERACTIVE LIVE-ANIMATED SPECIMEN PLATES -->
+  <section class="section-block" style="border-bottom:none;" id="plates-section">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">SECTION 03 · 8 INTERACTIVE SPECIMEN PLATES</span>
+        <h2>8 大仓库 60fps 实时试验台与可勾选落地方案</h2>
+        <p class="section-note">
+          每个试验台均按对应调研报告的 <code>Interactive HTML Demo Spec</code> 原生实现（支持 Play/Pause、任意帧 Scrubber、<code>0.25x</code> 慢放及学科换肤）。右侧勾选「Quick Win / Medium / Deep」即实时汇入底部实施简报。
+        </p>
+      </div>
+    </div>
+
+    <div class="plates-list" id="plates-container"></div>
+  </section>
+
+</div>
+
+<!-- STICKY BOTTOM DECISION BAR -->
+<div class="sticky-basket" id="sticky-basket">
+  <div class="sticky-basket-inner">
+    <div class="basket-stats">
+      <span class="basket-count" id="basket-count">已选 0 项方案</span>
+      <span class="mono" style="font-size:12px;color:#D6D3CB" id="basket-files-count">涉及 0 个工程文件</span>
+      <span class="basket-warnings" id="basket-warnings"></span>
+    </div>
+    <div class="basket-actions">
+      <button type="button" class="btn-editorial-light" id="open-drawer-btn">展开清单与实施简报</button>
+      <button type="button" class="btn-editorial-primary" id="quick-copy-btn">一键复制我的接入方案</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE-OVER DECISION DRAWER -->
+<div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true">
+  <aside class="decision-drawer" role="dialog" aria-label="已选接入方案导出抽屉">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow">IMPLEMENTATION BRIEF GENERATOR</span>
+        <h3>已选接入方案与交接简报</h3>
+      </div>
+      <button type="button" class="t-btn" id="close-drawer-btn">关闭 [ESC]</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="drawer-license-warnings"></div>
+
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px;">已勾选落地方案 (<span id="drawer-item-num">0</span>)</div>
+        <div class="drawer-selected-list" id="drawer-selected-list"></div>
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span class="eyebrow">自动生成交接文本</span>
+          <div class="seg-group" id="export-format-group">
+            <button type="button" class="t-btn is-active" data-export-fmt="md">中文实施简报 (Markdown)</button>
+            <button type="button" class="t-btn" data-export-fmt="json">JSON 摘要</button>
+          </div>
+        </div>
+        <textarea class="brief-box" id="brief-textarea" readonly></textarea>
+      </div>
+    </div>
+
+    <div class="drawer-foot">
+      <span class="mono" style="font-size:11px;color:var(--ink-muted)" id="copy-feedback">可直接粘贴发给 Agent 执行改造</span>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="t-btn" id="drawer-clear-btn">清空</button>
+        <button type="button" class="btn-editorial-primary" id="drawer-copy-btn">一键复制我的接入方案</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================================
+   * 1. VERIFIED DATA MODEL (Strictly grounded in 8 live-verified .md reports)
+   * ========================================================================= */
+  const THEMES = {
+    math: {
+      name: 'Math Dark 3b1b',
+      bg: '#0B0E14',
+      bgRadial: '#131C2E',
+      ink: '#F1F5F9',
+      muted: '#94A3B8',
+      accent: '#38BDF8',
+      accent2: '#FBBF24',
+      accent3: '#FB7185',
+      accent4: '#A78BFA',
+      grid: 'rgba(56, 189, 248, 0.16)',
+      hairline: 'rgba(148, 163, 184, 0.24)',
+      cardBg: 'rgba(18, 26, 42, 0.88)',
+      cardBorder: 'rgba(56, 189, 248, 0.35)',
+      blend: 'screen'
+    },
+    psych: {
+      name: 'Psych Editorial',
+      bg: '#FAF9F6',
+      bgRadial: '#F4F1EA',
+      ink: '#1C2430',
+      muted: '#5E6673',
+      accent: '#1E3A5F',
+      accent2: '#C85A3A',
+      accent3: '#2F7668',
+      accent4: '#A66E14',
+      grid: 'rgba(30, 58, 95, 0.09)',
+      hairline: 'rgba(28, 36, 48, 0.16)',
+      cardBg: '#FFFFFF',
+      cardBorder: '#D8D4CA',
+      blend: 'multiply'
+    },
+    bio: {
+      name: 'Bio Bauhaus',
+      bg: '#F1E9DA',
+      bgRadial: '#EAE0CD',
+      ink: '#151412',
+      muted: '#5A544A',
+      accent: '#1E4FA3',
+      accent2: '#E03C31',
+      accent3: '#1D6F63',
+      accent4: '#C68B2C',
+      grid: 'rgba(21, 20, 18, 0.09)',
+      hairline: 'rgba(21, 20, 18, 0.20)',
+      cardBg: '#F9F5EC',
+      cardBorder: '#151412',
+      blend: 'multiply'
+    }
+  };
+
+  const REPOS = [
+    {
+      id: 'remotion',
+      order: 1,
+      plateNo: 'PLATE 01 / 08',
+      name: 'remotion-dev/remotion + skills',
+      shortName: 'Remotion Official + Skills',
+      url: 'https://github.com/remotion-dev/remotion',
+      version: '4.0.548 (node_modules) vs package.json ^4.0.220',
+      license: 'Remotion License (core/effects/transitions) · MIT (paths/rough-notation/noise/sfx/layout-utils)',
+      licenseFlag: 'good',
+      tierKey: 'native',
+      tierLabel: 'Native 原生直用',
+      packs: ['math', 'psych', 'bio', 'shared'],
+      scores: { visual: 5, ease: 4, remotion: 5, cloud: 4 },
+      effortNote: '原评 4/5 · 0.5–2天',
+      verdict: '本地已装 4.0.548 却被 ^4.0.220 锁住能力：立刻解锁 interpolatePaths、RoughNotation 与阻尼200弹簧。',
+      tags: ['本地已解析 4.0.548', 'MIT 子包零负担', 'Native Remotion'],
+      findings: [
+        '<strong>隐藏版本断层</strong>：<code>engine/package.json</code> 写着 <code>^4.0.220</code>，但 <code>package-lock.json</code> 与 <code>node_modules</code> 已是 <strong>4.0.548</strong>；<code>@remotion/paths</code>、<code>@remotion/rough-notation</code>（4.0.490+）、<code>lightLeak()</code>（4.0.500+）均属最新生态。',
+        '<strong>无过冲自然物理</strong>：<code>Easing.spring({ damping: 200 })</code> + <code>perceptual-scale</code> 纠正线性缩放前快后慢，消除 <code>easeOutCubic</code> 塑料感。',
+        '<strong>反卡片杀手锏</strong>：<code>@remotion/rough-notation</code> 手绘高亮/圈注 + <code>@remotion/paths</code>（<code>interpolatePaths</code> 连续形变 + <code>evolvePath</code>）直接代替卡片切页。'
+      ],
+      pitfalls: [
+        '<code>&lt;TransitionSeries.Transition&gt;</code> 会缩短总时长导致与 <code>sync_audio_and_mix.py</code> 混音错拍——应优先用不改时长的 <code>&lt;TransitionSeries.Overlay&gt;</code>（如 <code>lightLeak</code>）。',
+        '<code>@remotion/effects</code> WebGL 着色器需 <code>Config.setChromiumOpenGlRenderer(\'angle\')</code>，无 GPU 云端沙盒应保留纯 SVG/CSS 安全降级。',
+        '<code>@remotion/google-fonts</code> 全量中文字体太大且依赖联网，建议仅用于拉丁/等宽字体，CJK 继续用本地字体栈。'
+      ],
+      adoptions: [
+        {
+          id: 'remotion-quick',
+          tier: 'Quick Win',
+          tierClass: 'tier-quick',
+          title: '同步 4.0.548 依赖 + 阻尼200弹簧 + 去掉 EditorialCard/FormulaBlock/CompareDual 卡片套壳并接入 RoughNotation',
+          paths: [
+            'd:\\agent\\study-video-studio\\engine\\package.json',
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\curves.ts',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\psych\\EditorialCard.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\math\\FormulaBlock.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\layouts\\Layouts.tsx'
+          ]
+        },
+        {
+          id: 'remotion-medium',
+          tier: 'Medium',
+          tierClass: 'tier-med',
+          title: '用 @remotion/paths 替换正则路径解析并新增 MorphPath、noise2D 确定性漂移、layout-utils 测宽与 @remotion/sfx 本地缓存',
+          paths: [
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\path\\bezier.ts',
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\path\\MorphPath.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\math\\DistributionPlot.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\psych\\DDMAccumulator.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\stage\\BauhausStage.tsx',
+            'd:\\agent\\study-video-studio\\engine\\scripts\\sync_audio_and_mix.py'
+          ]
+        },
+        {
+          id: 'remotion-deep',
+          tier: 'Deep',
+          tierClass: 'tier-deep',
+          title: '启用 ANGLE WebGL 后处理（paper/glow/vignette）与不改时长的 TransitionSeries.Overlay 光斑转场桥接',
+          paths: [
+            'd:\\agent\\study-video-studio\\engine\\remotion.config.ts',
+            'd:\\agent\\study-video-studio\\engine\\src\\stage\\StagePostProcess.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\stage\\ShotTransitionBridge.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\episodes\\Math-Demo-E01\\Episode.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\episodes\\Psych-Demo-E01\\Episode.tsx'
+          ]
+        }
+      ]
+    },
+    {
+      id: 'gsap',
+      order: 2,
+      plateNo: 'PLATE 02 / 08',
+      name: 'greensock/GSAP',
+      shortName: 'GSAP 3.15.1 (Full Club Free)',
+      url: 'https://github.com/greensock/GSAP',
+      version: '3.15.1 (含 @remotion/gsap 4.0.548)',
+      license: '100% 免费商用 (Webflow Standard No-Charge License · 原 Club 插件全公开)',
+      licenseFlag: 'good',
+      tierKey: 'bridge',
+      tierLabel: 'Bridgeable 确定性桥接',
+      packs: ['math', 'psych', 'bio', 'shared'],
+      scores: { visual: 5, ease: 3.5, remotion: 4, cloud: 4 },
+      effortNote: '原评 3.5/5 · 0.5–3天',
+      verdict: 'SplitText、DrawSVG、MorphSVG 现已全部 100% 免费；用 tl.progress(u, true) 完美兼容 GSV 弹性配音。',
+      tags: ['3.15.1 零依赖', 'SplitText/DrawSVG 免费', 'tl.progress(u,true)'],
+      findings: [
+        '<strong>全插件免费落地</strong>：Webflow 收购后，<code>SplitText</code>、<code>DrawSVGPlugin</code>、<code>MorphSVGPlugin</code>、<code>CustomEase</code>、<code>Flip</code> 已全部免费进公开 npm 包，无需私有源 Token。',
+        '<strong>无起跳微颤的 Expo 混合公式</strong>：源码实测采用 <code>(2^(10*(p-1)))*p + p^6*(1-p)</code>，起点 0 误差、末端极长丝滑减速。',
+        '<strong>弹性配音完美兼容</strong>：不要按秒 <code>seek(frame/fps)</code>，而是把每个镜头的 timeline 归一化为 1.0，每帧调 <code>tl.progress(u, true)</code>，GSV 换真声改 <code>beats</code> 时动画自动缩放不脱节。'
+      ],
+      pitfalls: [
+        '禁止把 KaTeX 生成的嵌套 <code>&lt;span&gt;</code> 直接丢给 <code>SplitText</code>，会拆碎分数线与根号；<code>SplitText</code> 仅用于中英文标题与导语。',
+        '多 worker 并发抽帧必须设 <code>lazy: false</code> 且 <code>suppressEvents = true</code>，禁止 <code>onUpdate</code>、<code>random</code> stagger 与运行期 <code>autoSplit</code>。',
+        '授权红线：不得用 GSAP 构建竞争性的无代码可视化动画编辑器（我们的代码驱动教学视频完全合规）。'
+      ],
+      adoptions: [
+        {
+          id: 'gsap-quick',
+          tier: 'Quick Win',
+          tierClass: 'tier-quick',
+          title: '零依赖纯数学移植：ExpoOut 混合曲线、center/edges 非对称 Stagger 与 DrawPath 中心向外/游走脉冲双端窗口',
+          paths: [
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\types.ts',
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\curves.ts',
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\choreography\\StaggerGroup.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\path\\DrawPath.tsx'
+          ]
+        },
+        {
+          id: 'gsap-medium',
+          tier: 'Medium',
+          tierClass: 'tier-med',
+          title: '引入 gsap 3.15.1，封装 useNormalizedGsap(u) 与声明式 SplitMaskText（lines 裁切浮现 + "-=0.35" 重叠编排）',
+          paths: [
+            'd:\\agent\\study-video-studio\\engine\\package.json',
+            'd:\\agent\\study-video-studio\\engine\\src\\stage\\useNormalizedGsap.ts',
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\reveal\\SplitMaskText.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\layouts\\Layouts.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\psych\\BrainSchematic.tsx'
+          ]
+        },
+        {
+          id: 'gsap-deep',
+          tier: 'Deep',
+          tierClass: 'tier-deep',
+          title: 'MorphSVGPlugin 旋转极坐标形变（type: rotational）+ Flip 跨镜布局连续飞跃组件',
+          paths: [
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\transform\\MorphPath.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\choreography\\FlipStageTransition.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\episodes\\Math-Demo-E01\\Episode.tsx',
+            'd:\\agent\\study-video-studio\\packs\\math\\docs\\组件与版式速查.md'
+          ]
+        }
+      ]
+    },
+    {
+      id: 'hyperframes',
+      order: 3,
+      plateNo: 'PLATE 03 / 08',
+      name: 'heygen-com/hyperframes-launches',
+      shortName: 'HyperFrames Choreography',
+      url: 'https://github.com/heygen-com/hyperframes-launches',
+      version: '20 个官方发布片 (hyperframes@0.6.75–0.7.94)',
+      license: 'Apache-2.0 (编排源码/文档；排除品牌音视频素材与商业字体)',
+      licenseFlag: 'good',
+      tierKey: 'bridge',
+      tierLabel: 'Bridgeable 纯算法转译',
+      packs: ['math', 'psych', 'bio', 'shared'],
+      scores: { visual: 5, ease: 4, remotion: 4, cloud: 5 },
+      effortNote: '原成本 2/5 (很低) · 0.5–4天',
+      verdict: '顶奢级片头动势来源：切点矢量匹配（EO/EI 镜像）+ 穿窗放大 + 末位数字纵向动态模糊，转译纯 TSX 零阻力。',
+      tags: ['Apache-2.0', 'Cut-the-Curve 切点匹配', 'vsmear 末位模糊'],
+      findings: [
+        '<strong>切点不停顿（Cut-the-Curve）</strong>：用一对精确镜像指数 <code>EO = 1 - 2^(-10p)</code> 与 <code>EI = 2^(10(p-1))</code>，上一镜加速带模糊甩出（<code>blur 14px</code>）直接切换，下一镜同方向带模糊刹入，速度匹配 99.6%。',
+        '<strong>绝不动画 letter-spacing</strong>：<code>thesis.html</code> 实测指出字距动画会引发整数像素抖动，应改用 <code>scaleX: 1.012</code> + <code>background-clip: text</code> 扫光。',
+        '<strong>局部感官精修</strong>：<code>01-ui-sting</code> 仅对计数器末位数字挂 <code>feGaussianBlur stdDeviation="0 2.1"</code>；背景外置防平移黑边；发丝线明度阶梯取代投影卡片。'
+      ],
+      pitfalls: [
+        '<code>useElasticTimeline</code> 的 <code>u</code> 在 <code>holdBeats</code> 期间锁死为 <code>1.0</code>——若把 <code>EI</code> 出画甩出绑在 <code>u</code> 上会完全不动，必须绑定 <code>holdProgress / exitU</code>！',
+        '所有 <code>CameraCut</code> 出画位移必须严格裁切在底部 <code>132px</code> 字幕带上方容器内，防止甩出文字压住字幕。',
+        '禁止混用 HyperFrames 的 <code>window.__timelines</code> 命令式 DOM 补间与商业字体，只移植纯函数 React/SVG 算法。'
+      ],
+      adoptions: [
+        {
+          id: 'hf-quick',
+          tier: 'Quick Win',
+          tierClass: 'tier-quick',
+          title: '引入 EO/EI 镜像曲线与阻尼对撞 + CompareDual 改 hairline 默认无框 + FormulaBlock/EditorialCard 去投影外壳',
+          paths: [
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\curves.ts',
+            'd:\\agent\\study-video-studio\\engine\\src\\layouts\\Layouts.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\math\\FormulaBlock.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\psych\\EditorialCard.tsx'
+          ]
+        },
+        {
+          id: 'hf-medium',
+          tier: 'Medium',
+          tierClass: 'tier-med',
+          title: '扩展 elasticTimeline 输出 enterU/exitU，新建 CameraCut（同向矢量无缝切镜）、KineticHeadline 与 #hf-vsmear 末位模糊滤镜',
+          paths: [
+            'd:\\agent\\study-video-studio\\engine\\src\\stage\\elasticTimeline.ts',
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\camera\\CameraCut.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\reveal\\KineticHeadline.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\math\\DarkBoardStage.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\psych\\EditorialStage.tsx'
+          ]
+        },
+        {
+          id: 'hf-deep',
+          tier: 'Deep',
+          tierClass: 'tier-deep',
+          title: '构建 WorldPanStage 连续长画布与穿窗放大转场（Zoom-Through Portal），并同步更新三科标杆集与云端指南',
+          paths: [
+            'd:\\agent\\study-video-studio\\engine\\src\\stage\\WorldPanStage.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\assets\\scientific\\cam-zoom-stage\\CamZoomStage.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\episodes\\Math-Demo-E01\\Episode.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\episodes\\Psych-Demo-E01\\Episode.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\episodes\\Bio-Demo-E01\\Episode.tsx'
+          ]
+        }
+      ]
+    },
+    {
+      id: 'manim',
+      order: 4,
+      plateNo: 'PLATE 04 / 08',
+      name: '3b1b/manim (ManimGL & ManimCE)',
+      shortName: '3b1b Manim (WebGPU / Cairo)',
+      url: 'https://github.com/3b1b/manim',
+      version: 'ManimGL 1.7.2 (WebGPU/WGSL) · Py>=3.10',
+      license: 'MIT (SPDX: MIT)',
+      licenseFlag: 'warn',
+      tierKey: 'track',
+      tierLabel: 'Pattern-Port + 可选独立轨',
+      packs: ['math', 'shared'],
+      scores: { visual: 5, ease: 4, remotion: 5, cloud: 5 },
+      effortNote: '路径A(移植): 4/5 · 路径B(Python混编): 2/5',
+      verdict: 'Math 包解毒圣经：85% 去卡片效果靠路径 A 原生 TSX 移植（去框+非线性网格+项级变形）；3D/ODE 再走路径 B。',
+      tags: ['MIT', 'ManimGL 1.7.2 WebGPU', '本机缺 LaTeX/dvisvgm'],
+      findings: [
+        '<strong>无框黑板（Infinite Void）</strong>：3b1b 彻底禁用圆角矩形边框与阴影；现行 <code>DarkBoardStage</code> 四角 HUD 瞄准框、<code>FormulaBlock</code> 三层框、<code>MatrixGrid</code> 逐格边框均违背此原则。',
+        '<strong>4 大标志性数学语法</strong>：<code>Write</code>（先描外框再填色）、<code>TransformMatchingTex</code>（共有符号滑移重组）、<code>prepare_for_nonlinear_transform</code>（网格细分弯曲）、<code>ValueTracker</code> 单标量联动。',
+        '<strong>2026 架构核实</strong>：ManimGL 1.7.2 已迁移至 <strong>WebGPU (<code>wgpu</code> + <code>.wgsl</code>)</strong> 且硬性要求 <code>Python &gt;= 3.10</code>。'
+      ],
+      pitfalls: [
+        '<strong>本机环境核查实测</strong>：当前 Windows PATH 未安装 <code>xelatex / pdflatex / dvisvgm</code>，且研究手册 Python 3.9 不满足 ManimGL 3.10+（需启用本机 Python 3.12 建 <code>.venv-manim</code> + 装 MiKTeX）。',
+        'ManimGL <code>wgpu</code> 在无头环境下易出上下文报错，若做路径 B 独立预渲建议优先用 ManimCE Cairo 输出与 <code>#0B0E14</code> 同底 MP4 避免透明通道坑。',
+        'GSV 改 <code>beats</code> 后，预渲 Manim 片段必须在配音定长后生成或配 <code>playbackRate</code> 保护。'
+      ],
+      adoptions: [
+        {
+          id: 'manim-quick',
+          tier: 'Quick Win',
+          tierClass: 'tier-quick',
+          title: 'Pathway A 去框：移除 DarkBoardStage 四角框、FormulaBlock 三层框与 MatrixGrid 格子框，网格改径向边缘渐隐',
+          paths: [
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\math\\theme.ts',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\math\\DarkBoardStage.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\math\\FormulaBlock.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\math\\CoordinatePlane.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\math\\MatrixGrid.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\layouts\\Layouts.tsx'
+          ]
+        },
+        {
+          id: 'manim-medium',
+          tier: 'Medium',
+          tierClass: 'tier-med',
+          title: 'Pathway A 移植：新增 TexMorph（项级滑移变形）、非线性细分 NumberPlane + ValueTracker 联动与 CameraRig 推拉舞台',
+          paths: [
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\math\\TexMorph.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\math\\CoordinatePlane.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\camera\\CameraRig.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\episodes\\Math-Demo-E01\\Episode.tsx'
+          ]
+        },
+        {
+          id: 'manim-deep',
+          tier: 'Deep',
+          tierClass: 'tier-deep',
+          title: 'Pathway B 混合轨：Python 3.12 + ManimCE/GL 按 post-TTS timeline.json 预渲 3D 曲面/ODE 流线，经 ManimShot 嵌入',
+          paths: [
+            'd:\\agent\\study-video-studio\\scripts\\render_manim_shots.py',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\math\\ManimShot.tsx',
+            'd:\\agent\\study-video-studio\\packs\\math\\docs\\组件与版式速查.md',
+            'd:\\agent\\study-video-studio\\scripts\\build_cloud_bundle.py'
+          ]
+        }
+      ]
+    },
+    {
+      id: 'vibemotion',
+      order: 5,
+      plateNo: 'PLATE 05 / 08',
+      name: 'vibe-motion/skills',
+      shortName: 'Vibe-Motion Skills',
+      url: 'https://github.com/vibe-motion/skills',
+      version: '17 个 Skill 目录 + 兄弟仓 vibe-motion/sound',
+      license: '已停止维护 · 根目录无 LICENSE 文件（严禁整段搬运三方源码，仅重写法则）',
+      licenseFlag: 'warn',
+      tierKey: 'pattern',
+      tierLabel: 'Pattern-Only 范式转译',
+      packs: ['math', 'psych', 'bio', 'shared'],
+      scores: { visual: 4.5, ease: 4.5, remotion: 4.5, cloud: 4.5 },
+      effortNote: '模式转译成本 1.5/5 (极低) · 0.5–3天',
+      verdict: '主仓已停更且无根目录 LICENSE，不可照搬源码；但聚光灯遮罩、20:50:30 节拍与 HiDPI K线柱值得纯 TS 原生重写。',
+      tags: ['已停更 / 无 Root LICENSE', '20:50:30 黄金分割', 'butt 1 1 零漏墨描边'],
+      findings: [
+        '<strong>光锥扫亮替代卡片</strong>：<code>light-spotlight-render</code> 叠两层文字，用 SVG <code>&lt;mask&gt;</code> 摆动光锥 + 垂直辉光 <code>stdDeviation="0 19"</code> 局部照亮，无需半透明盒子。',
+        '<strong>描边零瑕疵公式</strong>：<code>pixel2motion</code> 指出 <code>round</code> 线帽会在 <code>t=0</code> 漏出圆点，改用 <code>stroke-linecap="butt"</code> + <code>stroke-dasharray="1 1"</code> 才能 0px 偏差，且按 <code>20:50:30</code> 分配预备:主动作:余韵并附 <code>tip glint</code>。',
+        '<strong>HiDPI Canvas 柱图与荧光笔混合</strong>：<code>remotion-candlestick</code> 空心阳柱（15%透明+实边框）更专业；<code>fisheye-motion</code> 浅底用 <code>multiply</code>、深底用 <code>screen</code> 荧光笔。'
+      ],
+      pitfalls: [
+        '<strong>法律与维护红线</strong>：README 明确宣布停止维护且根目录无 <code>LICENSE</code>（部分子项为 CC BY-SA / BY-NC）；<strong>严禁整段复制代码</strong>，只能吸收公开数学/SVG 原理用自有 TS 重写。',
+        '多处模板硬编码外网 CDN（<code>cdnjs</code>、<code>unsplash</code>、<code>transparenttextures</code>）或 React 19 + Tailwind v4，直接拷贝会在离线沙盒 <code>delayRender</code> 超时报错。',
+        '<code>printed-curtain-render</code> 依赖帧间物理累加，不兼容 Remotion 并发抽帧。'
+      ],
+      adoptions: [
+        {
+          id: 'vibe-quick',
+          tier: 'Quick Win',
+          tierClass: 'tier-quick',
+          title: 'Layouts 增加 chrome="hairline"，EditorialCard 加入 multiply 荧光笔扫入，FormulaBlock 启用无框直出',
+          paths: [
+            'd:\\agent\\study-video-studio\\engine\\src\\layouts\\Layouts.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\psych\\EditorialCard.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\math\\FormulaBlock.tsx',
+            'd:\\agent\\study-video-studio\\packs\\psych\\docs\\05_创意美学与动画师指南.md'
+          ]
+        },
+        {
+          id: 'vibe-medium',
+          tier: 'Medium',
+          tierClass: 'tier-med',
+          title: '用自有 TS 重写 20:50:30 黄金分割与速度差分、SpotlightSweep 聚光遮罩、DrawPath butt 1 1+tipGlint、CandlestickCanvas 及离线 SFX',
+          paths: [
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\curves.ts',
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\camera\\SpotlightSweep.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\path\\DrawPath.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\math\\CandlestickCanvas.tsx',
+            'd:\\agent\\study-video-studio\\engine\\scripts\\sync_audio_and_mix.py'
+          ]
+        },
+        {
+          id: 'vibe-deep',
+          tier: 'Deep',
+          tierClass: 'tier-deep',
+          title: '本机可选预渲 3D Chladni/Colorize 过场片源 + 精挑 CC0 物理拟音库（不污染云端 .zip）',
+          paths: [
+            'd:\\agent\\study-video-studio\\engine\\scripts\\render_motion_plate.py',
+            'd:\\agent\\study-video-studio\\engine\\scripts\\local_gsv_finalize.py',
+            'd:\\agent\\study-video-studio\\core\\docs\\08_本地配音与入库指南.md'
+          ]
+        }
+      ]
+    },
+    {
+      id: 'motioncanvas',
+      order: 6,
+      plateNo: 'PLATE 06 / 08',
+      name: 'motion-canvas/motion-canvas',
+      shortName: 'Motion Canvas 3.17.2',
+      url: 'https://github.com/motion-canvas/motion-canvas',
+      version: '3.17.2 (核心活跃 · 20.6k+ Stars)',
+      license: 'MIT (SPDX: MIT)',
+      licenseFlag: 'good',
+      tierKey: 'track',
+      tierLabel: 'Pattern-Only + 可选独立轨',
+      packs: ['math', 'psych', 'bio', 'shared'],
+      scores: { visual: 5, ease: 2.5, remotion: 2, cloud: 4 },
+      effortNote: '原评 2/5(重引擎) · 范式移植 3–4天 / 双轨 2–3周',
+      verdict: '自研 Canvas 2D JSX 运行时与 React 互斥，不可直接嵌入；但其单信号联动、{{token}} 变形与 Code 焦点景深是顶级设计范式。',
+      tags: ['MIT', '3.17.2', '非 React JSX 运行时', '单信号响应式'],
+      findings: [
+        '<strong>信号单源联动（Reactive Signals）</strong>：只声明一个 <code>radius / x0</code> 信号，几何圆弧、切线斜率、积分阴影与数字读数全自动耦合变形。',
+        '<strong>{{token}} 变形与 Code 景深模糊</strong>：公式项级 <code>{{token}}</code> 位移重组；<code>Code</code> 组件配合 Patience Diff 与 <code>DrawHooks.token</code> 对非焦点代码行施加 <code>blur(3px)</code> + 降透明度。',
+        '<strong>Camera 世界漫游替代悬浮窗</strong>：用 <code>camera().centerOn()</code> 与 <code>followCurve(spline)</code> 推拉镜头，直接省去 <code>OverviewZoom</code> 右上角小框。'
+      ],
+      pitfalls: [
+        '<strong>渲染模型互斥</strong>：<code>@motion-canvas/2d</code> 使用自定义 Canvas 2D JSX 运行时，<strong>不能</strong>在 Remotion <code>.tsx</code> 里直接 <code>npm install</code> 混写组件；协程生成器是有状态的，破坏并发任意跳帧。',
+        '若启用并行双轨 <code>mc-engine</code>，中文长字幕、KaTeX 与 <code>BauhausStage</code> 舞台壳需重建，前期工程量较大。'
+      ],
+      adoptions: [
+        {
+          id: 'mc-quick',
+          tier: 'Quick Win',
+          tierClass: 'tier-quick',
+          title: '吸收社论留白与去框减噪准则：拆掉 FormulaBlock 三层盒子与 CompareDual 圆角卡片，改用 1px 竖线分割',
+          paths: [
+            'd:\\agent\\study-video-studio\\engine\\src\\layouts\\Layouts.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\math\\FormulaBlock.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\psych\\EditorialCard.tsx'
+          ]
+        },
+        {
+          id: 'mc-medium',
+          tier: 'Medium',
+          tierClass: 'tier-med',
+          title: 'Remotion 化四大原语：compile 型 timelineFlow(chain/all/sequence)、CameraRig、120Hz 弹簧表、FormulaMorph 与 CodeMorph(Patience Diff)',
+          paths: [
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\choreography\\timelineFlow.ts',
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\camera\\CameraRig.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\physics\\springCurve.ts',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\math\\FormulaMorph.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\annot\\CodeMorph.tsx'
+          ]
+        },
+        {
+          id: 'mc-deep',
+          tier: 'Deep',
+          tierClass: 'tier-deep',
+          title: '开通独立 Motion Canvas 并行生产轨（mc-engine）+ GSV timeline.json waitUntil 锚点导出器',
+          paths: [
+            'd:\\agent\\study-video-studio\\mc-engine\\',
+            'd:\\agent\\study-video-studio\\scripts\\export_mc_markers.py',
+            'd:\\agent\\study-video-studio\\core\\tokens\\palette.json'
+          ]
+        }
+      ]
+    },
+    {
+      id: 'magicui',
+      order: 7,
+      plateNo: 'PLATE 07 / 08',
+      name: 'magicuidesign/magicui',
+      shortName: 'Magic UI (79 严选 8 留)',
+      url: 'https://github.com/magicuidesign/magicui',
+      version: '79 个正式 registry:ui 组件',
+      license: 'MIT (Copy-Paste Registry)',
+      licenseFlag: 'good',
+      tierKey: 'pattern',
+      tierLabel: 'Pattern-Only 纯 SVG 剥离移植',
+      packs: ['psych', 'math', 'bio', 'shared'],
+      scores: { visual: 4, ease: 3, remotion: 5, cloud: 4.5 },
+      effortNote: '移植后 Remotion 5/5 · 0.5–2天',
+      verdict: '毒药与解药并存：坚决封杀 BorderBeam/BentoGrid/NeonCard，只提炼 SignalBeam、RoughHighlight、NumberTicker 与极微噪点。',
+      tags: ['MIT', '79 组件严选过滤', '零依赖纯 SVG 重写'],
+      findings: [
+        '<strong>8 个严选教学精品</strong>：<code>Highlighter</code>（手绘批注）、<code>AnimatedBeam</code>（平滑神经/信号流光）、<code>NumberTicker</code>（等宽数字滚动）、<code>NoiseTexture</code>（3–6% 纸张/胶片噪点）、<code>BlurFade</code>、<code>DotPattern/StripedPattern</code>、<code>Backlight</code>、<code>DiaTextReveal</code>。',
+        '<strong>15+ AI 味毒药避坑清单</strong>：明确拒绝 <code>BorderBeam</code>、<code>NeonGradientCard</code>、<code>MagicCard</code>、<code>BentoGrid</code>、<code>AuroraText</code>、<code>RetroGrid</code>、<code>Safari/iPhone 壳</code>，避免把学术课件做成 SaaS 落地页。',
+        '<strong>纯坐标免 DOM 测量</strong>：剥离原版 <code>useInView</code>、<code>ResizeObserver</code>、<code>motion/react</code> 与 <code>Math.random()</code>，全部改写为 40–90 行 <code>progress</code> 驱动纯 SVG。'
+      ],
+      pitfalls: [
+        '原版高频出现 <code>Math.random()</code>（如 <code>DotPattern glow</code>）与 wall-clock 动画，直接拷贝会导致 Remotion 多 Tab 并发抽帧撕裂或卡死第一帧。',
+        '原版 <code>NoiseTexture numOctaves="6"</code> 与 8 层 <code>backdrop-filter</code> 在 headless Chrome 光栅化极慢，必须降阶到 <code>octaves=2</code>（opacity 0.04）。',
+        '禁止直接 <code>npm install</code> 引入 React 19 / Tailwind v4 依赖膨胀云端 <code>.zip</code>。'
+      ],
+      adoptions: [
+        {
+          id: 'magic-quick',
+          tier: 'Quick Win',
+          tierClass: 'tier-quick',
+          title: '新建轻量 SVG 纹理 StageGrain/RadialDotMask（octaves=2），拆除 CompareDual/EditorialCard/FormulaBlock 圆角边框',
+          paths: [
+            'd:\\agent\\study-video-studio\\engine\\src\\stage\\Textures.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\math\\DarkBoardStage.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\psych\\EditorialStage.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\layouts\\Layouts.tsx'
+          ]
+        },
+        {
+          id: 'magic-medium',
+          tier: 'Medium',
+          tierClass: 'tier-med',
+          title: '移植纯净版 NumberTicker（tabular-nums）、RoughHighlight（hash 确定性波浪下划线/荧光带）与 BlurFade',
+          paths: [
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\text\\NumberTicker.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\text\\RoughHighlight.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\entrance\\BlurFade.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\episodes\\Psych-Demo-E01\\Episode.tsx'
+          ]
+        },
+        {
+          id: 'magic-deep',
+          tier: 'Deep',
+          tierClass: 'tier-deep',
+          title: '构建坐标驱动 SignalBeam 神经/生物脉冲流光与 BacklightFilter 光学外发光，升级 BrainSchematic 与 CognitiveFlow',
+          paths: [
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\path\\SignalBeam.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\fx\\BacklightFilter.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\psych\\BrainSchematic.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\psych\\CognitiveFlow.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\annot\\PathwayMap.tsx'
+          ]
+        }
+      ]
+    },
+    {
+      id: 'theatrejs',
+      order: 8,
+      plateNo: 'PLATE 08 / 08',
+      name: 'theatre-js/theatre',
+      shortName: 'Theatre.js 0.7.2',
+      url: 'https://github.com/theatre-js/theatre',
+      version: '0.7.2 (2024-08 后停滞 · 1.0 闭源私有中)',
+      license: 'Core/R3F: Apache-2.0 · Studio 编辑器: AGPL-3.0-only (严禁打入云端包)',
+      licenseFlag: 'warn',
+      tierKey: 'bridge',
+      tierLabel: 'Bridgeable (可选可视化曲线精修)',
+      packs: ['math', 'psych', 'bio', 'shared'],
+      scores: { visual: 4, ease: 3, remotion: 4, cloud: 3 },
+      effortNote: '原评 3/5 · 0.5–7天',
+      verdict: 'AI 搭骨架 + 人类在浏览器拖拽带过冲的贝塞尔手柄并按 u∈[0,1] 免疫 GSV 配音拉伸；但必须把 AGPL Studio 锁在本地 dev。',
+      tags: ['0.7.2 停滞风险', 'Studio AGPL-3.0', 'u∈[0,1] 抗配音拉伸'],
+      findings: [
+        '<strong>动态极值贝塞尔编辑器</strong>：<code>CurveSegmentEditor</code> 自动纵向扩展坐标轴以支持 <code>y &lt; 0</code>（预备）和 <code>y &gt; 1</code>（过冲回弹），比手写 <code>sub(u, a, b)</code> 直观十倍。',
+        '<strong>GSV 弹性配音免疫方案</strong>：用分镜归一化 Sheet（<code>sheet.sequence.position = u</code>，<code>length: 1</code>），<code>sync_audio_and_mix.py</code> 拉长 <code>beats</code> 时曲线自动等比伸缩零错位！',
+        '<strong>AI 写结构 + 人手精调</strong>：云端只生成语义组件与默认值，本地浏览器微调 <code>theatre-state.json</code>，零破坏 <code>validate_episode.py</code>。'
+      ],
+      pitfalls: [
+        '<strong>双许可证合规红线</strong>：<code>@theatre/core</code> 是 Apache-2.0，但 <code>@theatre/studio</code> 是 <strong>AGPL-3.0-only</strong>；<code>build_cloud_bundle.py</code> 与正式打包必须剥离 Studio，只允许本地开发态动态加载。',
+        '<strong>上游停更风险（0.7.2）</strong>：自 2024-08 再无公开提交，未来升级 React 19 可能踩坑，必须用 <code>theatreBridge.ts</code> 薄封装隔离。',
+        '禁止用 <code>onValuesChange</code> 或绑定 <code>Space</code> 快捷键（需禁用 Theatre 空格键并改用同步 <code>val()</code> 读取，且 headless 渲染绝不可加载 Studio）。'
+      ],
+      adoptions: [
+        {
+          id: 'theatre-quick',
+          tier: 'Quick Win',
+          tierClass: 'tier-quick',
+          title: '建立开发态隔离桥接 theatreBridge.ts，仅在 Math-Demo-E01 对 CamZoomStage/FocusLens 试行可视化曲线精修',
+          paths: [
+            'd:\\agent\\study-video-studio\\engine\\package.json',
+            'd:\\agent\\study-video-studio\\engine\\src\\motion\\theatreBridge.ts',
+            'd:\\agent\\study-video-studio\\engine\\src\\episodes\\Math-Demo-E01\\theatre-state.json',
+            'd:\\agent\\study-video-studio\\engine\\src\\episodes\\Math-Demo-E01\\Episode.tsx'
+          ]
+        },
+        {
+          id: 'theatre-medium',
+          tier: 'Medium',
+          tierClass: 'tier-med',
+          title: 'cue 自动播种脚本 seed_theatre_state.py + useElasticTheatre(u) + build_cloud_bundle.py 剥离 AGPL-3.0 Studio',
+          paths: [
+            'd:\\agent\\study-video-studio\\engine\\scripts\\seed_theatre_state.py',
+            'd:\\agent\\study-video-studio\\engine\\src\\stage\\elasticTimeline.ts',
+            'd:\\agent\\study-video-studio\\engine\\src\\layouts\\Layouts.tsx',
+            'd:\\agent\\study-video-studio\\scripts\\build_cloud_bundle.py'
+          ]
+        },
+        {
+          id: 'theatre-deep',
+          tier: 'Deep',
+          tierClass: 'tier-deep',
+          title: '浏览器一键落盘保存服务 + @theatre/r3f 3D 势能面/脑区/DNA 轨道摄像机管线（限 L3 旗舰集）',
+          paths: [
+            'd:\\agent\\study-video-studio\\engine\\src\\stage\\TheatreSavePlugin.tsx',
+            'd:\\agent\\study-video-studio\\engine\\scripts\\theatre_save_server.py',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\math\\EnergyLandscape.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\packs\\psych\\BrainSchematic.tsx',
+            'd:\\agent\\study-video-studio\\engine\\src\\assets\\scientific\\dna-double-helix\\DnaDoubleHelix.tsx'
+          ]
+        }
+      ]
+    }
+  ];
+
+  const PRESETS = {
+    gold: [
+      'remotion-quick', 'remotion-medium',
+      'gsap-quick', 'gsap-medium',
+      'hf-quick', 'hf-medium',
+      'manim-quick', 'manim-medium',
+      'magic-quick', 'magic-medium',
+      'vibe-quick'
+    ],
+    quick: [
+      'remotion-quick', 'gsap-quick', 'hf-quick', 'manim-quick', 'magic-quick'
+    ],
+    fullstack: [
+      'remotion-quick', 'remotion-medium', 'remotion-deep',
+      'gsap-quick', 'gsap-medium', 'gsap-deep',
+      'hf-quick', 'hf-medium', 'hf-deep',
+      'manim-quick', 'manim-medium', 'manim-deep',
+      'vibe-quick', 'vibe-medium',
+      'mc-quick', 'mc-medium',
+      'magic-quick', 'magic-medium', 'magic-deep',
+      'theatre-quick', 'theatre-medium'
+    ]
+  };
+
+  /* =========================================================================
+   * 2. MATH / EASING HELPERS (Deterministic, Zero-Side-Effect)
+   * ========================================================================= */
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const prog = (t, t0, t1) => (t1 <= t0 ? (t >= t1 ? 1 : 0) : clamp((t - t0) / (t1 - t0)));
+
+  // HyperFrames exact EO / EI mirror curves
+  const EO = (p) => (p >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(p)));
+  const EI = (p) => (p <= 0 ? 0 : Math.pow(2, 10 * (clamp(p) - 1)));
+  // GSAP jump-free Expo blend formula from src/gsap-core.js L1079
+  const gsapExpoOut = (p) => {
+    const x = 1 - clamp(p);
+    return 1 - ((Math.pow(2, 10 * (x - 1)) * x) + Math.pow(x, 6) * (1 - x));
+  };
+  const easeOutCubic = (p) => 1 - Math.pow(1 - clamp(p), 3);
+  const easeInOutQuad = (p) => {
+    const x = clamp(p);
+    return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+  };
+  const easeSnapOut = (p) => 1 - Math.pow(1 - clamp(p), 5.6);
+  const springCrit = (p) => clamp(1 - (1 + 10 * clamp(p)) * Math.exp(-10 * clamp(p)), 0, 1);
+  const manimSmooth = (x) => {
+    const t = clamp(x);
+    return t * t * t * (10 - 15 * t + 6 * t * t);
+  };
+  const manimDoubleSmooth = (t) => {
+    const x = clamp(t);
+    return x < 0.5 ? 0.5 * manimSmooth(2 * x) : 0.5 + 0.5 * manimSmooth(2 * x - 1);
+  };
+  const perceptualScale = (u, min = 0.01) => Math.exp(Math.log(min) * (1 - clamp(u)));
+  const counterSpring = (t, amp = 22) => (t <= 0 ? 0 : amp * Math.exp(-t / 0.279) * Math.sin((2 * Math.PI * t) / 0.5));
+  const backOutSoft = (p, s = 1.18) => {
+    const t = clamp(p) - 1;
+    return 1 + (s + 1) * t * t * t + s * t * t;
+  };
+
+  // Theatre.js UnitBezier solver
+  function evalCubicBezier(u, x1, y1, x2, y2) {
+    const t = clamp(u);
+    if (t <= 0) return 0;
+    if (t >= 1) return 1;
+    const cx = 3 * x1;
+    const bx = 3 * (x2 - x1) - cx;
+    const ax = 1 - cx - bx;
+    const cy = 3 * y1;
+    const by = 3 * (y2 - y1) - cy;
+    const ay = 1 - cy - by;
+    const sampleX = (s) => ((ax * s + bx) * s + cx) * s;
+    const sampleDX = (s) => (3 * ax * s + 2 * bx) * s + cx;
+    const sampleY = (s) => ((ay * s + by) * s + cy) * s;
+
+    let s = t;
+    for (let i = 0; i < 6; i++) {
+      const err = sampleX(s) - t;
+      if (Math.abs(err) < 1e-5) break;
+      const d = sampleDX(s);
+      if (Math.abs(d) < 1e-5) break;
+      s = clamp(s - err / d);
+    }
+    // Binary fallback
+    let lo = 0, hi = 1;
+    if (Math.abs(sampleX(s) - t) > 1e-3) {
+      s = t;
+      for (let i = 0; i < 10; i++) {
+        const val = sampleX(s);
+        if (val < t) lo = s; else hi = s;
+        s = 0.5 * (lo + hi);
+      }
+    }
+    return sampleY(s);
+  }
+
+  function svgEl(tag, attrs = {}, textContent) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v !== undefined && v !== null) el.setAttribute(k, String(v));
+    }
+    if (textContent !== undefined) el.textContent = textContent;
+    return el;
+  }
+
+  function clearEl(el) {
+    while (el.firstChild) el.removeChild(el.firstChild);
+  }
+
+  function hashDet(n, seed = 17) {
+    const x = Math.sin(n * 127.1 + seed * 311.7) * 43758.5453123;
+    return x - Math.floor(x);
+  }
+
+  /* =========================================================================
+   * 3. STATE & RENDERING OF MATRIX + SPECIMEN PLATES
+   * ========================================================================= */
+  const state = {
+    selected: new Set(PRESETS.gold),
+    activePreset: 'gold',
+    filterTier: 'all',
+    filterPack: 'all',
+    sortKey: 'order',
+    sortDir: 1,
+    exportFmt: 'md',
+    baMode: 'split',
+    baTheme: 'math'
+  };
+
+  const adoptionById = new Map();
+  REPOS.forEach((repo) => {
+    repo.adoptions.forEach((ad) => {
+      adoptionById.set(ad.id, { ...ad, repoId: repo.id, repoName: repo.shortName, license: repo.license });
+    });
+  });
+
+  function renderMatrix() {
+    const tbody = document.getElementById('matrix-tbody');
+    clearEl(tbody);
+
+    const sorted = [...REPOS].sort((a, b) => {
+      if (state.sortKey === 'order') return (a.order - b.order) * state.sortDir;
+      return (b.scores[state.sortKey] - a.scores[state.sortKey]) * state.sortDir;
+    });
+
+    sorted.forEach((r) => {
+      const tr = document.createElement('tr');
+      const matchesTier = state.filterTier === 'all' || r.tierKey === state.filterTier;
+      const matchesPack = state.filterPack === 'all' || r.packs.includes(state.filterPack);
+      if (!matchesTier || !matchesPack) tr.classList.add('is-hidden-row');
+
+      tr.dataset.repoId = r.id;
+      const flagCls = r.licenseFlag === 'warn' ? 'warn' : 'good';
+
+      const meter = (val) => `
+        <td class="score-bar-cell">${val.toFixed(1).replace(/\.0$/, '')}/5
+          <span class="mini-meter"><span style="width:${(val / 5) * 100}%"></span></span>
+        </td>`;
+
+      tr.innerHTML = `
+        <td>
+          <div class="repo-cell-name">${r.shortName}</div>
+          <div class="repo-cell-sub">${r.plateNo} · ${r.name}</div>
+        </td>
+        <td>
+          <div class="mono" style="font-size:11.5px;color:var(--ink-primary)">${r.version}</div>
+          <span class="flag-note ${flagCls}">${r.license}</span>
+        </td>
+        <td>
+          <span class="verdict-tier ${
+            r.tierKey === 'native' ? 'tier-native' :
+            r.tierKey === 'bridge' ? 'tier-bridge' :
+            r.tierKey === 'pattern' ? 'tier-pattern' : 'tier-track'
+          }">${r.tierLabel}</span>
+          <div class="mono" style="font-size:10.5px;color:var(--ink-muted);margin-top:3px;">${r.effortNote}</div>
+        </td>
+        ${meter(r.scores.visual)}
+        ${meter(r.scores.ease)}
+        ${meter(r.scores.remotion)}
+        ${meter(r.scores.cloud)}
+        <td style="font-size:12.5px;color:var(--ink-secondary);max-width:280px;">${r.verdict}</td>
+      `;
+
+      tr.addEventListener('click', () => {
+        const el = document.getElementById('plate-' + r.id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderPlatesDOM() {
+    const container = document.getElementById('plates-container');
+    clearEl(container);
+
+    REPOS.forEach((repo) => {
+      const art = document.createElement('article');
+      art.className = 'specimen-plate';
+      art.id = 'plate-' + repo.id;
+      art.dataset.tier = repo.tierKey;
+      art.dataset.packs = repo.packs.join(',');
+
+      const tagHtml = repo.tags.map((t) => {
+        const cls = t.includes('停更') || t.includes('AGPL') || t.includes('缺') ? 'accent-warn' :
+                    t.includes('4.0.548') || t.includes('免费') || t.includes('Apache') ? 'accent-good' : 'accent-cobalt';
+        return `<span class="spec-tag ${cls}">${t}</span>`;
+      }).join('');
+
+      const findingsHtml = repo.findings.map((f) => `<li>${f}</li>`).join('');
+      const pitfallsHtml = repo.pitfalls.map((p) => `<li>${p}</li>`).join('');
+      const adoptionsHtml = repo.adoptions.map((ad) => `
+        <label class="adopt-item" data-adopt-id="${ad.id}">
+          <input type="checkbox" data-adopt-checkbox="${ad.id}">
+          <div>
+            <span class="adopt-tier-badge ${ad.tierClass}">${ad.tier}</span>
+            <div class="adopt-title">${ad.title}</div>
+            <div class="adopt-paths">${ad.paths.join(' · ')}</div>
+          </div>
+        </label>
+      `).join('');
+
+      art.innerHTML = `
+        <div class="plate-header">
+          <div>
+            <span class="plate-kicker">${repo.plateNo} · ${repo.tierLabel}</span>
+            <h3 class="plate-title">${repo.shortName} <span class="mono" style="font-size:13px;font-weight:400;color:var(--ink-muted)">(${repo.name})</span></h3>
+            <p class="plate-subtitle">${repo.verdict}</p>
+          </div>
+          <div class="plate-tags">
+            ${tagHtml}
+            <span class="spec-tag">适配包: ${repo.packs.join(' / ')}</span>
+          </div>
+        </div>
+
+        <div class="plate-grid">
+          <div class="plate-stage-col">
+            <div class="stage-frame" id="stage-${repo.id}"></div>
+            <div class="transport-bar" data-transport="${repo.id}" id="transport-${repo.id}">
+              <button type="button" class="t-btn is-active" data-role="play">Pause</button>
+              <div class="scrubber-wrap">
+                <input type="range" class="scrubber" data-role="scrub" min="0" max="1000" value="560">
+                <span class="frame-readout" data-role="readout">000 / 180f</span>
+              </div>
+              <button type="button" class="t-btn" data-role="slow">0.25x 慢放</button>
+              <div class="seg-group" data-role="themes"></div>
+            </div>
+            <div class="sub-controls-strip" id="subctrl-${repo.id}" style="display:none;"></div>
+          </div>
+
+          <div class="plate-sidebar">
+            <div class="audit-block">
+              <h4>已核实视觉与工程精髓</h4>
+              <ul class="audit-list">${findingsHtml}</ul>
+            </div>
+            <div class="audit-block">
+              <h4>诚实踩坑与协议边界</h4>
+              <ul class="pitfall-list">${pitfallsHtml}</ul>
+            </div>
+            <div class="adoption-block">
+              <h4>勾选加入改造篮 <span class="mono" style="color:var(--ink-muted)">3 TIERS</span></h4>
+              ${adoptionsHtml}
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.appendChild(art);
+    });
+  }
+
+  /* =========================================================================
+   * 4. STAGE ANIMATION CONTROLLERS (All 8 Plates + Before/After)
+   * ========================================================================= */
+  const stageEngines = new Map();
+
+  function registerEngine(id, config) {
+    const engine = {
+      id,
+      durationSec: config.durationSec || 5.0,
+      fps: config.fps || 30,
+      u: config.initialU !== undefined ? config.initialU : 0.56,
+      playing: true,
+      slowMo: false,
+      theme: config.initialTheme || 'math',
+      visible: true,
+      render: config.render,
+      transportEl: config.transportEl,
+      stageEl: config.stageEl
+    };
+
+    const tb = engine.transportEl;
+    if (tb) {
+      const playBtn = tb.querySelector('[data-role="play"]');
+      const scrub = tb.querySelector('[data-role="scrub"]');
+      const slowBtn = tb.querySelector('[data-role="slow"]');
+      const readout = tb.querySelector('[data-role="readout"]');
+      engine.ui = { playBtn, scrub, slowBtn, readout };
+
+      playBtn.addEventListener('click', () => {
+        engine.playing = !engine.playing;
+        playBtn.textContent = engine.playing ? 'Pause' : 'Play';
+        playBtn.classList.toggle('is-active', engine.playing);
+      });
+
+      slowBtn.addEventListener('click', () => {
+        engine.slowMo = !engine.slowMo;
+        slowBtn.classList.toggle('is-active', engine.slowMo);
+      });
+
+      scrub.addEventListener('input', () => {
+        engine.u = Number(scrub.value) / 1000;
+        engine.playing = false;
+        playBtn.textContent = 'Play';
+        playBtn.classList.remove('is-active');
+        syncEngineFrame(engine);
+      });
+    }
+
+    stageEngines.set(id, engine);
+    return engine;
+  }
+
+  function setupThemeButtons(engine, allowedThemes) {
+    const box = engine.transportEl.querySelector('[data-role="themes"]');
+    if (!box) return;
+    if (!allowedThemes || allowedThemes.length <= 1) {
+      box.style.display = 'none';
+      return;
+    }
+    const labels = { math: 'Math 3b1b', psych: 'Psych 期刊', bio: 'Bio 包豪斯' };
+    allowedThemes.forEach((tk) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 't-btn' + (engine.theme === tk ? ' is-active' : '');
+      b.textContent = labels[tk];
+      b.addEventListener('click', () => {
+        engine.theme = tk;
+        box.querySelectorAll('.t-btn').forEach((x) => x.classList.toggle('is-active', x === b));
+        syncEngineFrame(engine);
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function syncEngineFrame(engine) {
+    const totalF = Math.round(engine.durationSec * engine.fps);
+    const curF = Math.round(engine.u * totalF);
+    if (engine.ui) {
+      engine.ui.scrub.value = String(Math.round(engine.u * 1000));
+      engine.ui.readout.textContent = `${String(curF).padStart(3, '0')} / ${totalF}f · u=${engine.u.toFixed(2)}`;
+    }
+    engine.render(engine.u, engine.theme, engine);
+  }
+
+  /* -------------------------------------------------------------------------
+   * STAGE 0: BEFORE VS AFTER COMPARISON STAGE
+   * ------------------------------------------------------------------------- */
+  function initBeforeAfterStage() {
+    const svg = document.getElementById('ba-svg');
+    const stageEl = document.getElementById('ba-stage-frame');
+    const tb = document.querySelector('[data-transport="ba"]');
+
+    const eng = registerEngine('ba', {
+      durationSec: 5.0,
+      fps: 30,
+      initialU: 0.62,
+      initialTheme: 'math',
+      stageEl,
+      transportEl: tb,
+      render: (u) => {
+        const mode = state.baMode;
+        const themeKey = state.baTheme;
+        const pal = THEMES[themeKey];
+        clearEl(svg);
+
+        // Defs
+        const defs = svgEl('defs');
+        const clipL = svgEl('clipPath', { id: 'ba-clip-left' });
+        clipL.appendChild(svgEl('rect', { x: 0, y: 0, width: 640, height: 720 }));
+        const clipR = svgEl('clipPath', { id: 'ba-clip-right' });
+        clipR.appendChild(svgEl('rect', { x: 640, y: 0, width: 640, height: 720 }));
+        const radGrad = svgEl('radialGradient', { id: 'ba-void', cx: '50%', cy: '45%', r: '68%' });
+        radGrad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': pal.bgRadial }));
+        radGrad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': pal.bg }));
+        defs.append(clipL, clipR, radGrad);
+        svg.appendChild(defs);
+
+        // Base background
+        svg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1280, height: 720, fill: 'url(#ba-void)' }));
+
+        const drawBefore = (offsetX, widthScale, parent) => {
+          const g = svgEl('g', { transform: `translate(${offsetX},0) scale(${widthScale},1)` });
+          const p = easeOutCubic(prog(u, 0.05, 0.55));
+          const dy = lerp(18, 0, p);
+
+          if (themeKey === 'math') {
+            // Static full-screen grid + corner viewfinder brackets
+            for (let gx = 80; gx < 1280; gx += 100) {
+              g.appendChild(svgEl('line', { x1: gx, y1: 0, x2: gx, y2: 720, stroke: 'rgba(148,163,184,0.1)', 'stroke-width': 1 }));
+            }
+            for (let gy = 80; gy < 720; gy += 100) {
+              g.appendChild(svgEl('line', { x1: 0, y1: gy, x2: 1280, y2: gy, stroke: 'rgba(148,163,184,0.1)', 'stroke-width': 1 }));
+            }
+            // HUD viewfinder corners (slop)
+            [[32, 32, 1, 1], [1248, 32, -1, 1], [32, 570, 1, -1], [1248, 570, -1, -1]].forEach(([cx, cy, sx, sy]) => {
+              g.appendChild(svgEl('path', {
+                d: `M${cx} ${cy + sy * 24} L${cx} ${cy} L${cx + sx * 24} ${cy}`,
+                fill: 'none', stroke: '#38BDF8', 'stroke-width': 2.5, opacity: 0.7
+              }));
+            });
+
+            // Outer FormulaBlock Card (rx=16, heavy border)
+            const cardG = svgEl('g', { transform: `translate(0, ${dy})`, opacity: p });
+            cardG.appendChild(svgEl('rect', {
+              x: 64, y: 120, width: 540, height: 420, rx: 16,
+              fill: 'rgba(18,26,42,0.9)', stroke: '#38BDF8', 'stroke-width': 1.8
+            }));
+            cardG.appendChild(svgEl('text', {
+              x: 92, y: 162, fill: '#94A3B8', 'font-family': 'Cascadia Code, monospace', 'font-size': 16
+            }, 'FORMULA_CARD_WRAPPER (3层嵌套边框)'));
+            // Inner line cards (rx=12)
+            ['f(x, y) = x + ε sin(y)', 'J = ∂(x\', y\') / ∂(x, y)', 'det(J) ≈ 1 + ε² cos(x)cos(y)'].forEach((txt, idx) => {
+              const iy = 188 + idx * 92;
+              cardG.appendChild(svgEl('rect', {
+                x: 92, y: iy, width: 484, height: 74, rx: 12,
+                fill: 'rgba(255,255,255,0.035)', stroke: idx === 1 ? '#FBBF24' : 'rgba(148,163,184,0.22)', 'stroke-width': 1.5
+              }));
+              cardG.appendChild(svgEl('rect', {
+                x: 92, y: iy + 10, width: 4, height: 54, rx: 2,
+                fill: idx === 1 ? '#FBBF24' : '#38BDF8'
+              }));
+              cardG.appendChild(svgEl('text', {
+                x: 118, y: iy + 46, fill: '#F1F5F9', 'font-family': 'Georgia, serif', 'font-size': 25
+              }, txt));
+            });
+            // Legend pill chips
+            ['变量 x', '微扰 ε'].forEach((chip, i) => {
+              cardG.appendChild(svgEl('rect', {
+                x: 92 + i * 130, y: 478, width: 112, height: 34, rx: 8,
+                fill: 'rgba(56,189,248,0.12)', stroke: 'rgba(56,189,248,0.45)', 'stroke-width': 1
+              }));
+              cardG.appendChild(svgEl('text', {
+                x: 114 + i * 130, y: 500, fill: '#38BDF8', 'font-size': 15
+              }, chip));
+            });
+
+            // Right boxed CoordinatePlane widget
+            cardG.appendChild(svgEl('rect', {
+              x: 640, y: 120, width: 570, height: 420, rx: 16,
+              fill: 'rgba(18,26,42,0.88)', stroke: 'rgba(148,163,184,0.35)', 'stroke-width': 1.5
+            }));
+            cardG.appendChild(svgEl('line', { x1: 680, y1: 330, x2: 1170, y2: 330, stroke: '#64748B', 'stroke-width': 1.5 }));
+            cardG.appendChild(svgEl('line', { x1: 925, y1: 155, x2: 925, y2: 505, stroke: '#64748B', 'stroke-width': 1.5 }));
+            let d = '';
+            for (let i = 0; i <= 40; i++) {
+              const px = 690 + (i / 40) * 470;
+              const py = 330 - Math.sin((i / 40) * Math.PI * 2) * 100 * p;
+              d += (i === 0 ? 'M' : 'L') + px.toFixed(1) + ' ' + py.toFixed(1) + ' ';
+            }
+            cardG.appendChild(svgEl('path', { d, fill: 'none', stroke: '#38BDF8', 'stroke-width': 3 }));
+            g.appendChild(cardG);
+
+            // Bordered subtitle bar
+            g.appendChild(svgEl('rect', { x: 0, y: 590, width: 1280, height: 130, fill: 'rgba(11,14,20,0.92)' }));
+            g.appendChild(svgEl('line', { x1: 0, y1: 590, x2: 1280, y2: 590, stroke: 'rgba(148,163,184,0.35)', 'stroke-width': 1.5 }));
+          } else {
+            // Psych Before: CompareDual twin white rounded cards with top 4px bar
+            const cardG = svgEl('g', { transform: `translate(0, ${dy})`, opacity: p });
+            [
+              { x: 70, title: '传统意识视觉路径', color: '#1E3A5F', stat: '0% 主观可见', b1: 'Retina → LGN → V1 枕叶皮层', b2: 'V1 损伤后报告完全黑暗' },
+              { x: 660, title: '皮层下绕行通路', color: '#C85A3A', stat: '86.4% 运动辨别', b1: 'Retina → 上丘 SC → 丘脑枕', b2: '直接投射 MT 区驱动绕障' }
+            ].forEach((c) => {
+              cardG.appendChild(svgEl('rect', {
+                x: c.x + 4, y: 126, width: 550, height: 410, rx: 14,
+                fill: 'rgba(28,36,48,0.08)'
+              }));
+              cardG.appendChild(svgEl('rect', {
+                x: c.x, y: 120, width: 550, height: 410, rx: 14,
+                fill: '#FFFFFF', stroke: '#D8D4CA', 'stroke-width': 1.5
+              }));
+              cardG.appendChild(svgEl('rect', {
+                x: c.x, y: 120, width: 550, height: 6, rx: 3, fill: c.color
+              }));
+              cardG.appendChild(svgEl('text', {
+                x: c.x + 34, y: 185, fill: '#1C2430', 'font-family': 'Noto Sans SC, sans-serif', 'font-size': 28, 'font-weight': 700
+              }, c.title));
+              cardG.appendChild(svgEl('rect', {
+                x: c.x + 34, y: 215, width: 220, height: 44, rx: 22,
+                fill: '#F1EFE9', stroke: '#D8D4CA'
+              }));
+              cardG.appendChild(svgEl('text', {
+                x: c.x + 54, y: 244, fill: c.color, 'font-family': 'Cascadia Code, monospace', 'font-size': 20, 'font-weight': 700
+              }, c.stat));
+              cardG.appendChild(svgEl('text', {
+                x: c.x + 34, y: 318, fill: '#5E6673', 'font-size': 21
+              }, '• ' + c.b1));
+              cardG.appendChild(svgEl('text', {
+                x: c.x + 34, y: 368, fill: '#5E6673', 'font-size': 21
+              }, '• ' + c.b2));
+            });
+            g.appendChild(cardG);
+            g.appendChild(svgEl('rect', { x: 0, y: 590, width: 1280, height: 130, fill: 'rgba(250,249,246,0.95)' }));
+            g.appendChild(svgEl('line', { x1: 0, y1: 590, x2: 1280, y2: 590, stroke: '#D8D4CA', 'stroke-width': 1.5 }));
+          }
+
+          g.appendChild(svgEl('text', {
+            x: 640, y: 658, 'text-anchor': 'middle', fill: pal.muted, 'font-size': 23
+          }, '旧版问题：硬切场景 + 多层圆角框 + 统一 easeOutCubic 漂浮'));
+          parent.appendChild(g);
+        };
+
+        const drawAfter = (offsetX, widthScale, parent) => {
+          const g = svgEl('g', { transform: `translate(${offsetX},0) scale(${widthScale},1)` });
+          const pReveal = EO(prog(u, 0.04, 0.36));
+          const pMorph = manimDoubleSmooth(prog(u, 0.32, 0.72));
+
+          if (themeKey === 'math') {
+            // Radial faded NumberPlane (ZERO card box!)
+            const cx = 860, cy = 340;
+            for (let i = -4; i <= 4; i++) {
+              const alpha = Math.max(0.06, 0.34 - Math.abs(i) * 0.06);
+              let dH = '', dV = '';
+              for (let s = 0; s <= 32; s++) {
+                const t = -1 + (s / 32) * 2;
+                const wx = t * 320 + pMorph * 28 * Math.sin(i * 0.9);
+                const wy = i * 52 + pMorph * 24 * Math.sin(t * 2.4);
+                dH += (s === 0 ? 'M' : 'L') + (cx + wx).toFixed(1) + ' ' + (cy + wy).toFixed(1) + ' ';
+                const vx = i * 68 + pMorph * 26 * Math.sin(t * 2.2);
+                const vy = t * 230 + pMorph * 22 * Math.cos(i * 0.9);
+                dV += (s === 0 ? 'M' : 'L') + (cx + vx).toFixed(1) + ' ' + (cy + vy).toFixed(1) + ' ';
+              }
+              g.appendChild(svgEl('path', { d: dH, fill: 'none', stroke: i === 0 ? '#38BDF8' : '#1C758A', 'stroke-width': i === 0 ? 2 : 1, opacity: alpha }));
+              g.appendChild(svgEl('path', { d: dV, fill: 'none', stroke: i === 0 ? '#38BDF8' : '#1C758A', 'stroke-width': i === 0 ? 2 : 1, opacity: alpha }));
+            }
+
+            // Frameless floating formula tokens + TransformMatchingTex glide
+            g.appendChild(svgEl('text', {
+              x: 78, y: 142, fill: '#38BDF8', 'font-family': 'Cascadia Code, monospace', 'font-size': 15, 'letter-spacing': '0.12em',
+              opacity: pReveal
+            }, 'FRAMELESS 3B1B VOID · ZERO CARD CHROME'));
+
+            const fxX = lerp(80, 96, pMorph);
+            const eqX = lerp(225, 250, pMorph);
+            const xTermX = lerp(275, 315, pMorph);
+            const xTermY = lerp(260, 232, pMorph);
+            const sinY = lerp(260, 315, pMorph);
+
+            g.appendChild(svgEl('text', { x: fxX, y: 260, fill: '#E2E8F0', 'font-family': 'Georgia, serif', 'font-style': 'italic', 'font-size': 48, opacity: pReveal }, 'f(x, y)'));
+            g.appendChild(svgEl('text', { x: eqX, y: 260, fill: '#94A3B8', 'font-family': 'Georgia, serif', 'font-size': 48, opacity: pReveal }, '='));
+            g.appendChild(svgEl('text', { x: xTermX, y: xTermY, fill: '#38BDF8', 'font-family': 'Georgia, serif', 'font-style': 'italic', 'font-size': 48, opacity: pReveal }, 'x'));
+            g.appendChild(svgEl('text', { x: 325, y: 260, fill: '#94A3B8', 'font-family': 'Georgia, serif', 'font-size': 42, opacity: pReveal * (1 - pMorph) }, '+'));
+            g.appendChild(svgEl('text', { x: lerp(370, 315, pMorph), y: sinY, fill: '#A78BFA', 'font-family': 'Georgia, serif', 'font-style': 'italic', 'font-size': 44, opacity: pReveal }, 'ε sin(y)'));
+
+            // Matrix brackets emerging cleanly with no boxes
+            if (pMorph > 0.05) {
+              g.appendChild(svgEl('path', {
+                d: 'M298 188 L284 188 L284 338 L298 338 M495 188 L509 188 L509 338 L495 338',
+                fill: 'none', stroke: '#FBBF24', 'stroke-width': 2.5, opacity: pMorph
+              }));
+            }
+
+            // Coupled ValueTracker curve + dot + tangent
+            let curveD = '';
+            for (let s = 0; s <= 48; s++) {
+              const t = -2.4 + (s / 48) * 4.8;
+              const px = cx + t * 110 + pMorph * 18 * Math.sin(0.9 * t);
+              const py = cy - 78 * Math.sin(t) + pMorph * 15 * Math.cos(1.2 * t);
+              curveD += (s === 0 ? 'M' : 'L') + px.toFixed(1) + ' ' + py.toFixed(1) + ' ';
+            }
+            g.appendChild(svgEl('path', { d: curveD, fill: 'none', stroke: '#38BDF8', 'stroke-width': 3.5 }));
+            const tv = -1.8 + u * 3.6;
+            const dotX = cx + tv * 110 + pMorph * 18 * Math.sin(0.9 * tv);
+            const dotY = cy - 78 * Math.sin(tv) + pMorph * 15 * Math.cos(1.2 * tv);
+            const slope = -78 * Math.cos(tv) / 110;
+            g.appendChild(svgEl('line', { x1: dotX - 85, y1: dotY - slope * 85, x2: dotX + 85, y2: dotY + slope * 85, stroke: '#FBBF24', 'stroke-width': 2.5 }));
+            g.appendChild(svgEl('circle', { cx: dotX, cy: dotY, r: 18, fill: '#FBBF24', opacity: 0.22 }));
+            g.appendChild(svgEl('circle', { cx: dotX, cy: dotY, r: 6.5, fill: '#F4D345' }));
+            g.appendChild(svgEl('text', {
+              x: dotX + 14, y: dotY - 14, fill: '#F4D345', 'font-family': 'Cascadia Code, monospace', 'font-size': 17,
+              'paint-order': 'stroke', stroke: '#0B0E14', 'stroke-width': 6
+            }, `t=${tv.toFixed(2)}`));
+          } else {
+            // Psych After: Frameless Nature Editorial + Hairline + RoughHighlight + SignalBeam + NumberTicker
+            g.appendChild(svgEl('text', {
+              x: 84, y: 120, fill: '#C85A3A', 'font-family': 'Cascadia Code, monospace', 'font-size': 15, 'letter-spacing': '0.1em',
+              opacity: pReveal
+            }, 'NATURE EDITORIAL · HAIRLINE + ROUGH-NOTATION'));
+            g.appendChild(svgEl('text', {
+              x: 84, y: 178, fill: '#1C2430', 'font-family': 'Georgia, Noto Serif SC, serif', 'font-size': 44, 'font-weight': 700,
+              opacity: pReveal
+            }, '主观看不见，却能绕过障碍'));
+
+            // RoughNotation wavy terracotta underline under "主观看不见"
+            const pAnnot = EO(prog(u, 0.24, 0.62));
+            g.appendChild(svgEl('path', {
+              d: `M 84 192 Q 140 186 196 192 T 308 190`,
+              fill: 'none', stroke: '#C85A3A', 'stroke-width': 3.5, 'stroke-linecap': 'round',
+              'stroke-dasharray': 240, 'stroke-dashoffset': 240 * (1 - pAnnot)
+            }));
+            // Highlighter wash behind "绕过障碍"
+            g.appendChild(svgEl('rect', {
+              x: 428, y: 140, width: 196 * pAnnot, height: 48,
+              fill: 'rgba(47, 118, 104, 0.22)', transform: 'skewX(-4)'
+            }));
+
+            // 1px vertical hairline divider (NO rounded card box!)
+            g.appendChild(svgEl('line', { x1: 790, y1: 230, x2: 790, y2: 530, stroke: 'rgba(28,36,48,0.2)', 'stroke-width': 1.2 }));
+
+            // SignalBeam neural pathway
+            const beamPath = 'M 130 430 C 290 270, 490 270, 690 390';
+            g.appendChild(svgEl('path', { d: beamPath, fill: 'none', stroke: 'rgba(30,58,95,0.18)', 'stroke-width': 2.5 }));
+            const pBeam = (u * 1.4) % 1;
+            const bGrad = svgEl('linearGradient', {
+              id: 'ba-beam-g', gradientUnits: 'userSpaceOnUse',
+              x1: lerp(80, 680, pBeam), y1: 360, x2: lerp(200, 800, pBeam), y2: 360
+            });
+            bGrad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#2F7668', 'stop-opacity': 0 }));
+            bGrad.appendChild(svgEl('stop', { offset: '50%', 'stop-color': '#2F7668', 'stop-opacity': 1 }));
+            bGrad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#C85A3A', 'stop-opacity': 0 }));
+            defs.appendChild(bGrad);
+            g.appendChild(svgEl('path', { d: beamPath, fill: 'none', stroke: 'url(#ba-beam-g)', 'stroke-width': 4.5, 'stroke-linecap': 'round' }));
+
+            [['Retina', 130, 430], ['SC + Pulvinar', 410, 305], ['MT 区', 690, 390]].forEach(([lbl, nx, ny]) => {
+              g.appendChild(svgEl('circle', { cx: nx, cy: ny, r: 9, fill: '#FAF9F6', stroke: '#1E3A5F', 'stroke-width': 2.5 }));
+              g.appendChild(svgEl('text', { x: nx, y: ny + 32, 'text-anchor': 'middle', fill: '#1C2430', 'font-family': 'Cascadia Code, monospace', 'font-size': 15 }, lbl));
+            });
+
+            // Right frameless NumberTicker
+            const val = (86.4 * easeSnapOut(prog(u, 0.25, 0.78))).toFixed(1);
+            g.appendChild(svgEl('text', { x: 845, y: 270, fill: '#5E6673', 'font-size': 18 }, '主观视觉感知'));
+            g.appendChild(svgEl('text', { x: 845, y: 332, fill: '#C85A3A', 'font-family': 'Cascadia Code, monospace', 'font-size': 56, 'font-weight': 700 }, '0.0%'));
+            g.appendChild(svgEl('line', { x1: 845, y1: 365, x2: 1150, y2: 365, stroke: 'rgba(28,36,48,0.14)', 'stroke-width': 1 }));
+            g.appendChild(svgEl('text', { x: 845, y: 410, fill: '#5E6673', 'font-size': 18 }, '盲视野运动判断准确率'));
+            g.appendChild(svgEl('text', { x: 845, y: 484, fill: '#2F7668', 'font-family': 'Cascadia Code, monospace', 'font-size': 68, 'font-weight': 700 }, `${val}%`));
+          }
+
+          g.appendChild(svgEl('text', {
+            x: 640, y: 658, 'text-anchor': 'middle', fill: pal.ink, 'font-size': 23, 'font-weight': 600
+          }, '新版效果：0 圆角投影卡片 · 连续矢量变形 + 单源联动 + 手绘批注'));
+          parent.appendChild(g);
+        };
+
+        if (mode === 'before') {
+          drawBefore(0, 1, svg);
+        } else if (mode === 'after') {
+          drawAfter(0, 1, svg);
+        } else {
+          // Split side-by-side (left = Before scaled into left half, right = After scaled into right half)
+          const leftWrap = svgEl('g', { 'clip-path': 'url(#ba-clip-left)' });
+          drawBefore(0, 0.5, leftWrap);
+          svg.appendChild(leftWrap);
+
+          const rightWrap = svgEl('g', { 'clip-path': 'url(#ba-clip-right)' });
+          drawAfter(640, 0.5, rightWrap);
+          svg.appendChild(rightWrap);
+
+          // Center editorial split divider
+          svg.appendChild(svgEl('line', { x1: 640, y1: 0, x2: 640, y2: 720, stroke: '#C84B31', 'stroke-width': 2 }));
+          svg.appendChild(svgEl('rect', { x: 24, y: 20, width: 158, height: 28, fill: '#C84B31' }));
+          svg.appendChild(svgEl('text', { x: 34, y: 39, fill: '#FFF', 'font-family': 'Cascadia Code, monospace', 'font-size': 13, 'font-weight': 700 }, 'BEFORE · AI 卡片'));
+          svg.appendChild(svgEl('rect', { x: 664, y: 20, width: 168, height: 28, fill: '#1D6F63' }));
+          svg.appendChild(svgEl('text', { x: 674, y: 39, fill: '#FFF', 'font-family': 'Cascadia Code, monospace', 'font-size': 13, 'font-weight': 700 }, 'AFTER · 去卡片直出'));
+        }
+      }
+    });
+
+    document.querySelectorAll('#ba-mode-group .t-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.baMode = btn.dataset.baMode;
+        document.querySelectorAll('#ba-mode-group .t-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+        syncEngineFrame(eng);
+      });
+    });
+
+    document.querySelectorAll('#ba-theme-group .t-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.baTheme = btn.dataset.baTheme;
+        document.querySelectorAll('#ba-theme-group .t-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+        const bDesc = document.getElementById('ba-before-desc');
+        const aDesc = document.getElementById('ba-after-desc');
+        if (state.baTheme === 'math') {
+          bDesc.innerHTML = '<code>FormulaBlock</code> 存在「外卡 <code>rx=16</code> + 行级小框 <code>rx=12</code> + 图例胶囊」三层套壳；<code>CoordinatePlane</code> 被锁进带边框矩形框；所有元素同步用平庸的 <code>easeOutCubic + translateY(12px)</code> 整体滑入。';
+          aDesc.innerHTML = '拆掉全部外框投影，让公式与坐标网格（径向渐隐边缘）直接浮于无边界暗黑板；导数项用 <code>TransformMatchingTex</code> 位移重组，<code>ValueTracker</code> 单源联动切点、切线与数值读数。';
+        } else {
+          bDesc.innerHTML = '<code>EditorialCard</code> 与 <code>CompareDual</code> 强制包裹双栏圆角白框 + <code>4px</code> 顶色条 + 投影 + 圆点列表，视觉重心被方框切碎，像常规 SaaS 幻灯片。';
+          aDesc.innerHTML = '彻底拆掉圆角白框与阴影，仅留 <code>1px hairline</code> 垂直分割线与高字重排版，配合 <code>RoughNotation</code> 手绘批注、<code>SignalBeam</code> 神经脉冲与 <code>NumberTicker</code> 滚动数字直出纸面。';
+        }
+        syncEngineFrame(eng);
+      });
+    });
+
+    syncEngineFrame(eng);
+  }
+
+  /* -------------------------------------------------------------------------
+   * PLATE 01: REMOTION OFFICIAL + SKILLS (4.0.548)
+   * Morph (Gaussian -> Student-t) + RoughNotation + LightLeak Overlay
+   * ------------------------------------------------------------------------- */
+  function initRemotionPlate() {
+    const stage = document.getElementById('stage-remotion');
+    const tb = document.getElementById('transport-remotion');
+    const subctrl = document.getElementById('subctrl-remotion');
+    subctrl.style.display = 'flex';
+    let cardMode = 'after';
+    subctrl.innerHTML = `
+      <span class="mono" style="font-size:11px;color:var(--ink-muted)">对比开关:</span>
+      <div class="seg-group">
+        <button type="button" class="t-btn" data-rm-mode="before">Before: Boxed Cards</button>
+        <button type="button" class="t-btn is-good is-active" data-rm-mode="after">After: Remotion 4.0.548 Official</button>
+      </div>
+      <span class="mono" style="font-size:11px;color:var(--ink-muted)">技巧: interpolatePaths + spring(damping:200) + RoughNotation + lightLeak()</span>
+    `;
+
+    const svg = svgEl('svg', { viewBox: '0 0 1280 720', preserveAspectRatio: 'xMidYMid meet' });
+    stage.appendChild(svg);
+
+    const eng = registerEngine('remotion', {
+      durationSec: 6.0,
+      fps: 30,
+      initialU: 0.62,
+      initialTheme: 'psych',
+      stageEl: stage,
+      transportEl: tb,
+      render: (u, themeKey) => {
+        const pal = THEMES[themeKey];
+        clearEl(svg);
+
+        const defs = svgEl('defs');
+        // Subtle procedural film/paper grain
+        const filt = svgEl('filter', { id: 'rm-grain' });
+        filt.appendChild(svgEl('feTurbulence', { type: 'fractalNoise', baseFrequency: '0.75', numOctaves: 2, seed: 7 }));
+        filt.appendChild(svgEl('feColorMatrix', { type: 'saturate', values: 0 }));
+        defs.appendChild(filt);
+
+        const leakGrad = svgEl('radialGradient', { id: 'rm-leak', cx: '50%', cy: '50%', r: '60%' });
+        if (themeKey === 'math') {
+          leakGrad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#38BDF8', 'stop-opacity': 0.72 }));
+          leakGrad.appendChild(svgEl('stop', { offset: '45%', 'stop-color': '#A78BFA', 'stop-opacity': 0.35 }));
+          leakGrad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#0B0E14', 'stop-opacity': 0 }));
+        } else {
+          leakGrad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#FBBF24', 'stop-opacity': 0.68 }));
+          leakGrad.appendChild(svgEl('stop', { offset: '50%', 'stop-color': '#E03C31', 'stop-opacity': 0.28 }));
+          leakGrad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': pal.bg, 'stop-opacity': 0 }));
+        }
+        defs.appendChild(leakGrad);
+        svg.appendChild(defs);
+
+        svg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1280, height: 720, fill: pal.bg }));
+
+        if (cardMode === 'before') {
+          // Boxed card look
+          const p = easeOutCubic(prog(u, 0.05, 0.45));
+          svg.appendChild(svgEl('rect', { x: 70, y: 80 + (1 - p) * 16, width: 520, height: 470, rx: 14, fill: pal.cardBg, stroke: pal.cardBorder, 'stroke-width': 1.5, opacity: p }));
+          svg.appendChild(svgEl('rect', { x: 630, y: 80 + (1 - p) * 16, width: 580, height: 470, rx: 14, fill: pal.cardBg, stroke: pal.cardBorder, 'stroke-width': 1.5, opacity: p }));
+          svg.appendChild(svgEl('text', { x: 104, y: 150, fill: pal.ink, 'font-size': 30, 'font-weight': 700, opacity: p }, '静态双卡片对比（改造前）'));
+          svg.appendChild(svgEl('text', { x: 104, y: 210, fill: pal.muted, 'font-size': 20, opacity: p }, '• Gaussian 与 Student-t 分开静态截图'));
+          svg.appendChild(svgEl('text', { x: 104, y: 255, fill: pal.muted, 'font-size': 20, opacity: p }, '• 使用普通 opacity 切页，缺少连续形变'));
+          svg.appendChild(svgEl('line', { x1: 680, y1: 420, x2: 1160, y2: 420, stroke: pal.muted, 'stroke-width': 1.5 }));
+          svg.appendChild(svgEl('path', { d: 'M 690 420 Q 920 150 1150 420', fill: 'none', stroke: pal.accent, 'stroke-width': 3 }));
+        } else {
+          // After: Frameless editorial + Gaussian -> Student-t interpolatePaths + RoughNotation + lightLeak
+          const pMorph = springCrit(prog(u, 0.04, 0.48));
+          const pAnnot = EO(prog(u, 0.40, 0.68));
+          const pLeak = prog(u, 0.66, 0.94);
+
+          // Video-first headline (large typography, zero container)
+          svg.appendChild(svgEl('text', {
+            x: 84, y: 102, fill: pal.accent2, 'font-family': 'Cascadia Code, monospace', 'font-size': 15, 'letter-spacing': '0.12em'
+          }, '@REMOTION/PATHS + ROUGH-NOTATION + LIGHTLEAK()'));
+
+          svg.appendChild(svgEl('text', {
+            x: 84, y: 162, fill: pal.ink, 'font-family': 'Georgia, Noto Serif SC, serif', 'font-size': 46, 'font-weight': 700
+          }, '重尾抗离群点优势：连续形态演化'));
+
+          // RoughNotation Highlight behind "重尾抗离群点优势"
+          svg.appendChild(svgEl('rect', {
+            x: 80, y: 120, width: 382 * pAnnot, height: 52,
+            fill: themeKey === 'math' ? 'rgba(251, 191, 36, 0.24)' : 'rgba(198, 139, 44, 0.26)',
+            transform: 'skewX(-5)'
+          }));
+
+          // Bare coordinate axis (NO card box)
+          const axY = 510, axX0 = 110, axX1 = 1170, axCx = 640;
+          svg.appendChild(svgEl('line', { x1: axX0, y1: axY, x2: axX1, y2: axY, stroke: pal.hairline, 'stroke-width': 1.5 }));
+          svg.appendChild(svgEl('line', { x1: axCx, y1: 230, x2: axCx, y2: 530, stroke: pal.hairline, 'stroke-dasharray': '4 6', 'stroke-width': 1.2 }));
+
+          // 64-point morph Gaussian (sigma=0.78) -> Student-t (nu=2.2)
+          let pathD = '';
+          let areaD = `M ${axX0} ${axY} `;
+          let tailX = 950, tailY = axY - 40;
+          for (let i = 0; i <= 64; i++) {
+            const xVal = -4.2 + (i / 64) * 8.4;
+            const gVal = Math.exp(-(xVal * xVal) / (2 * 0.72 * 0.72)) * 255;
+            const tVal = Math.pow(1 + (xVal * xVal) / 2.2, -(2.2 + 1) / 2) * 215;
+            const yHeight = lerp(gVal, tVal, pMorph);
+            const px = axCx + xVal * 124;
+            const py = axY - yHeight;
+            pathD += (i === 0 ? 'M' : 'L') + px.toFixed(1) + ' ' + py.toFixed(1) + ' ';
+            areaD += `L ${px.toFixed(1)} ${py.toFixed(1)} `;
+            if (i === 48) { tailX = px; tailY = py; }
+          }
+          areaD += `L ${axX1} ${axY} Z`;
+
+          svg.appendChild(svgEl('path', { d: areaD, fill: pal.accent, opacity: 0.12 }));
+          svg.appendChild(svgEl('path', { d: pathD, fill: 'none', stroke: pal.accent, 'stroke-width': 3.5 }));
+
+          // Perceptual-scale parameter readout
+          const s = lerp(0.55, 1.0, perceptualScale(prog(u, 0.10, 0.45), 0.01));
+          const labelG = svgEl('g', { transform: `translate(940, 260) scale(${s.toFixed(3)})`, opacity: prog(u, 0.10, 0.35) });
+          labelG.appendChild(svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 52, stroke: pal.accent2, 'stroke-width': 3 }));
+          labelG.appendChild(svgEl('text', { x: 14, y: 20, fill: pal.ink, 'font-family': 'Cascadia Code, monospace', 'font-size': 22, 'font-weight': 700 },
+            pMorph < 0.5 ? 'Gaussian  σ = 0.72' : 'Student-t  ν = 2.50'));
+          labelG.appendChild(svgEl('text', { x: 14, y: 46, fill: pal.muted, 'font-size': 15 },
+            `springCrit = ${pMorph.toFixed(2)} (zero overshoot)`));
+          svg.appendChild(labelG);
+
+          // RoughNotation imperfect 2-loop ink ellipse around heavy tail
+          if (pAnnot > 0.02) {
+            let ellD = '';
+            for (let i = 0; i <= 40; i++) {
+              const ang = (i / 40) * Math.PI * 2.15;
+              const rx = 112 + Math.sin(i * 1.7) * 2.2;
+              const ry = 46 + Math.cos(i * 2.1) * 1.8;
+              const ex = tailX + 20 + Math.cos(ang) * rx;
+              const ey = tailY - 4 + Math.sin(ang) * ry;
+              ellD += (i === 0 ? 'M' : 'L') + ex.toFixed(1) + ' ' + ey.toFixed(1) + ' ';
+            }
+            svg.appendChild(svgEl('path', {
+              d: ellD, fill: 'none', stroke: pal.accent2, 'stroke-width': 2.8, 'stroke-linecap': 'round',
+              'stroke-dasharray': 640, 'stroke-dashoffset': 640 * (1 - pAnnot)
+            }));
+            svg.appendChild(svgEl('text', {
+              x: tailX + 20, y: tailY - 62, 'text-anchor': 'middle', fill: pal.accent2,
+              'font-family': 'Cascadia Code, monospace', 'font-size': 15, opacity: pAnnot
+            }, '重尾概率抬升 · 吸收极端噪声'));
+          }
+
+          // TransitionSeries.Overlay Optical lightLeak() wash at 0.66..0.94
+          if (pLeak > 0 && pLeak < 1) {
+            const leakAlpha = Math.sin(pLeak * Math.PI) * 0.85;
+            const lx = lerp(-240, 1480, pLeak);
+            svg.appendChild(svgEl('ellipse', {
+              cx: lx, cy: 320, rx: 520, ry: 440,
+              fill: 'url(#rm-leak)', opacity: leakAlpha.toFixed(3),
+              style: `mix-blend-mode:${themeKey === 'math' ? 'screen' : 'multiply'}`
+            }));
+            svg.appendChild(svgEl('text', {
+              x: 1180, y: 650, 'text-anchor': 'end', fill: pal.accent2,
+              'font-family': 'Cascadia Code, monospace', 'font-size': 13, opacity: leakAlpha
+            }, 'TransitionSeries.Overlay · lightLeak() 零时长偏移过渡'));
+          }
+        }
+
+        // Paper grain overlay
+        svg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1280, height: 720, filter: 'url(#rm-grain)', opacity: 0.045, 'pointer-events': 'none' }));
+      }
+    });
+
+    setupThemeButtons(eng, ['psych', 'math', 'bio']);
+    subctrl.querySelectorAll('[data-rm-mode]').forEach((b) => {
+      b.addEventListener('click', () => {
+        cardMode = b.dataset.rmMode;
+        subctrl.querySelectorAll('[data-rm-mode]').forEach((x) => x.classList.toggle('is-active', x === b));
+        syncEngineFrame(eng);
+      });
+    });
+    syncEngineFrame(eng);
+  }
+
+  /* -------------------------------------------------------------------------
+   * PLATE 02: GSAP 3.15.1
+   * Center-Out DrawSVG + Masked SplitText + Polar Morph + Pulse + Distribute
+   * ------------------------------------------------------------------------- */
+  function initGsapPlate() {
+    const stage = document.getElementById('stage-gsap');
+    const tb = document.getElementById('transport-gsap');
+    const subctrl = document.getElementById('subctrl-gsap');
+    subctrl.style.display = 'flex';
+    let craftMode = 'gsap';
+    subctrl.innerHTML = `
+      <span class="mono" style="font-size:11px;color:var(--ink-muted)">曲线与工艺对比:</span>
+      <div class="seg-group">
+        <button type="button" class="t-btn" data-gs-mode="legacy">Legacy: 卡片 + easeOutCubic</button>
+        <button type="button" class="t-btn is-good is-active" data-gs-mode="gsap">GSAP Craft: Masked SplitText + DrawSVG + Distribute</button>
+      </div>
+    `;
+
+    const svg = svgEl('svg', { viewBox: '0 0 1280 720', preserveAspectRatio: 'xMidYMid meet' });
+    stage.appendChild(svg);
+
+    const eng = registerEngine('gsap', {
+      durationSec: 4.5,
+      fps: 30,
+      initialU: 0.58,
+      initialTheme: 'math',
+      stageEl: stage,
+      transportEl: tb,
+      render: (u, themeKey) => {
+        const pal = THEMES[themeKey];
+        clearEl(svg);
+        const defs = svgEl('defs');
+        svg.appendChild(defs);
+        svg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1280, height: 720, fill: pal.bg }));
+
+        if (craftMode === 'legacy') {
+          const p = easeOutCubic(prog(u, 0.05, 0.5));
+          const dy = (1 - p) * 20;
+          svg.appendChild(svgEl('rect', { x: 100, y: 90 + dy, width: 1080, height: 480, rx: 16, fill: pal.cardBg, stroke: pal.cardBorder, 'stroke-width': 1.5, opacity: p }));
+          svg.appendChild(svgEl('text', { x: 150, y: 180 + dy, fill: pal.ink, 'font-size': 42, 'font-weight': 700, opacity: p }, '旧版：整张卡片带边框同步淡入'));
+          svg.appendChild(svgEl('text', { x: 150, y: 245 + dy, fill: pal.muted, 'font-size': 22, opacity: p }, '无遮罩切线、无动作重叠、无游走脉冲光束'));
+          return;
+        }
+
+        // 1. Center-out DrawSVG horizon (0.00 -> 0.35)
+        const pLine = gsapExpoOut(prog(u, 0.00, 0.35));
+        const halfW = 540 * pLine;
+        svg.appendChild(svgEl('line', {
+          x1: 640 - halfW, y1: 270, x2: 640 + halfW, y2: 270,
+          stroke: pal.accent, 'stroke-width': 2
+        }));
+
+        // 2. Masked SplitText slit reveal (0.10 -> 0.55)
+        const lines = [
+          { text: '消解静态边框：用动作重叠取代停顿', size: 46, y: 152, delay: 0.10, weight: 700 },
+          { text: 'MASKED SPLIT-TEXT · OVERLAP "-=0.45" · TL.PROGRESS(U, TRUE)', size: 17, y: 214, delay: 0.18, mono: true }
+        ];
+        lines.forEach((ln, idx) => {
+          const clip = svgEl('clipPath', { id: `gs-mask-${idx}` });
+          clip.appendChild(svgEl('rect', { x: 80, y: ln.y - 52, width: 1120, height: 66 }));
+          defs.appendChild(clip);
+          const lp = gsapExpoOut(prog(u, ln.delay, ln.delay + 0.34));
+          const offsetY = lerp(58, 0, lp);
+          const g = svgEl('g', { 'clip-path': `url(#gs-mask-${idx})` });
+          g.appendChild(svgEl('text', {
+            x: 100, y: ln.y + offsetY,
+            fill: idx === 0 ? pal.ink : pal.accent2,
+            'font-family': ln.mono ? 'Cascadia Code, monospace' : 'Georgia, Noto Serif SC, serif',
+            'font-size': ln.size, 'font-weight': ln.weight || 500
+          }, ln.text));
+          svg.appendChild(g);
+        });
+
+        // 3. Polar Rotational Morph (Circle -> Dual-Peak Neural Wave) + Traveling DrawSVG Pulse (0.28 -> 0.85)
+        const pMorph = backOutSoft(prog(u, 0.25, 0.65), 1.18);
+        let morphD = '';
+        const mCx = 320, mCy = 445;
+        for (let i = 0; i <= 72; i++) {
+          const ang = (i / 72) * Math.PI * 2;
+          const rCircle = 92;
+          const rDual = 92 + 34 * Math.cos(2 * ang) - 18 * Math.sin(3 * ang);
+          const r = lerp(rCircle, rDual, pMorph);
+          const px = mCx + Math.cos(ang) * r;
+          const py = mCy + Math.sin(ang) * r * 0.78;
+          morphD += (i === 0 ? 'M' : 'L') + px.toFixed(1) + ' ' + py.toFixed(1) + ' ';
+        }
+        morphD += 'Z';
+        svg.appendChild(svgEl('path', { d: morphD, fill: pal.accent, 'fill-opacity': 0.14, stroke: pal.accent, 'stroke-width': 2.8 }));
+        svg.appendChild(svgEl('text', { x: mCx, y: 582, 'text-anchor': 'middle', fill: pal.muted, 'font-family': 'Cascadia Code, monospace', 'font-size': 13 }, 'MorphSVG (type: "rotational")'));
+
+        // Traveling pulse DrawSVG ("0% 18%" -> "82% 100%")
+        const pPulse = easeInOutQuad(prog(u, 0.34, 0.88));
+        const wire1 = 'M 455 415 C 620 330, 820 330, 1080 415';
+        const wire2 = 'M 455 475 C 620 555, 820 555, 1080 475';
+        [wire1, wire2].forEach((w, wi) => {
+          svg.appendChild(svgEl('path', { d: w, fill: 'none', stroke: pal.hairline, 'stroke-width': 2 }));
+          const winLen = 140;
+          const totalLen = 680;
+          const offset = lerp(winLen, -totalLen, pPulse);
+          svg.appendChild(svgEl('path', {
+            d: w, fill: 'none', stroke: wi === 0 ? pal.accent2 : pal.accent3,
+            'stroke-width': 4, 'stroke-linecap': 'round',
+            'stroke-dasharray': `${winLen} ${totalLen}`, 'stroke-dashoffset': offset
+          }));
+        });
+        svg.appendChild(svgEl('circle', { cx: 1090, cy: 445, r: 22, fill: 'none', stroke: pal.accent2, 'stroke-width': 2.5 }));
+        svg.appendChild(svgEl('text', { x: 1090, y: 495, 'text-anchor': 'middle', fill: pal.muted, 'font-family': 'Cascadia Code, monospace', 'font-size': 13 }, 'DrawSVG 脉冲窗口'));
+
+        // 4. Center-out distribute stagger ticks (0.48 -> 0.94)
+        const ticks = ['01 零跳变 Expo', '02 遮罩切出', '03 负偏移重叠', '04 中心向外描边', '05 极坐标形变'];
+        ticks.forEach((lbl, idx) => {
+          const distFromCenter = Math.abs(idx - 2) / 2; // 0 at center, 1 at edges
+          const delay = 0.48 + easeInOutQuad(distFromCenter) * 0.20;
+          const tp = backOutSoft(prog(u, delay, delay + 0.24), 1.15);
+          const tx = 140 + idx * 250;
+          const sc = lerp(0.84, 1.0, tp);
+          const tg = svgEl('g', { transform: `translate(${tx}, 650) scale(${sc.toFixed(3)})`, opacity: clamp(tp * 1.4) });
+          tg.appendChild(svgEl('line', { x1: -65, y1: -18, x2: 65, y2: -18, stroke: idx === 2 ? pal.accent2 : pal.accent, 'stroke-width': 2 }));
+          tg.appendChild(svgEl('text', { x: 0, y: 6, 'text-anchor': 'middle', fill: pal.ink, 'font-size': 15, 'font-weight': 600 }, lbl));
+          svg.appendChild(tg);
+        });
+      }
+    });
+
+    setupThemeButtons(eng, ['math', 'psych', 'bio']);
+    subctrl.querySelectorAll('[data-gs-mode]').forEach((b) => {
+      b.addEventListener('click', () => {
+        craftMode = b.dataset.gsMode;
+        subctrl.querySelectorAll('[data-gs-mode]').forEach((x) => x.classList.toggle('is-active', x === b));
+        syncEngineFrame(eng);
+      });
+    });
+    syncEngineFrame(eng);
+  }
+
+  /* -------------------------------------------------------------------------
+   * PLATE 03: HYPERFRAMES LAUNCHES
+   * Beat 1 Editorial Shimmer -> Cut-the-Curve (EI/EO) -> vsmear Odometer -> Zoom Portal
+   * ------------------------------------------------------------------------- */
+  function initHyperframesPlate() {
+    const stage = document.getElementById('stage-hyperframes');
+    const tb = document.getElementById('transport-hyperframes');
+    const svg = svgEl('svg', { viewBox: '0 0 1280 720', preserveAspectRatio: 'xMidYMid meet' });
+    stage.appendChild(svg);
+
+    const eng = registerEngine('hyperframes', {
+      durationSec: 5.6,
+      fps: 30,
+      initialU: 0.46,
+      initialTheme: 'psych',
+      stageEl: stage,
+      transportEl: tb,
+      render: (u, themeKey) => {
+        const pal = THEMES[themeKey];
+        const t = u * 5.6;
+        clearEl(svg);
+
+        const defs = svgEl('defs');
+        // #vsmear longitudinal blur ONLY for trailing odometer digit
+        const vsmear = svgEl('filter', { id: 'hf-vsmear', x: '-20%', y: '-40%', width: '140%', height: '180%' });
+        vsmear.appendChild(svgEl('feGaussianBlur', { stdDeviation: '0 2.4' }));
+        defs.appendChild(vsmear);
+
+        const safeClip = svgEl('clipPath', { id: 'hf-safe-clip' });
+        safeClip.appendChild(svgEl('rect', { x: 0, y: 0, width: 1280, height: 618 }));
+        defs.appendChild(safeClip);
+
+        const shimmerG = svgEl('linearGradient', { id: 'hf-shimmer', x1: '0%', y1: '0%', x2: '100%', y2: '0%' });
+        const sPos = prog(t, 0.85, 1.45);
+        shimmerG.appendChild(svgEl('stop', { offset: `${Math.max(0, sPos * 100 - 20)}%`, 'stop-color': pal.ink }));
+        shimmerG.appendChild(svgEl('stop', { offset: `${sPos * 100}%`, 'stop-color': pal.accent2 }));
+        shimmerG.appendChild(svgEl('stop', { offset: `${Math.min(100, sPos * 100 + 20)}%`, 'stop-color': pal.ink }));
+        defs.appendChild(shimmerG);
+        svg.appendChild(defs);
+
+        // Static exterior background (NEVER moves with foreground cut!)
+        svg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1280, height: 720, fill: pal.bg }));
+
+        const safeG = svgEl('g', { 'clip-path': 'url(#hf-safe-clip)' });
+
+        if (t < 1.85) {
+          // Beat 1: Staggered word slide + shimmer + EI accelerate out
+          const exitP = prog(t, 1.50, 1.85);
+          const exitTx = -920 * EI(exitP);
+          const exitOpacity = 1 - EI(exitP) * 0.4;
+          const b1 = svgEl('g', { transform: `translate(${exitTx.toFixed(1)}, 0)`, opacity: exitOpacity.toFixed(3) });
+          const words = ['Motion', 'is', 'the', 'syntax', 'of', 'clarity.'];
+          const initSlides = [260, 150, 95, 55, 28, 14];
+          let wx = 120;
+          words.forEach((w, i) => {
+            const wp = EO(prog(t, i * 0.055, i * 0.055 + 0.36));
+            const dx = initSlides[i] * (1 - wp);
+            const pulseScale = (w === 'clarity.' && t > 1.0 && t < 1.4) ? 1 + 0.025 * Math.sin(prog(t, 1.0, 1.4) * Math.PI) : 1;
+            b1.appendChild(svgEl('text', {
+              x: wx + dx, y: 315,
+              fill: w === 'clarity.' ? 'url(#hf-shimmer)' : pal.ink,
+              'font-family': 'Georgia, Noto Serif SC, serif',
+              'font-style': w === 'clarity.' ? 'italic' : 'normal',
+              'font-size': Math.round(72 * pulseScale), 'font-weight': 700,
+              opacity: clamp(wp * 2)
+            }, w));
+            wx += w.length * 36 + 30;
+          });
+          b1.appendChild(svgEl('text', {
+            x: 122, y: 382, fill: pal.muted, 'font-family': 'Cascadia Code, monospace', 'font-size': 18
+          }, `BEAT 01 · EO 刹停 + 末段 EI 加速出画 (${exitP > 0 ? '速度拉满不刹停!' : 'stagger 0.055s'})`));
+          safeG.appendChild(b1);
+        } else if (t < 3.65) {
+          // Beat 2: Matched-Vector EO arrival + Hairline split + vsmear Odometer + Zoom Portal prep
+          const arrP = EO(prog(t, 1.85, 2.27));
+          const arrTx = 860 * (1 - arrP);
+          const zoomP = easeInOutQuad(prog(t, 3.20, 3.65));
+          const leftFade = clamp(1 - zoomP * 1.6, 0, 1);
+          const b2 = svgEl('g', { transform: `translate(${arrTx.toFixed(1)}, 0)` });
+
+          // Left column fades out cleanly as Portal expands (s4-thesis.html)
+          const b2Left = svgEl('g', { opacity: leftFade.toFixed(3) });
+          b2Left.appendChild(svgEl('line', { x1: 84, y1: 120, x2: 560, y2: 120, stroke: pal.accent2, 'stroke-width': 2.5 }));
+          b2Left.appendChild(svgEl('text', { x: 84, y: 162, fill: pal.muted, 'font-family': 'Cascadia Code, monospace', 'font-size': 15 }, 'BEAT 02 · CUT-THE-CURVE 同向速度承接'));
+          b2Left.appendChild(svgEl('text', { x: 84, y: 222, fill: pal.ink, 'font-family': 'Georgia, Noto Serif SC, serif', 'font-size': 36, 'font-weight': 700 }, '切点零停顿 + 末位模糊'));
+
+          // Odometer rolling 00.0 -> 86.4% with #hf-vsmear ONLY on trailing decimal!
+          const rollP = EO(prog(t, 1.95, 3.15));
+          const val = 86.4 * rollP;
+          const headStr = Math.floor(val).toString().padStart(2, '0') + '.';
+          const tailDigit = Math.floor((val * 10) % 10).toString();
+          const isRolling = rollP > 0.02 && rollP < 0.96;
+
+          b2Left.appendChild(svgEl('text', {
+            x: 84, y: 384, fill: pal.ink, 'font-family': 'Cascadia Code, monospace', 'font-size': 108, 'font-weight': 700
+          }, headStr));
+          b2Left.appendChild(svgEl('text', {
+            x: 280, y: 384, fill: pal.accent, 'font-family': 'Cascadia Code, monospace', 'font-size': 108, 'font-weight': 700,
+            filter: isRolling ? 'url(#hf-vsmear)' : null
+          }, tailDigit + '%'));
+          b2Left.appendChild(svgEl('text', {
+            x: 84, y: 438, fill: pal.muted, 'font-family': 'Cascadia Code, monospace', 'font-size': 14
+          }, isRolling ? 'vsmear: stdDeviation="0 2.4" 仅作用于个位数字' : '数字稳定落位，高位全程保持锐利'));
+          b2.appendChild(b2Left);
+
+          // Embedded Zoom-Through Portal Frame on right (clear of x=84..660)
+          const sc = lerp(1, 3.25, zoomP);
+          const zx = lerp(740, 0, zoomP);
+          const zy = lerp(155, 0, zoomP);
+          const portG = svgEl('g', { transform: `translate(${zx.toFixed(1)}, ${zy.toFixed(1)}) scale(${sc.toFixed(3)})` });
+          portG.appendChild(svgEl('rect', { x: 0, y: 0, width: 420, height: 270, fill: pal.bgRadial, stroke: pal.accent, 'stroke-width': 1.5 }));
+          portG.appendChild(svgEl('line', { x1: 210, y1: 30, x2: 210, y2: 240, stroke: pal.accent2, 'stroke-dasharray': '5 5', 'stroke-width': 1.5 }));
+          portG.appendChild(svgEl('circle', { cx: 210, cy: 80, r: 10, fill: pal.accent }));
+          portG.appendChild(svgEl('text', { x: 210, y: 140, 'text-anchor': 'middle', fill: pal.ink, 'font-family': 'Cascadia Code, monospace', 'font-size': 16 }, 'PORTAL VIEW'));
+          b2.appendChild(portG);
+
+          safeG.appendChild(b2);
+        } else {
+          // Beat 3: World Canvas Pan + Counter-Bounce Lockup
+          const panP = easeInOutQuad(prog(t, 3.65, 4.55));
+          const ty = lerp(0, -260, panP);
+          const worldG = svgEl('g', { transform: `translate(0, ${ty.toFixed(1)})` });
+          worldG.appendChild(svgEl('line', { x1: 640, y1: 40, x2: 640, y2: 720, stroke: pal.accent2, 'stroke-dasharray': '8 8', 'stroke-width': 2 }));
+          worldG.appendChild(svgEl('circle', { cx: 640, cy: 140, r: 14, fill: pal.accent }));
+          worldG.appendChild(svgEl('circle', { cx: 640, cy: 360, r: 12, fill: pal.accent3 }));
+
+          // Damped Counter-Bounce Lockup at y=550
+          const dt = Math.max(0, t - 4.55);
+          const dyTop = -counterSpring(dt, 26);
+          const dyBot = counterSpring(Math.max(0, dt - 0.033), 26);
+          worldG.appendChild(svgEl('text', {
+            x: 640, y: 540 + dyTop, 'text-anchor': 'middle', fill: pal.ink,
+            'font-family': 'Georgia, Noto Serif SC, serif', 'font-size': 62, 'font-weight': 700
+          }, 'HYPERFRAMES'));
+          worldG.appendChild(svgEl('text', {
+            x: 640, y: 602 + dyBot, 'text-anchor': 'middle', fill: pal.accent2,
+            'font-family': 'Cascadia Code, monospace', 'font-size': 22, 'letter-spacing': '0.16em'
+          }, 'COUNTER-BOUNCE · WORLD PAN · CLIPPED SHIMMER'));
+          safeG.appendChild(worldG);
+        }
+
+        svg.appendChild(safeG);
+
+        // SafeFrame 132px bottom subtitle safety guard band
+        svg.appendChild(svgEl('line', { x1: 0, y1: 618, x2: 1280, y2: 618, stroke: pal.hairline, 'stroke-dasharray': '4 4', 'stroke-width': 1 }));
+        svg.appendChild(svgEl('text', {
+          x: 640, y: 670, 'text-anchor': 'middle', fill: pal.muted, 'font-size': 22
+        }, '字幕安全带（所有 CameraCut 出画甩出严格裁切在此线上方，绝不遮挡字幕）'));
+      }
+    });
+
+    setupThemeButtons(eng, ['psych', 'math', 'bio']);
+    syncEngineFrame(eng);
+  }
+
+  /* -------------------------------------------------------------------------
+   * PLATE 04: 3B1B / MANIM (MIT · ManimGL 1.7.2)
+   * Frameless Void + Nonlinear Subdivided Grid + Stroke-Then-Fill + TransformMatchingTex + ValueTracker
+   * ------------------------------------------------------------------------- */
+  function initManimPlate() {
+    const stage = document.getElementById('stage-manim');
+    const tb = document.getElementById('transport-manim');
+    const subctrl = document.getElementById('subctrl-manim');
+    subctrl.style.display = 'flex';
+    let manualWarp = null;
+    let manualT = null;
+    subctrl.innerHTML = `
+      <label class="mini-slider-group">非线性形变 Warp α:
+        <input type="range" id="manim-warp-slider" min="0" max="100" value="65">
+        <span id="manim-warp-val">auto</span>
+      </label>
+      <label class="mini-slider-group">ValueTracker t:
+        <input type="range" id="manim-t-slider" min="-320" max="320" value="140">
+        <span id="manim-t-val">auto</span>
+      </label>
+      <button type="button" class="t-btn" id="manim-reset-btn">恢复自动编舞</button>
+    `;
+
+    const svg = svgEl('svg', { viewBox: '0 0 1280 720', preserveAspectRatio: 'xMidYMid meet' });
+    stage.appendChild(svg);
+
+    const eng = registerEngine('manim', {
+      durationSec: 6.5,
+      fps: 30,
+      initialU: 0.65,
+      initialTheme: 'math',
+      stageEl: stage,
+      transportEl: tb,
+      render: (u) => {
+        const tSec = u * 6.5;
+        const alpha = manualWarp !== null ? manualWarp : manimDoubleSmooth(prog(tSec, 1.4, 4.2));
+        const trackerT = manualT !== null ? manualT : lerp(-2.6, 2.4, prog(tSec, 0.4, 6.0));
+        clearEl(svg);
+
+        const defs = svgEl('defs');
+        const voidBg = svgEl('radialGradient', { id: 'mn-void', cx: '56%', cy: '52%', r: '68%' });
+        voidBg.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#101726' }));
+        voidBg.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#070A0F' }));
+        defs.appendChild(voidBg);
+
+        // Radial edge fade mask so gridlines dissolve organically without a plot box!
+        const radMask = svgEl('radialGradient', { id: 'mn-fade-g', cx: '58%', cy: '52%', r: '52%' });
+        radMask.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#FFF', 'stop-opacity': 1 }));
+        radMask.appendChild(svgEl('stop', { offset: '68%', 'stop-color': '#FFF', 'stop-opacity': 0.85 }));
+        radMask.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#000', 'stop-opacity': 0 }));
+        defs.appendChild(radMask);
+        const mask = svgEl('mask', { id: 'mn-grid-mask' });
+        mask.appendChild(svgEl('rect', { x: 0, y: 0, width: 1280, height: 720, fill: 'url(#mn-fade-g)' }));
+        defs.appendChild(mask);
+        svg.appendChild(defs);
+
+        svg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1280, height: 720, fill: 'url(#mn-void)' }));
+
+        const cx = 735, cy = 385, scalePx = 86;
+        const warp = (x, y) => [
+          x + alpha * 0.45 * Math.sin(1.2 * y),
+          y + alpha * 0.45 * Math.sin(1.2 * x)
+        ];
+        const toScreen = (x, y) => {
+          const [wx, wy] = warp(x, y);
+          return [cx + wx * scalePx, cy - wy * scalePx];
+        };
+
+        // 1. Subdivided NumberPlane (48 segments per gridline, ZERO enclosing rect)
+        const gridG = svgEl('g', { mask: 'url(#mn-grid-mask)' });
+        for (let i = -5; i <= 5; i += 0.5) {
+          const isMajor = Math.abs(i % 1) < 0.01;
+          const isAxis = i === 0;
+          let dH = '';
+          for (let s = 0; s <= 48; s++) {
+            const x = -5.5 + (s / 48) * 11;
+            const [sx, sy] = toScreen(x, i);
+            dH += (s === 0 ? 'M' : 'L') + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' ';
+          }
+          gridG.appendChild(svgEl('path', {
+            d: dH, fill: 'none',
+            stroke: isAxis ? '#DDDDDD' : (isMajor ? '#29ABCA' : '#1C758A'),
+            'stroke-width': isAxis ? 2.1 : (isMajor ? 1.5 : 0.8),
+            opacity: isAxis ? 0.72 : (isMajor ? 0.46 : 0.20)
+          }));
+        }
+        for (let j = -5; j <= 5; j += 0.5) {
+          const isMajor = Math.abs(j % 1) < 0.01;
+          const isAxis = j === 0;
+          let dV = '';
+          for (let s = 0; s <= 48; s++) {
+            const y = -3.4 + (s / 48) * 6.8;
+            const [sx, sy] = toScreen(j, y);
+            dV += (s === 0 ? 'M' : 'L') + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' ';
+          }
+          gridG.appendChild(svgEl('path', {
+            d: dV, fill: 'none',
+            stroke: isAxis ? '#DDDDDD' : (isMajor ? '#29ABCA' : '#1C758A'),
+            'stroke-width': isAxis ? 2.1 : (isMajor ? 1.5 : 0.8),
+            opacity: isAxis ? 0.72 : (isMajor ? 0.46 : 0.20)
+          }));
+        }
+        svg.appendChild(gridG);
+
+        // 2. Parametric curve y = 0.7 * sin(x) deformed alongside grid
+        let curveD = '';
+        for (let s = 0; s <= 72; s++) {
+          const x = -4.2 + (s / 72) * 8.4;
+          const [sx, sy] = toScreen(x, 0.7 * Math.sin(x));
+          curveD += (s === 0 ? 'M' : 'L') + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' ';
+        }
+        svg.appendChild(svgEl('path', { d: curveD, fill: 'none', stroke: '#A78BFA', 'stroke-width': 3.2 }));
+
+        // 3. ValueTracker Point + Coupled Tangent Vector + Halo Readout
+        const eps = 0.04;
+        const [px, py] = toScreen(trackerT, 0.7 * Math.sin(trackerT));
+        const [px1, py1] = toScreen(trackerT - eps, 0.7 * Math.sin(trackerT - eps));
+        const [px2, py2] = toScreen(trackerT + eps, 0.7 * Math.sin(trackerT + eps));
+        const vx = px2 - px1, vy = py2 - py1;
+        const vLen = Math.hypot(vx, vy) || 1;
+        const ux = (vx / vLen) * 90, uy = (vy / vLen) * 90;
+
+        // Projection legs
+        const [axX] = toScreen(trackerT, 0);
+        const [, axY] = toScreen(0, 0.7 * Math.sin(trackerT));
+        svg.appendChild(svgEl('line', { x1: px, y1: py, x2: axX, y2: cy, stroke: '#F4D345', 'stroke-dasharray': '4 5', 'stroke-width': 1.2, opacity: 0.48 }));
+        svg.appendChild(svgEl('line', { x1: px, y1: py, x2: cx, y2: axY, stroke: '#F4D345', 'stroke-dasharray': '4 5', 'stroke-width': 1.2, opacity: 0.48 }));
+
+        // Tangent arrow
+        svg.appendChild(svgEl('line', { x1: px - ux * 0.4, y1: py - uy * 0.4, x2: px + ux, y2: py + uy, stroke: '#FBBF24', 'stroke-width': 3.2 }));
+        const ang = Math.atan2(uy, ux);
+        const tipX = px + ux, tipY = py + uy;
+        svg.appendChild(svgEl('polygon', {
+          points: `${tipX},${tipY} ${tipX - 12 * Math.cos(ang - 0.4)},${tipY - 12 * Math.sin(ang - 0.4)} ${tipX - 12 * Math.cos(ang + 0.4)},${tipY - 12 * Math.sin(ang + 0.4)}`,
+          fill: '#FBBF24'
+        }));
+
+        // Glowing ValueTracker dot
+        svg.appendChild(svgEl('circle', { cx: px, cy: py, r: 19, fill: '#F4D345', opacity: 0.22 }));
+        svg.appendChild(svgEl('circle', { cx: px, cy: py, r: 6.5, fill: '#F4D345' }));
+
+        const slope = (-vy / (vx || 1)).toFixed(2);
+        svg.appendChild(svgEl('text', {
+          x: px + 18, y: py - 18, fill: '#F4D345', 'font-family': 'Cascadia Code, monospace', 'font-size': 16,
+          'paint-order': 'stroke', stroke: '#070A0F', 'stroke-width': 6
+        }, `t = ${trackerT.toFixed(2)} | slope = ${slope}`));
+
+        // 4. Calligraphic Write (Stroke-Then-Fill) + TransformMatchingTex (Top-Left Floating Space)
+        const pWrite = manimDoubleSmooth(prog(tSec, 0.0, 1.8));
+        const pTrans = manimDoubleSmooth(prog(tSec, 2.0, 3.6));
+        const strokeAlpha = pWrite < 0.5 ? clamp(pWrite * 2) : 1;
+        const fillAlpha = pWrite < 0.5 ? 0 : clamp((pWrite - 0.5) * 2);
+
+        const drawTexToken = (txt, x, y, size, color, extraOp = 1) => {
+          svg.appendChild(svgEl('text', {
+            x, y, fill: color, 'fill-opacity': (fillAlpha * extraOp).toFixed(3),
+            stroke: color, 'stroke-width': (1.6 * (1 - fillAlpha * 0.7)).toFixed(2),
+            'stroke-opacity': (strokeAlpha * extraOp).toFixed(3),
+            'font-family': 'Georgia, serif', 'font-style': 'italic', 'font-size': size,
+            'paint-order': 'stroke fill'
+          }, txt));
+        };
+
+        // Shared morphing symbols from f(x, y) = x + eps sin(y) -> J(x, y) = [ 1  eps cos(y); eps cos(x)  1 ]
+        drawTexToken(pTrans < 0.5 ? 'f' : 'J', 66, 118, 44, '#E2E8F0', 1);
+        drawTexToken('(x, y) =', 92, 118, 42, '#E2E8F0', 1);
+        drawTexToken('x', lerp(255, 295, pTrans), lerp(118, 160, pTrans), lerp(42, 34, pTrans), '#38BDF8', 1 - pTrans * 0.15);
+        drawTexToken('+', 300, 118, 40, '#94A3B8', 1 - pTrans);
+        drawTexToken(pTrans < 0.5 ? 'ε sin(y)' : 'ε cos(y)', lerp(342, 360, pTrans), lerp(118, 92, pTrans), lerp(40, 32, pTrans), '#A78BFA', 1);
+
+        if (pTrans > 0.05) {
+          drawTexToken('1', 298, 92, 32, '#E2E8F0', pTrans);
+          drawTexToken('ε cos(x)', 256, 160, 32, '#FBBF24', pTrans);
+          drawTexToken('1', 410, 160, 32, '#E2E8F0', pTrans);
+          // Matrix brackets
+          svg.appendChild(svgEl('path', {
+            d: 'M252 54 L238 54 L238 176 L252 176 M492 54 L506 54 L506 176 L492 176',
+            fill: 'none', stroke: '#38BDF8', 'stroke-width': 2.5, opacity: pTrans
+          }));
+        }
+
+        svg.appendChild(svgEl('text', {
+          x: 66, y: 682, fill: '#94A3B8', 'font-family': 'Cascadia Code, monospace', 'font-size': 14
+        }, `3B1B INFINITE VOID · ZERO CARDS · α=${alpha.toFixed(2)} · Write(outline→fill) + TransformMatchingTex`));
+      }
+    });
+
+    setupThemeButtons(eng, ['math']);
+    const wSlider = document.getElementById('manim-warp-slider');
+    const tSlider = document.getElementById('manim-t-slider');
+    const wVal = document.getElementById('manim-warp-val');
+    const tVal = document.getElementById('manim-t-val');
+    wSlider.addEventListener('input', () => {
+      manualWarp = Number(wSlider.value) / 100;
+      wVal.textContent = manualWarp.toFixed(2);
+      syncEngineFrame(eng);
+    });
+    tSlider.addEventListener('input', () => {
+      manualT = Number(tSlider.value) / 100;
+      tVal.textContent = manualT.toFixed(2);
+      syncEngineFrame(eng);
+    });
+    document.getElementById('manim-reset-btn').addEventListener('click', () => {
+      manualWarp = null; manualT = null;
+      wVal.textContent = 'auto'; tVal.textContent = 'auto';
+      syncEngineFrame(eng);
+    });
+    syncEngineFrame(eng);
+  }
+
+  /* -------------------------------------------------------------------------
+   * PLATE 05: VIBE-MOTION / SKILLS
+   * Spotlight Conical Mask + 20:50:30 Draw-On Tip Glint + Squash Anchor + HiDPI Canvas Candlesticks
+   * ------------------------------------------------------------------------- */
+  function initVibeMotionPlate() {
+    const stage = document.getElementById('stage-vibemotion');
+    const tb = document.getElementById('transport-vibemotion');
+
+    // Layered Canvas (HiDPI candlestick bars right half) + SVG overlay (spotlight + path + highlight)
+    const canvas = document.createElement('canvas');
+    canvas.style.position = 'absolute';
+    canvas.style.inset = '0';
+    const svg = svgEl('svg', { viewBox: '0 0 1280 720', preserveAspectRatio: 'xMidYMid meet', style: 'position:relative;z-index:2;' });
+    stage.append(canvas, svg);
+
+    const candles = Array.from({ length: 24 }, (_, i) => {
+      const base = 0.25 + 0.45 * Math.sin(i * 0.42 + 0.5) * 0.5 + hashDet(i, 9) * 0.35;
+      const up = hashDet(i, 21) > 0.38;
+      return { h: clamp(base, 0.14, 0.92), up, appear: 0.52 + (i / 24) * 0.36 };
+    });
+
+    const eng = registerEngine('vibemotion', {
+      durationSec: 4.0,
+      fps: 30,
+      initialU: 0.72,
+      initialTheme: 'math',
+      stageEl: stage,
+      transportEl: tb,
+      render: (u, themeKey) => {
+        const pal = THEMES[themeKey];
+        const tMs = u * 4000;
+
+        // HiDPI Canvas Rendering (Act 4: Candlestick / Trial Bars)
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = 1280, h = 720;
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.fillStyle = pal.bg;
+        ctx.fillRect(0, 0, w, h);
+
+        // Draw right-side candlestick / bar chart (650..1190, baseline y=580)
+        const chartX = 650, chartW = 540, baseY = 580, maxH = 260;
+        ctx.strokeStyle = pal.hairline;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(chartX, baseY);
+        ctx.lineTo(chartX + chartW, baseY);
+        ctx.stroke();
+
+        const barSlot = chartW / candles.length;
+        candles.forEach((c, idx) => {
+          const cp = easeOutCubic(prog(u, c.appear - 0.14, c.appear + 0.12));
+          if (cp <= 0.01) return;
+          const bh = c.h * maxH * cp;
+          const bx = chartX + idx * barSlot + 4;
+          const bw = Math.max(8, barSlot - 8);
+          const by = baseY - bh;
+
+          if (c.up) {
+            ctx.fillStyle = themeKey === 'math' ? 'rgba(56,189,248,0.16)' : 'rgba(30,58,95,0.14)';
+            ctx.fillRect(bx, by, bw, bh);
+            ctx.strokeStyle = pal.accent;
+            ctx.lineWidth = 1.6;
+            ctx.strokeRect(bx, by, bw, bh);
+          } else {
+            ctx.fillStyle = pal.accent2;
+            ctx.fillRect(bx, by, bw, bh);
+          }
+          // Wick
+          ctx.strokeStyle = c.up ? pal.accent : pal.accent2;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(bx + bw / 2, by - 14 * cp);
+          ctx.lineTo(bx + bw / 2, by);
+          ctx.stroke();
+        });
+
+        // SVG Overlay (Act 1 Spotlight + Act 2 butt 1 1 + tip glint + Act 3 Highlighter + Squash)
+        clearEl(svg);
+        const defs = svgEl('defs');
+        const vglow = svgEl('filter', { id: 'vm-vglow', x: '-10%', y: '-60%', width: '120%', height: '220%' });
+        vglow.appendChild(svgEl('feGaussianBlur', { stdDeviation: '0 16', result: 'b' }));
+        vglow.appendChild(svgEl('feFlood', { 'flood-color': pal.accent, 'flood-opacity': themeKey === 'math' ? 0.55 : 0.25, result: 'f' }));
+        vglow.appendChild(svgEl('feComposite', { in: 'f', in2: 'b', operator: 'in', result: 'g' }));
+        const merge = svgEl('feMerge');
+        merge.appendChild(svgEl('feMergeNode', { in: 'g' }));
+        merge.appendChild(svgEl('feMergeNode', { in: 'SourceGraphic' }));
+        vglow.appendChild(merge);
+        defs.appendChild(vglow);
+
+        // Conical Spotlight mask swinging -26..+26 deg
+        const sweepP = prog(tMs, 0, 1600);
+        const angle = sweepP < 0.72
+          ? -26 * Math.cos(sweepP / 0.72 * Math.PI * 1.5)
+          : lerp(26, 0, easeOutCubic((sweepP - 0.72) / 0.28));
+        const coneScale = sweepP > 0.72 ? lerp(1, 2.3, easeOutCubic((sweepP - 0.72) / 0.28)) : 1;
+
+        const spotMask = svgEl('mask', { id: 'vm-spot-mask' });
+        spotMask.appendChild(svgEl('rect', { x: 0, y: 0, width: 1280, height: 720, fill: '#000' }));
+        spotMask.appendChild(svgEl('path', {
+          d: 'M 640 40 L 420 265 L 860 265 Z',
+          fill: '#FFF',
+          transform: `rotate(${angle.toFixed(2)} 640 40) translate(640 150) scale(${coneScale.toFixed(2)}) translate(-640 -150)`
+        }));
+        defs.appendChild(spotMask);
+
+        const glintG = svgEl('radialGradient', { id: 'vm-glint' });
+        glintG.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#FFFFFF', 'stop-opacity': 1 }));
+        glintG.appendChild(svgEl('stop', { offset: '45%', 'stop-color': pal.accent, 'stop-opacity': 0.85 }));
+        glintG.appendChild(svgEl('stop', { offset: '100%', 'stop-color': pal.accent, 'stop-opacity': 0 }));
+        defs.appendChild(glintG);
+        svg.appendChild(defs);
+
+        // Act 1: Dual text layer (dim base + mask-lit glow top)
+        svg.appendChild(svgEl('text', {
+          x: 640, y: 145, 'text-anchor': 'middle',
+          fill: themeKey === 'math' ? '#334155' : '#CBD5E1',
+          'font-family': 'Georgia, Noto Serif SC, serif', 'font-size': 56, 'font-weight': 700
+        }, 'CONICAL SPOTLIGHT · 20:50:30'));
+
+        const litG = svgEl('g', { mask: 'url(#vm-spot-mask)', filter: 'url(#vm-vglow)' });
+        litG.appendChild(svgEl('text', {
+          x: 640, y: 145, 'text-anchor': 'middle', fill: pal.ink,
+          'font-family': 'Georgia, Noto Serif SC, serif', 'font-size': 56, 'font-weight': 700
+        }, 'CONICAL SPOTLIGHT · 20:50:30'));
+        svg.appendChild(litG);
+
+        // Subtle lamp cone outline
+        svg.appendChild(svgEl('path', {
+          d: 'M 640 40 L 420 265 L 860 265 Z',
+          fill: pal.accent, 'fill-opacity': 0.06,
+          transform: `rotate(${angle.toFixed(2)} 640 40) translate(640 150) scale(${coneScale.toFixed(2)}) translate(-640 -150)`
+        }));
+
+        // Act 2: Infinity feedback path with butt 1 1 + 20:50:30 golden ratio + tip glint
+        const infD = 'M 140 390 C 140 280, 310 280, 330 390 C 350 500, 520 500, 520 390 C 520 280, 350 280, 330 390 C 310 500, 140 500, 140 390';
+        svg.appendChild(svgEl('path', { d: infD, fill: 'none', stroke: pal.hairline, 'stroke-width': 2 }));
+        const infPath = svgEl('path', {
+          d: infD, fill: 'none', stroke: pal.accent, 'stroke-width': 4,
+          'stroke-linecap': 'butt', pathLength: 1, 'stroke-dasharray': '1 1', 'stroke-dashoffset': 1
+        });
+        const p205030 = prog(tMs, 750, 2650);
+        // 20% anticipation (0..0.2), 50% action (0.2..0.7), 30% settle (0.7..1.0)
+        const drawProgress = p205030 < 0.2 ? 0 : (p205030 < 0.7 ? gsapExpoOut((p205030 - 0.2) / 0.5) : 1);
+        infPath.setAttribute('stroke-dashoffset', (1 - drawProgress).toFixed(4));
+        svg.appendChild(infPath);
+
+        if (drawProgress > 0.01 && drawProgress < 0.99) {
+          const totalL = infPath.getTotalLength ? infPath.getTotalLength() : 900;
+          const pt = infPath.getPointAtLength ? infPath.getPointAtLength(drawProgress * totalL) : { x: 330, y: 390 };
+          svg.appendChild(svgEl('circle', { cx: pt.x, cy: pt.y, r: 16, fill: 'url(#vm-glint)' }));
+        }
+
+        // Act 3: Highlighter blend + contact-anchored squash dot
+        const hlP = easeSnapOut(prog(tMs, 1750, 2350));
+        svg.appendChild(svgEl('line', { x1: 110, y1: 535, x2: 560, y2: 535, stroke: pal.hairline, 'stroke-width': 1 }));
+        svg.appendChild(svgEl('rect', {
+          x: 110, y: 554, width: 390 * hlP, height: 34,
+          fill: themeKey === 'math' ? 'rgba(251,191,36,0.34)' : 'rgba(253,230,138,0.85)',
+          style: `mix-blend-mode:${pal.blend}`
+        }));
+        svg.appendChild(svgEl('text', {
+          x: 116, y: 578, fill: pal.ink, 'font-size': 21, 'font-weight': 600
+        }, '荧光笔 blend + butt 线帽零漏墨描边'));
+
+        // Contact-anchored squash-and-stretch dot
+        const impP = prog(tMs, 1950, 2500);
+        const sq = impP > 0 && impP < 1 ? Math.sin(impP * Math.PI) * 0.22 : 0;
+        const dotG = svgEl('g', { transform: `translate(538, 578) scale(${(1 + sq).toFixed(3)}, ${(1 - sq * 0.7).toFixed(3)})` });
+        dotG.appendChild(svgEl('circle', { cx: 0, cy: -10, r: 10, fill: pal.accent2 }));
+        svg.appendChild(dotG);
+
+        svg.appendChild(svgEl('text', { x: 650, y: 295, fill: pal.muted, 'font-family': 'Cascadia Code, monospace', 'font-size': 13 }, 'HiDPI <canvas> 24-Bar Growth (easeOutCubic · 22f)'));
+      }
+    });
+
+    setupThemeButtons(eng, ['math', 'psych']);
+    syncEngineFrame(eng);
+  }
+
+  /* -------------------------------------------------------------------------
+   * PLATE 06: MOTION CANVAS 3.17.2
+   * Reactive Signal x0 + {{token}} Morph + Code Focus Blur + Camera Pan/Zoom
+   * ------------------------------------------------------------------------- */
+  function initMotionCanvasPlate() {
+    const stage = document.getElementById('stage-motioncanvas');
+    const tb = document.getElementById('transport-motioncanvas');
+    const subctrl = document.getElementById('subctrl-motioncanvas');
+    subctrl.style.display = 'flex';
+    let manualX0 = null;
+    let camMode = 'auto';
+    let hookeSpring = true;
+    subctrl.innerHTML = `
+      <label class="mini-slider-group">单信号 x₀:
+        <input type="range" id="mc-x0-slider" min="40" max="260" value="160">
+        <span id="mc-x0-val">auto</span>
+      </label>
+      <div class="seg-group">
+        <button type="button" class="t-btn is-active" data-mc-cam="auto">Camera: Follow</button>
+        <button type="button" class="t-btn" data-mc-cam="overview">Overview</button>
+      </div>
+      <div class="seg-group">
+        <button type="button" class="t-btn is-active" data-mc-curve="spring">120Hz Hooke Spring</button>
+        <button type="button" class="t-btn" data-mc-curve="snap">SnapOut</button>
+      </div>
+    `;
+
+    const svg = svgEl('svg', { viewBox: '0 0 1280 720', preserveAspectRatio: 'xMidYMid meet' });
+    stage.appendChild(svg);
+
+    const eng = registerEngine('motioncanvas', {
+      durationSec: 7.0,
+      fps: 30,
+      initialU: 0.45,
+      initialTheme: 'math',
+      stageEl: stage,
+      transportEl: tb,
+      render: (u, themeKey) => {
+        const pal = THEMES[themeKey];
+        const t = u * 7.0;
+        const rawP = prog(t, 0.4, 6.2);
+        const curveP = hookeSpring
+          ? clamp(1 - Math.exp(-6.5 * rawP) * Math.cos(11 * rawP) * (1 - rawP), 0, 1.04)
+          : easeSnapOut(rawP);
+        const x0 = manualX0 !== null ? manualX0 : lerp(0.55, 2.45, clamp(curveP, 0, 1));
+
+        clearEl(svg);
+        const defs = svgEl('defs');
+        const blurF = svgEl('filter', { id: 'mc-code-blur' });
+        blurF.appendChild(svgEl('feGaussianBlur', { stdDeviation: '2.4' }));
+        defs.appendChild(blurF);
+        svg.appendChild(defs);
+
+        svg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1280, height: 720, fill: pal.bg }));
+
+        // World-space Camera Pan & Zoom during Phase 1 (t in 1.8..4.5)
+        const camZoomP = camMode === 'overview' ? 0 : Math.sin(prog(t, 1.8, 4.6) * Math.PI);
+        const camScale = lerp(1.0, 1.48, camZoomP);
+        const ox = 540, oy = 560, sx = 185, sy = 62;
+        const ptX = ox + x0 * sx;
+        const ptY = oy - (x0 * x0) * sy;
+        const camTx = lerp(0, 640 - ptX * camScale, camZoomP * 0.55);
+        const camTy = lerp(0, 390 - ptY * camScale, camZoomP * 0.55);
+
+        const world = svgEl('g', { transform: `translate(${camTx.toFixed(1)}, ${camTy.toFixed(1)}) scale(${camScale.toFixed(3)})` });
+
+        // Axes
+        world.appendChild(svgEl('line', { x1: ox - 80, y1: oy, x2: ox + 560, y2: oy, stroke: pal.hairline, 'stroke-width': 1.5 }));
+        world.appendChild(svgEl('line', { x1: ox, y1: oy + 40, x2: ox, y2: 120, stroke: pal.hairline, 'stroke-width': 1.5 }));
+
+        // Integral shaded polygon 0..x0
+        let areaD = `M ${ox} ${oy} `;
+        for (let i = 0; i <= 32; i++) {
+          const xi = (i / 32) * x0;
+          areaD += `L ${(ox + xi * sx).toFixed(1)} ${(oy - xi * xi * sy).toFixed(1)} `;
+        }
+        areaD += `L ${ptX.toFixed(1)} ${oy} Z`;
+        world.appendChild(svgEl('path', { d: areaD, fill: pal.accent, opacity: 0.17 }));
+
+        // Parabola y = x^2
+        let paraD = '';
+        for (let i = 0; i <= 48; i++) {
+          const xi = (i / 48) * 2.85;
+          paraD += (i === 0 ? 'M' : 'L') + (ox + xi * sx).toFixed(1) + ' ' + (oy - xi * xi * sy).toFixed(1) + ' ';
+        }
+        world.appendChild(svgEl('path', { d: paraD, fill: 'none', stroke: pal.accent, 'stroke-width': 3.2 }));
+
+        // Tangent line (slope = 2 * x0 in world coords -> pixel slope = -2*x0*sy/sx)
+        const pixSlope = (-2 * x0 * sy) / sx;
+        world.appendChild(svgEl('line', {
+          x1: ptX - 110, y1: ptY - pixSlope * 110, x2: ptX + 110, y2: ptY + pixSlope * 110,
+          stroke: pal.accent2, 'stroke-width': 2.5
+        }));
+        world.appendChild(svgEl('line', { x1: ptX, y1: ptY, x2: ptX, y2: oy, stroke: pal.muted, 'stroke-dasharray': '4 4', 'stroke-width': 1.2 }));
+        world.appendChild(svgEl('circle', { cx: ptX, cy: ptY, r: 7, fill: pal.accent2 }));
+
+        // Floating tabular readout (zero box, flips anchor on right half to prevent clipping)
+        const flipLeft = ptX > 810;
+        const lblX = flipLeft ? Math.min(ptX - 18, 1180) : Math.max(ptX + 16, 120);
+        world.appendChild(svgEl('text', {
+          x: lblX, y: Math.max(48, ptY - 14),
+          'text-anchor': flipLeft ? 'end' : 'start',
+          fill: pal.accent2, 'font-family': 'Cascadia Code, monospace', 'font-size': 15,
+          'paint-order': 'stroke', stroke: pal.bg, 'stroke-width': 5
+        }, `x₀=${x0.toFixed(2)}  斜率=${(2 * x0).toFixed(2)}  面积=${((x0 ** 3) / 3).toFixed(2)}`));
+
+        svg.appendChild(world);
+
+        // Top-left frameless {{token}} morph + Code Focus Blur HUD
+        const p2 = manimDoubleSmooth(prog(t, 2.0, 3.2));
+        const p3 = manimDoubleSmooth(prog(t, 4.4, 5.5));
+        svg.appendChild(svgEl('text', { x: 64, y: 74, fill: pal.accent, 'font-family': 'Cascadia Code, monospace', 'font-size': 13, 'letter-spacing': '0.1em' }, 'REACTIVE SIGNAL + {{TOKEN}} MORPH + CODE FOCUS BLUR'));
+        svg.appendChild(svgEl('text', {
+          x: 64, y: 126, fill: pal.ink, 'font-family': 'Georgia, serif', 'font-style': 'italic', 'font-size': 38
+        }, p3 > 0.5 ? '∫₀ˣ⁰ x² dx = ⅓ x₀³' : (p2 > 0.5 ? "f'(x) = 2x" : 'f(x) = x²')));
+
+        // Minimal unboxed Code block with DrawHooks.token focus blur
+        const codeLines = [
+          { txt: 'const x0 = createSignal(1.60);', active: t < 2.2 },
+          { txt: 'const slope = createComputed(() => 2 * x0());', active: t >= 2.2 && t < 4.5 },
+          { txt: 'const area  = createComputed(() => x0()**3 / 3);', active: t >= 4.5 }
+        ];
+        codeLines.forEach((cl, i) => {
+          svg.appendChild(svgEl('text', {
+            x: 64, y: 185 + i * 30,
+            fill: cl.active ? pal.accent2 : pal.muted,
+            opacity: cl.active ? 1 : 0.38,
+            filter: cl.active ? null : 'url(#mc-code-blur)',
+            'font-family': 'Cascadia Code, monospace', 'font-size': 14
+          }, cl.txt));
+        });
+      }
+    });
+
+    setupThemeButtons(eng, ['math', 'psych']);
+    const xSlider = document.getElementById('mc-x0-slider');
+    const xVal = document.getElementById('mc-x0-val');
+    xSlider.addEventListener('input', () => {
+      manualX0 = Number(xSlider.value) / 100;
+      xVal.textContent = manualX0.toFixed(2);
+      syncEngineFrame(eng);
+    });
+    subctrl.querySelectorAll('[data-mc-cam]').forEach((b) => {
+      b.addEventListener('click', () => {
+        camMode = b.dataset.mcCam;
+        subctrl.querySelectorAll('[data-mc-cam]').forEach((x) => x.classList.toggle('is-active', x === b));
+        syncEngineFrame(eng);
+      });
+    });
+    subctrl.querySelectorAll('[data-mc-curve]').forEach((b) => {
+      b.addEventListener('click', () => {
+        hookeSpring = b.dataset.mcCurve === 'spring';
+        subctrl.querySelectorAll('[data-mc-curve]').forEach((x) => x.classList.toggle('is-active', x === b));
+        syncEngineFrame(eng);
+      });
+    });
+    syncEngineFrame(eng);
+  }
+
+  /* -------------------------------------------------------------------------
+   * PLATE 07: MAGIC UI (79 Components Curated vs Rejected)
+   * Toggle: Anti-Pattern SaaS BorderBeam/Bento vs Curated Blindsight SignalBeam + RoughHighlight + NumberTicker
+   * ------------------------------------------------------------------------- */
+  function initMagicUiPlate() {
+    const stage = document.getElementById('stage-magicui');
+    const tb = document.getElementById('transport-magicui');
+    const subctrl = document.getElementById('subctrl-magicui');
+    subctrl.style.display = 'flex';
+    let magicMode = 'curated';
+    subctrl.innerHTML = `
+      <span class="mono" style="font-size:11px;color:var(--ink-muted)">甄别模式:</span>
+      <div class="seg-group">
+        <button type="button" class="t-btn is-warn" data-mg-mode="slop" style="white-space:nowrap;">⛔ 避坑：SaaS AI 卡片 (BorderBeam/Bento)</button>
+        <button type="button" class="t-btn is-good is-active" data-mg-mode="curated" style="white-space:nowrap;">✅ 严选：去卡片动效 (SignalBeam/Highlight)</button>
+      </div>
+    `;
+
+    const svg = svgEl('svg', { viewBox: '0 0 1280 720', preserveAspectRatio: 'xMidYMid meet' });
+    stage.appendChild(svg);
+
+    const eng = registerEngine('magicui', {
+      durationSec: 6.0,
+      fps: 30,
+      initialU: 0.65,
+      initialTheme: 'psych',
+      stageEl: stage,
+      transportEl: tb,
+      render: (u, themeKey) => {
+        const pal = THEMES[themeKey];
+        clearEl(svg);
+        const defs = svgEl('defs');
+
+        if (magicMode === 'slop') {
+          // Intentionally demonstrate the rejected SaaS AI-slop aesthetic
+          const neonG = svgEl('linearGradient', { id: 'mg-neon', x1: '0%', y1: '0%', x2: '100%', y2: '100%' });
+          neonG.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#A855F7' }));
+          neonG.appendChild(svgEl('stop', { offset: '50%', 'stop-color': '#38BDF8' }));
+          neonG.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#EC4899' }));
+          defs.appendChild(neonG);
+          svg.appendChild(defs);
+
+          svg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1280, height: 720, fill: '#09090F' }));
+          svg.appendChild(svgEl('text', { x: 70, y: 74, fill: '#F87171', 'font-family': 'Cascadia Code, monospace', 'font-size': 16, 'font-weight': 700 },
+            '⛔ REJECTED PATTERN: BORDERBEAM + BENTOGRID + AURORATEXT (典型廉价 SaaS 营销页味)'));
+
+          const cards = [
+            { x: 70, y: 110, w: 540, h: 250, t: 'Bento Card 01: V1 受损', d1: '视觉焦点被霓虹边框与九宫格盒子撕碎', d2: '学术内容被强行套进廉价 SaaS 营销壳' },
+            { x: 640, y: 110, w: 570, h: 250, t: 'Bento Card 02: 绕行通路', d1: '缺少连续空间推演与手绘批注层次', d2: '大投影与圆角边框严重削弱科研权威感' },
+            { x: 70, y: 390, w: 1140, h: 240, t: 'NeonGradientCard: 86.4% SaaS KPI 指标卡', d1: '炫光流光抢占视觉注意力，公式与实验数据退居次位', d2: '→ 点击切换到右侧「严选」对比去卡片化后的期刊直出质感' }
+          ];
+          cards.forEach((c, idx) => {
+            svg.appendChild(svgEl('rect', { x: c.x, y: c.y, width: c.w, height: c.h, rx: 22, fill: '#121324', stroke: 'rgba(168,85,247,0.3)', 'stroke-width': 2 }));
+            // Running BorderBeam along perimeter
+            const perim = (c.w + c.h) * 2;
+            svg.appendChild(svgEl('rect', {
+              x: c.x, y: c.y, width: c.w, height: c.h, rx: 22, fill: 'none', stroke: 'url(#mg-neon)',
+              'stroke-width': 3.5, 'stroke-dasharray': `180 ${perim}`, 'stroke-dashoffset': -(u * perim * 1.5 + idx * 140)
+            }));
+            svg.appendChild(svgEl('text', { x: c.x + 34, y: c.y + 72, fill: 'url(#mg-neon)', 'font-size': 27, 'font-weight': 700 }, c.t));
+            svg.appendChild(svgEl('text', { x: c.x + 34, y: c.y + 126, fill: '#94A3B8', 'font-size': 18 }, c.d1));
+            svg.appendChild(svgEl('text', { x: c.x + 34, y: c.y + 162, fill: '#64748B', 'font-size': 17 }, c.d2));
+          });
+          return;
+        }
+
+        // CURATED MODE: Blindsight SignalBeam + RoughHighlight + NumberTicker + PaperGrain
+        const grain = svgEl('filter', { id: 'mg-grain' });
+        grain.appendChild(svgEl('feTurbulence', { type: 'fractalNoise', baseFrequency: '0.68', numOctaves: 2, seed: 3 }));
+        grain.appendChild(svgEl('feColorMatrix', { type: 'saturate', values: 0 }));
+        defs.appendChild(grain);
+
+        const dotPat = svgEl('pattern', { id: 'mg-dots', width: 18, height: 18, patternUnits: 'userSpaceOnUse' });
+        dotPat.appendChild(svgEl('circle', { cx: 3, cy: 3, r: 1.1, fill: pal.muted, opacity: 0.35 }));
+        defs.appendChild(dotPat);
+
+        const stripePat = svgEl('pattern', { id: 'mg-stripes', width: 8, height: 8, patternTransform: 'rotate(45)', patternUnits: 'userSpaceOnUse' });
+        stripePat.appendChild(svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 8, stroke: pal.accent2, 'stroke-width': 2.5, opacity: 0.65 }));
+        defs.appendChild(stripePat);
+
+        const dotFadeG = svgEl('radialGradient', { id: 'mg-dot-fade', cx: '38%', cy: '56%', r: '42%' });
+        dotFadeG.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#FFF', 'stop-opacity': 1 }));
+        dotFadeG.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#000', 'stop-opacity': 0 }));
+        defs.appendChild(dotFadeG);
+        const dotMask = svgEl('mask', { id: 'mg-dot-mask' });
+        dotMask.appendChild(svgEl('rect', { x: 0, y: 0, width: 1280, height: 720, fill: 'url(#mg-dot-fade)' }));
+        defs.appendChild(dotMask);
+
+        // SignalBeam linearGradient gradientUnits="userSpaceOnUse"
+        const pulsePos = (u * 1.5) % 1;
+        const beamG = svgEl('linearGradient', {
+          id: 'mg-beam', gradientUnits: 'userSpaceOnUse',
+          x1: lerp(80, 740, pulsePos), y1: 420, x2: lerp(240, 900, pulsePos), y2: 420
+        });
+        beamG.appendChild(svgEl('stop', { offset: '0%', 'stop-color': pal.accent3, 'stop-opacity': 0 }));
+        beamG.appendChild(svgEl('stop', { offset: '50%', 'stop-color': pal.accent3, 'stop-opacity': 1 }));
+        beamG.appendChild(svgEl('stop', { offset: '100%', 'stop-color': pal.accent2, 'stop-opacity': 0 }));
+        defs.appendChild(beamG);
+        svg.appendChild(defs);
+
+        svg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1280, height: 720, fill: pal.bg }));
+        svg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1280, height: 720, fill: 'url(#mg-dots)', mask: 'url(#mg-dot-mask)' }));
+
+        // Top editorial headline + RoughHighlight
+        const pH = EO(prog(u, 0.12, 0.45));
+        svg.appendChild(svgEl('text', { x: 76, y: 84, fill: pal.accent2, 'font-family': 'Cascadia Code, monospace', 'font-size': 14, 'letter-spacing': '0.1em' }, 'CURATED MAGIC UI · BLINDSIGHT PATHWAY (NO CARD BOXES)'));
+        svg.appendChild(svgEl('text', { x: 76, y: 146, fill: pal.ink, 'font-family': 'Georgia, Noto Serif SC, serif', 'font-size': 44, 'font-weight': 700 }, '盲视现象：主观「完全失明」却能「绕过障碍」'));
+
+        // Terracotta wavy underline under "完全失明"
+        svg.appendChild(svgEl('path', {
+          d: 'M 332 158 Q 376 152 420 158 T 508 156',
+          fill: 'none', stroke: pal.accent2, 'stroke-width': 3.2, 'stroke-linecap': 'round',
+          'stroke-dasharray': 200, 'stroke-dashoffset': 200 * (1 - pH)
+        }));
+        // Sage highlighter behind "绕过障碍"
+        svg.appendChild(svgEl('rect', {
+          x: 684, y: 106, width: 188 * pH, height: 48,
+          fill: themeKey === 'math' ? 'rgba(52,211,153,0.24)' : 'rgba(47,118,104,0.22)',
+          transform: 'skewX(-4)'
+        }));
+
+        // Damaged Pathway: Retina -> LGN -> V1 (StripedPattern lesion)
+        svg.appendChild(svgEl('path', { d: 'M 140 390 L 380 310 L 660 310', fill: 'none', stroke: pal.muted, 'stroke-dasharray': '6 6', 'stroke-width': 2, opacity: 0.55 }));
+        svg.appendChild(svgEl('circle', { cx: 690, cy: 310, r: 34, fill: 'url(#mg-stripes)', stroke: pal.accent2, 'stroke-width': 2 }));
+        svg.appendChild(svgEl('text', { x: 690, y: 264, 'text-anchor': 'middle', fill: pal.accent2, 'font-family': 'Cascadia Code, monospace', 'font-size': 14 }, 'V1 病灶阻断'));
+
+        // Intact Pathway: Retina -> SC -> Pulvinar -> MT (SignalBeam)
+        const intactD = 'M 140 390 C 260 515, 470 525, 690 455';
+        svg.appendChild(svgEl('path', { d: intactD, fill: 'none', stroke: pal.hairline, 'stroke-width': 2.5 }));
+        svg.appendChild(svgEl('path', { d: intactD, fill: 'none', stroke: 'url(#mg-beam)', 'stroke-width': 5, 'stroke-linecap': 'round' }));
+
+        [['Retina 视网膜', 140, 390], ['LGN', 380, 310], ['SC + 丘脑枕', 400, 502], ['MT 运动区', 690, 455]].forEach(([lbl, nx, ny]) => {
+          svg.appendChild(svgEl('circle', { cx: nx, cy: ny, r: 10, fill: pal.bg, stroke: pal.accent, 'stroke-width': 2.5 }));
+          svg.appendChild(svgEl('text', { x: nx, y: ny + 32, 'text-anchor': 'middle', fill: pal.ink, 'font-size': 15, 'font-weight': 600 }, lbl));
+        });
+
+        // Right Hairline + NumberTicker
+        svg.appendChild(svgEl('line', { x1: 830, y1: 230, x2: 830, y2: 580, stroke: pal.hairline, 'stroke-width': 1.2 }));
+        const numVal = (86.4 * easeSnapOut(prog(u, 0.24, 0.78))).toFixed(1);
+        svg.appendChild(svgEl('text', { x: 878, y: 280, fill: pal.muted, 'font-size': 18 }, '主观可见度（患者自述）'));
+        svg.appendChild(svgEl('text', { x: 878, y: 348, fill: pal.accent2, 'font-family': 'Cascadia Code, monospace', 'font-size': 58, 'font-weight': 700 }, '0%'));
+        svg.appendChild(svgEl('line', { x1: 878, y1: 386, x2: 1180, y2: 386, stroke: pal.hairline, 'stroke-width': 1 }));
+        svg.appendChild(svgEl('text', { x: 878, y: 434, fill: pal.muted, 'font-size': 18 }, '盲视野方向辨别准确率'));
+        svg.appendChild(svgEl('text', { x: 878, y: 518, fill: pal.accent3, 'font-family': 'Cascadia Code, monospace', 'font-size': 74, 'font-weight': 700 }, `${numVal}%`));
+
+        svg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1280, height: 720, filter: 'url(#mg-grain)', opacity: 0.04, 'pointer-events': 'none' }));
+      }
+    });
+
+    setupThemeButtons(eng, ['psych', 'math']);
+    subctrl.querySelectorAll('[data-mg-mode]').forEach((b) => {
+      b.addEventListener('click', () => {
+        magicMode = b.dataset.mgMode;
+        subctrl.querySelectorAll('[data-mg-mode]').forEach((x) => x.classList.toggle('is-active', x === b));
+        syncEngineFrame(eng);
+      });
+    });
+    syncEngineFrame(eng);
+  }
+
+  /* -------------------------------------------------------------------------
+   * PLATE 08: THEATRE.JS 0.7.2
+   * Real Draggable Cubic-Bezier Handles (Overshoot/Anticipation) + GSV Beat Stretch + Live state.json
+   * ------------------------------------------------------------------------- */
+  function initTheatrePlate() {
+    const stage = document.getElementById('stage-theatrejs');
+    const tb = document.getElementById('transport-theatrejs');
+
+    const tracks = {
+      camScale: { label: 'Camera Scale', handles: [0.22, 1.26, 0.36, 1.0], from: 1.0, to: 1.38 },
+      reticle: { label: 'Focus Reticle', handles: [0.16, 1.0, 0.30, 1.0], from: 0.0, to: 1.0 },
+      formulaY: { label: 'Formula Offset', handles: [0.42, -0.28, 0.22, 1.08], from: 48, to: 0 }
+    };
+    let activeTrackKey = 'camScale';
+    let beats = 12; // 8..24 beats @ 120 BPM
+
+    stage.innerHTML = `
+      <div class="theatre-workbench">
+        <div class="theatre-stage-pane">
+          <svg id="th-stage-svg" viewBox="0 0 740 540" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;"></svg>
+        </div>
+        <div class="theatre-inspector-pane">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="mono" style="color:#38BDF8;font-weight:700;font-size:10.5px;">THEATRE CURVE EDITOR</span>
+            <span class="mono" style="color:#F87171;font-size:10px;white-space:nowrap;">DEV-ONLY (AGPL-3.0)</span>
+          </div>
+          <div class="theatre-tabs" id="th-track-tabs">
+            <button type="button" class="theatre-tab is-active" data-th-track="camScale">Camera Scale</button>
+            <button type="button" class="theatre-tab" data-th-track="reticle">Focus Reticle</button>
+            <button type="button" class="theatre-tab" data-th-track="formulaY">Formula Offset</button>
+          </div>
+          <div class="theatre-bezier-box">
+            <svg id="th-bezier-svg" viewBox="0 0 320 205" style="width:100%;height:100%;display:block;touch-action:none;"></svg>
+          </div>
+          <div class="theatre-preset-row">
+            <button type="button" class="theatre-chip" data-th-preset="0.16,1,0.3,1">SnapOut</button>
+            <button type="button" class="theatre-chip" data-th-preset="0.22,1.28,0.36,1">MechLock Overshoot</button>
+            <button type="button" class="theatre-chip" data-th-preset="0.42,-0.30,0.22,1.06">Anticipate</button>
+            <button type="button" class="theatre-chip" data-th-preset="0.85,0,0.15,1">Whip</button>
+          </div>
+          <label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--font-mono);font-size:10.5px;">
+            <span>GSV 配音时长拉伸: <strong id="th-beats-readout" style="color:#FBBF24">12 beats (6.0s / 180f)</strong></span>
+            <input type="range" id="th-beats-slider" min="8" max="24" value="12" style="width:110px;accent-color:#FBBF24;">
+          </label>
+          <pre class="theatre-json-preview" id="th-json-out"></pre>
+        </div>
+      </div>
+    `;
+
+    const stageSvg = document.getElementById('th-stage-svg');
+    const bezierSvg = document.getElementById('th-bezier-svg');
+    const jsonOut = document.getElementById('th-json-out');
+    const beatsSlider = document.getElementById('th-beats-slider');
+    const beatsReadout = document.getElementById('th-beats-readout');
+
+    // Dynamic coordinate mapping for Bezier Graph (auto-expands vertically for overshoot/anticipation!)
+    function getBezierGeom(h) {
+      const minY = Math.min(0, h[1], h[3]) - 0.14;
+      const maxY = Math.max(1, h[1], h[3]) + 0.14;
+      const padL = 32, padR = 16, padT = 16, padB = 22;
+      const gw = 320 - padL - padR;
+      const gh = 205 - padT - padB;
+      const toX = (x) => padL + x * gw;
+      const toY = (y) => padT + ((maxY - y) / (maxY - minY)) * gh;
+      const fromX = (px) => clamp((px - padL) / gw, 0.01, 0.99);
+      const fromY = (py) => clamp(maxY - ((py - padT) / gh) * (maxY - minY), -0.65, 1.65);
+      return { minY, maxY, padL, padR, padT, padB, gw, gh, toX, toY, fromX, fromY };
+    }
+
+    const eng = registerEngine('theatrejs', {
+      durationSec: 6.0,
+      fps: 30,
+      initialU: 0.56,
+      initialTheme: 'math',
+      stageEl: stage,
+      transportEl: tb,
+      render: (u, themeKey) => {
+        const pal = THEMES[themeKey];
+        eng.durationSec = beats * 0.5; // 120 BPM => 0.5s per beat
+
+        const camY = evalCubicBezier(u, ...tracks.camScale.handles);
+        const retY = evalCubicBezier(u, ...tracks.reticle.handles);
+        const formY = evalCubicBezier(u, ...tracks.formulaY.handles);
+
+        const camScale = lerp(tracks.camScale.from, tracks.camScale.to, camY);
+        const camTx = lerp(0, -68, camY);
+        const formOffset = lerp(tracks.formulaY.from, tracks.formulaY.to, formY);
+
+        // 1. Render Stage Preview
+        clearEl(stageSvg);
+        stageSvg.appendChild(svgEl('rect', { x: 0, y: 0, width: 740, height: 540, fill: pal.bg }));
+
+        const camG = svgEl('g', {
+          transform: `translate(${(370 + camTx).toFixed(1)}, 260) scale(${camScale.toFixed(3)}) translate(-370, -260)`
+        });
+
+        // Subtle stage coordinate cross
+        camG.appendChild(svgEl('line', { x1: 60, y1: 270, x2: 680, y2: 270, stroke: pal.hairline, 'stroke-width': 1 }));
+        camG.appendChild(svgEl('line', { x1: 370, y1: 60, x2: 370, y2: 450, stroke: pal.hairline, 'stroke-width': 1 }));
+
+        // Formula node
+        const fG = svgEl('g', { transform: `translate(0, ${formOffset.toFixed(1)})` });
+        fG.appendChild(svgEl('text', {
+          x: 370, y: 248, 'text-anchor': 'middle', fill: pal.ink,
+          'font-family': 'Georgia, serif', 'font-style': 'italic', 'font-size': 42
+        }, 'E(θ) = ½‖y − ŷ‖²'));
+        fG.appendChild(svgEl('text', {
+          x: 370, y: 294, 'text-anchor': 'middle', fill: pal.accent2,
+          'font-family': 'Cascadia Code, monospace', 'font-size': 15
+        }, 'sheet.sequence.position = u ∈ [0, 1]'));
+        camG.appendChild(fG);
+
+        // Bauhaus FocusLens Reticle
+        const rScale = lerp(1.55, 1.0, retY);
+        const rRot = lerp(-35, 0, retY);
+        const retG = svgEl('g', {
+          transform: `translate(370, 260) rotate(${rRot.toFixed(1)}) scale(${rScale.toFixed(3)})`,
+          opacity: clamp(retY * 1.4, 0.15, 1)
+        });
+        retG.appendChild(svgEl('circle', { cx: 0, cy: 0, r: 138, fill: 'none', stroke: pal.accent, 'stroke-width': 2, 'stroke-dasharray': '10 8' }));
+        [[0, -148, 0, -128], [0, 128, 0, 148], [-148, 0, -128, 0], [128, 0, 148, 0]].forEach(([x1, y1, x2, y2]) => {
+          retG.appendChild(svgEl('line', { x1, y1, x2, y2, stroke: pal.accent2, 'stroke-width': 2.5 }));
+        });
+        camG.appendChild(retG);
+        stageSvg.appendChild(camG);
+
+        // Telemetry & cue lock indicator
+        stageSvg.appendChild(svgEl('text', {
+          x: 20, y: 28, fill: pal.accent, 'font-family': 'Cascadia Code, monospace', 'font-size': 12
+        }, `u = ${u.toFixed(2)} | camScale = ${camScale.toFixed(2)}x | cue@0.62 LOCKED`));
+        stageSvg.appendChild(svgEl('text', {
+          x: 370, y: 506, 'text-anchor': 'middle', fill: pal.muted, 'font-size': 16
+        }, '拖动右侧 P1 / P2 手柄超出 [0,1] 可实时测试过冲与预备动作'));
+
+        // 2. Render Draggable Bezier Inspector
+        const h = tracks[activeTrackKey].handles;
+        const g = getBezierGeom(h);
+        clearEl(bezierSvg);
+
+        // Shaded Overshoot (>1) & Anticipation (<0) regions
+        if (g.maxY > 1) {
+          bezierSvg.appendChild(svgEl('rect', {
+            x: g.padL, y: g.padT, width: g.gw, height: Math.max(0, g.toY(1) - g.padT),
+            fill: 'rgba(251, 191, 36, 0.10)'
+          }));
+        }
+        if (g.minY < 0) {
+          const y0 = g.toY(0);
+          bezierSvg.appendChild(svgEl('rect', {
+            x: g.padL, y: y0, width: g.gw, height: Math.max(0, (g.padT + g.gh) - y0),
+            fill: 'rgba(251, 113, 133, 0.10)'
+          }));
+        }
+
+        // [0, 1] unit box & cue@0.62 vertical marker
+        bezierSvg.appendChild(svgEl('rect', {
+          x: g.toX(0), y: g.toY(1), width: g.gw, height: g.toY(0) - g.toY(1),
+          fill: 'none', stroke: 'rgba(148,163,184,0.28)', 'stroke-dasharray': '3 3', 'stroke-width': 1
+        }));
+        bezierSvg.appendChild(svgEl('line', {
+          x1: g.toX(0.62), y1: g.padT, x2: g.toX(0.62), y2: g.padT + g.gh,
+          stroke: 'rgba(251,191,36,0.45)', 'stroke-dasharray': '2 3', 'stroke-width': 1
+        }));
+        bezierSvg.appendChild(svgEl('text', { x: 4, y: g.toY(1) + 4, fill: '#94A3B8', 'font-family': 'Cascadia Code, monospace', 'font-size': 9 }, '1.0'));
+        bezierSvg.appendChild(svgEl('text', { x: 4, y: g.toY(0) + 4, fill: '#94A3B8', 'font-family': 'Cascadia Code, monospace', 'font-size': 9 }, '0.0'));
+
+        // Evaluated 48-sample Bezier Curve
+        let cd = '';
+        for (let i = 0; i <= 48; i++) {
+          const su = i / 48;
+          const sy = evalCubicBezier(su, h[0], h[1], h[2], h[3]);
+          cd += (i === 0 ? 'M' : 'L') + g.toX(su).toFixed(1) + ' ' + g.toY(sy).toFixed(1) + ' ';
+        }
+        bezierSvg.appendChild(svgEl('path', { d: cd, fill: 'none', stroke: '#38BDF8', 'stroke-width': 2.6 }));
+
+        // Playhead & current dot
+        const curY = evalCubicBezier(u, h[0], h[1], h[2], h[3]);
+        bezierSvg.appendChild(svgEl('line', { x1: g.toX(u), y1: g.padT, x2: g.toX(u), y2: g.padT + g.gh, stroke: '#F4D345', 'stroke-width': 1.2 }));
+        bezierSvg.appendChild(svgEl('circle', { cx: g.toX(u), cy: g.toY(curY), r: 4.5, fill: '#F4D345' }));
+
+        // Handle stalks + draggable circles P1, P2
+        bezierSvg.appendChild(svgEl('line', { x1: g.toX(0), y1: g.toY(0), x2: g.toX(h[0]), y2: g.toY(h[1]), stroke: '#C84B31', 'stroke-width': 1.4 }));
+        bezierSvg.appendChild(svgEl('line', { x1: g.toX(1), y1: g.toY(1), x2: g.toX(h[2]), y2: g.toY(h[3]), stroke: '#34D399', 'stroke-width': 1.4 }));
+
+        const p1Dot = svgEl('circle', { cx: g.toX(h[0]), cy: g.toY(h[1]), r: 7.5, fill: '#C84B31', stroke: '#FFF', 'stroke-width': 1.5, style: 'cursor:grab', 'data-handle': '0' });
+        const p2Dot = svgEl('circle', { cx: g.toX(h[2]), cy: g.toY(h[3]), r: 7.5, fill: '#34D399', stroke: '#FFF', 'stroke-width': 1.5, style: 'cursor:grab', 'data-handle': '2' });
+        bezierSvg.append(p1Dot, p2Dot);
+
+        // Update JSON preview
+        const kf = {
+          position: 0,
+          type: 'bezier',
+          handles: h.map((n) => Number(n.toFixed(2))),
+          connectedRight: true
+        };
+        jsonOut.textContent = `// sheet('${activeTrackKey}') · subUnitsPerUnit: 100\n${JSON.stringify(kf)}`;
+      }
+    });
+
+    // Pointer-capture drag on Bezier handles P1 / P2
+    let draggingIdx = null;
+    bezierSvg.addEventListener('pointerdown', (e) => {
+      const hAttr = e.target.getAttribute && e.target.getAttribute('data-handle');
+      if (hAttr === '0' || hAttr === '2') {
+        draggingIdx = Number(hAttr);
+        bezierSvg.setPointerCapture(e.pointerId);
+      }
+    });
+    bezierSvg.addEventListener('pointermove', (e) => {
+      if (draggingIdx === null) return;
+      const rect = bezierSvg.getBoundingClientRect();
+      const sx = ((e.clientX - rect.left) / rect.width) * 320;
+      const sy = ((e.clientY - rect.top) / rect.height) * 205;
+      const h = tracks[activeTrackKey].handles;
+      const g = getBezierGeom(h);
+      h[draggingIdx] = g.fromX(sx);
+      h[draggingIdx + 1] = g.fromY(sy);
+      syncEngineFrame(eng);
+    });
+    bezierSvg.addEventListener('pointerup', () => { draggingIdx = null; });
+    bezierSvg.addEventListener('pointercancel', () => { draggingIdx = null; });
+
+    // Track tabs
+    document.querySelectorAll('#th-track-tabs .theatre-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeTrackKey = tab.dataset.thTrack;
+        document.querySelectorAll('#th-track-tabs .theatre-tab').forEach((x) => x.classList.toggle('is-active', x === tab));
+        syncEngineFrame(eng);
+      });
+    });
+
+    // Preset chips
+    stage.querySelectorAll('.theatre-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        tracks[activeTrackKey].handles = chip.dataset.thPreset.split(',').map(Number);
+        syncEngineFrame(eng);
+      });
+    });
+
+    // Beats stretch slider (proves u invariance!)
+    beatsSlider.addEventListener('input', () => {
+      beats = Number(beatsSlider.value);
+      const secs = (beats * 0.5).toFixed(1);
+      const frames = Math.round(beats * 0.5 * 30);
+      beatsReadout.textContent = `${beats} beats (${secs}s / ${frames}f)`;
+      syncEngineFrame(eng);
+    });
+
+    setupThemeButtons(eng, ['math', 'psych', 'bio']);
+    syncEngineFrame(eng);
+  }
+
+  /* =========================================================================
+   * 5. BASKET, PRESETS, FILTERS & DECISION EXPORTER
+   * ========================================================================= */
+  function syncBasketUI() {
+    // Sync checkboxes
+    document.querySelectorAll('[data-adopt-checkbox]').forEach((cb) => {
+      const id = cb.dataset.adoptCheckbox;
+      const checked = state.selected.has(id);
+      cb.checked = checked;
+      cb.closest('.adopt-item').classList.toggle('is-checked', checked);
+    });
+
+    // Aggregate files & license warnings
+    const fileSet = new Set();
+    const repoSet = new Set();
+    const selectedDetails = [];
+    state.selected.forEach((id) => {
+      const item = adoptionById.get(id);
+      if (!item) return;
+      selectedDetails.push(item);
+      repoSet.add(item.repoId);
+      item.paths.forEach((p) => fileSet.add(p));
+    });
+
+    const warnings = [];
+    if (repoSet.has('theatrejs')) warnings.push('Theatre.js Studio 为 AGPL-3.0-only（严禁打入云端包，仅限本地 dev）');
+    if (repoSet.has('vibemotion')) warnings.push('Vibe-Motion 无根目录 LICENSE（严禁拷贝原码，仅用自有 TS 重写算法）');
+    if (state.selected.has('manim-deep')) warnings.push('Manim 混编需 Python 3.12 独立虚拟环境与本机安装 MiKTeX + dvisvgm');
+    if (state.selected.has('remotion-deep')) warnings.push('Remotion WebGL 着色器需开启 ANGLE，云端无 GPU 应保 SVG 降级');
+
+    document.getElementById('basket-count').textContent = `已选 ${selectedDetails.length} 项方案`;
+    document.getElementById('basket-files-count').textContent = `涉及 ${fileSet.size} 个工程路径`;
+    document.getElementById('basket-warnings').textContent = warnings.length ? `⚠ 风险提醒: ${warnings[0]}${warnings.length > 1 ? ` 等 ${warnings.length} 项` : ''}` : '✓ 无额外授权/环境阻塞';
+
+    // Update Drawer content
+    document.getElementById('drawer-item-num').textContent = String(selectedDetails.length);
+
+    const warnBox = document.getElementById('drawer-license-warnings');
+    if (warnings.length) {
+      warnBox.innerHTML = `<div class="drawer-license-box"><strong>架构与合规提示：</strong><br>${warnings.map((w) => '• ' + w).join('<br>')}</div>`;
+    } else {
+      warnBox.innerHTML = '';
+    }
+
+    const listEl = document.getElementById('drawer-selected-list');
+    clearEl(listEl);
+    if (selectedDetails.length === 0) {
+      listEl.innerHTML = '<div style="font-size:13px;color:var(--ink-muted);padding:10px 0;">尚未勾选任何改造项，可点击上方预设或任意试验台右侧的勾选框。</div>';
+    } else {
+      selectedDetails.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'drawer-selected-row';
+        row.innerHTML = `
+          <div>
+            <span class="mono" style="font-size:11px;color:var(--accent-vermilion);font-weight:700;">[${item.repoName} · ${item.tier}]</span>
+            <span>${item.title}</span>
+          </div>
+          <button type="button" class="remove-btn" data-remove-id="${item.id}">移除</button>
+        `;
+        row.querySelector('.remove-btn').addEventListener('click', () => {
+          state.selected.delete(item.id);
+          state.activePreset = null;
+          updatePresetButtons();
+          syncBasketUI();
+        });
+        listEl.appendChild(row);
+      });
+    }
+
+    // Generate Implementation Brief / JSON
+    const briefArea = document.getElementById('brief-textarea');
+    if (state.exportFmt === 'json') {
+      briefArea.value = JSON.stringify({
+        studio: 'd:\\agent\\study-video-studio\\',
+        preset: state.activePreset || 'custom',
+        selectedCount: selectedDetails.length,
+        items: selectedDetails.map((d) => ({ id: d.id, repo: d.repoName, tier: d.tier, title: d.title, paths: d.paths })),
+        uniquePaths: Array.from(fileSet),
+        guardrails: warnings
+      }, null, 2);
+    } else {
+      const grouped = new Map();
+      selectedDetails.forEach((d) => {
+        if (!grouped.has(d.repoName)) grouped.set(d.repoName, []);
+        grouped.get(d.repoName).push(d);
+      });
+      const lines = [
+        '# Study Video Studio · 去 AI 化视觉与动效升级实施简报',
+        `- 工作区：\`d:\\agent\\study-video-studio\\\``,
+        `- 选中方案数：**${selectedDetails.length} 项**（涉及 **${fileSet.size}** 个目录/文件）`,
+        ''
+      ];
+      if (warnings.length) {
+        lines.push('## 合规与环境红线');
+        warnings.forEach((w) => lines.push(`- ${w}`));
+        lines.push('');
+      }
+      lines.push('## 已选任务清单');
+      if (selectedDetails.length === 0) {
+        lines.push('- （当前未选择任何条目）');
+      } else {
+        grouped.forEach((items, rName) => {
+          lines.push(`### ${rName}`);
+          items.forEach((it) => {
+            lines.push(`- **[${it.tier}]** ${it.title}`);
+            lines.push(`  - 目标路径：${it.paths.map((p) => '`' + p + '`').join('、')}`);
+          });
+        });
+      }
+      lines.push('');
+      lines.push('## 改造后验收命令');
+      lines.push('- `C:\\Users\\Mechrevo\\AppData\\Local\\Programs\\Python\\Python39\\python.exe scripts/render_contact_sheet.py --episode Math-Demo-E01`');
+      lines.push('- `C:\\Users\\Mechrevo\\AppData\\Local\\Programs\\Python\\Python39\\python.exe scripts/render_contact_sheet.py --episode Psych-Demo-E01`');
+      lines.push('- `C:\\Users\\Mechrevo\\AppData\\Local\\Programs\\Python\\Python39\\python.exe d:\\agent\\study-video-studio\\scripts\\build_cloud_bundle.py --all`');
+      briefArea.value = lines.join('\n');
+    }
+  }
+
+  function updatePresetButtons() {
+    document.querySelectorAll('#preset-strip .preset-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.preset === state.activePreset);
+    });
+  }
+
+  function applyFilters() {
+    document.querySelectorAll('.specimen-plate').forEach((plate) => {
+      const okTier = state.filterTier === 'all' || plate.dataset.tier === state.filterTier;
+      const packs = (plate.dataset.packs || '').split(',');
+      const okPack = state.filterPack === 'all' || packs.includes(state.filterPack);
+      plate.classList.toggle('is-filtered-out', !(okTier && okPack));
+    });
+    renderMatrix();
+  }
+
+  function copyBriefToClipboard(triggerBtn) {
+    syncBasketUI();
+    const text = document.getElementById('brief-textarea').value;
+    const origText = triggerBtn.textContent;
+    const onSuccess = () => {
+      triggerBtn.textContent = '已复制接入方案 ✓';
+      const fb = document.getElementById('copy-feedback');
+      if (fb) fb.textContent = '已复制到剪贴板，可直接粘贴发给 Agent';
+      setTimeout(() => {
+        triggerBtn.textContent = origText;
+        if (fb) fb.textContent = '可直接粘贴发给 Agent 执行改造';
+      }, 2200);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
+    } else {
+      fallbackCopy(text, onSuccess);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      cb();
+    } finally {
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* =========================================================================
+   * 6. WIRE EVENTS & SMART ANIMATION SCHEDULER
+   * ========================================================================= */
+  function bindEvents() {
+    // Preset buttons
+    document.querySelectorAll('#preset-strip .preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.preset;
+        state.activePreset = key;
+        state.selected = new Set(PRESETS[key] || []);
+        updatePresetButtons();
+        syncBasketUI();
+      });
+    });
+
+    // Clear basket
+    const clearFn = () => {
+      state.selected.clear();
+      state.activePreset = null;
+      updatePresetButtons();
+      syncBasketUI();
+    };
+    document.getElementById('clear-basket-btn').addEventListener('click', clearFn);
+    document.getElementById('drawer-clear-btn').addEventListener('click', clearFn);
+
+    // Filter chips
+    document.querySelectorAll('#tier-filters .chip-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.filterTier = b.dataset.tier;
+        document.querySelectorAll('#tier-filters .chip-btn').forEach((x) => x.classList.toggle('is-active', x === b));
+        applyFilters();
+      });
+    });
+    document.querySelectorAll('#pack-filters .chip-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.filterPack = b.dataset.pack;
+        document.querySelectorAll('#pack-filters .chip-btn').forEach((x) => x.classList.toggle('is-active', x === b));
+        applyFilters();
+      });
+    });
+
+    // Sortable booktabs headers
+    document.querySelectorAll('#repo-matrix-table th.sortable').forEach((th) => {
+      th.addEventListener('click', () => {
+        const key = th.dataset.sort;
+        if (state.sortKey === key) {
+          state.sortDir *= -1;
+        } else {
+          state.sortKey = key;
+          state.sortDir = 1;
+        }
+        document.querySelectorAll('#repo-matrix-table th.sortable').forEach((h) => h.classList.toggle('is-sorted', h === th));
+        renderMatrix();
+      });
+    });
+
+    // Adoption checkboxes
+    document.getElementById('plates-container').addEventListener('change', (e) => {
+      const cb = e.target.closest('[data-adopt-checkbox]');
+      if (!cb) return;
+      const id = cb.dataset.adoptCheckbox;
+      if (cb.checked) state.selected.add(id);
+      else state.selected.delete(id);
+      state.activePreset = null;
+      updatePresetButtons();
+      syncBasketUI();
+    });
+
+    // Drawer open / close
+    const backdrop = document.getElementById('drawer-backdrop');
+    const openDrawer = () => {
+      syncBasketUI();
+      backdrop.classList.add('is-open');
+      backdrop.setAttribute('aria-hidden', 'false');
+    };
+    const closeDrawer = () => {
+      backdrop.classList.remove('is-open');
+      backdrop.setAttribute('aria-hidden', 'true');
+    };
+    document.getElementById('open-drawer-btn').addEventListener('click', openDrawer);
+    document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeDrawer(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+
+    // Export format tabs
+    document.querySelectorAll('#export-format-group .t-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.exportFmt = b.dataset.exportFmt;
+        document.querySelectorAll('#export-format-group .t-btn').forEach((x) => x.classList.toggle('is-active', x === b));
+        syncBasketUI();
+      });
+    });
+
+    // Copy buttons
+    document.getElementById('quick-copy-btn').addEventListener('click', (e) => copyBriefToClipboard(e.currentTarget));
+    document.getElementById('drawer-copy-btn').addEventListener('click', (e) => copyBriefToClipboard(e.currentTarget));
+  }
+
+  function startAnimationScheduler() {
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const engId = entry.target.dataset.engineId;
+          const eng = stageEngines.get(engId);
+          if (eng) eng.visible = entry.isIntersecting;
+        });
+      }, { rootMargin: '120px 0px' });
+
+      stageEngines.forEach((eng) => {
+        if (eng.stageEl) {
+          eng.stageEl.dataset.engineId = eng.id;
+          io.observe(eng.stageEl);
+        }
+      });
+    }
+
+    let lastTs = performance.now();
+    function tick(now) {
+      const dtSec = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+      lastTs = now;
+      stageEngines.forEach((eng) => {
+        if (eng.playing && eng.visible) {
+          const speed = eng.slowMo ? 0.25 : 1.0;
+          eng.u = (eng.u + (dtSec * speed) / eng.durationSec) % 1;
+          syncEngineFrame(eng);
+        }
+      });
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* =========================================================================
+   * 7. BOOTSTRAP
+   * ========================================================================= */
+  renderMatrix();
+  renderPlatesDOM();
+  initBeforeAfterStage();
+  initRemotionPlate();
+  initGsapPlate();
+  initHyperframesPlate();
+  initManimPlate();
+  initVibeMotionPlate();
+  initMotionCanvasPlate();
+  initMagicUiPlate();
+  initTheatrePlate();
+  bindEvents();
+  syncBasketUI();
+  startAnimationScheduler();
+})();
+</script>
+</body>
+</html>

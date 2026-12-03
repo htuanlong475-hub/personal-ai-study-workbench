@@ -1,0 +1,243 @@
+{
+  "packId": "V11_BIO_CHROMATIN_ATOMS_v01",
+  "granularity": "atomic-noun-assets",
+  "assets": [
+    {
+      "assetId": "BIO-NUCLEOSOME-001",
+      "slug": "nucleosome",
+      "component": "Nucleosome",
+      "states": [
+        {
+          "id": "nuc-idle",
+          "props": {
+            "state": "idle",
+            "progress": 0,
+            "chargeState": "positive",
+            "showTail": true
+          },
+          "meaning": "单个带正电(+)的稳定核小体原子组件。",
+          "assert": [
+            "若 DNA 未分正背面缠绕核心，缺少立体层级"
+          ]
+        },
+        {
+          "id": "nuc-neutral-unwrap",
+          "props": {
+            "state": "unwinding",
+            "progress": 1,
+            "chargeState": "neutral",
+            "showTail": true
+          },
+          "meaning": "电荷中和且 DNA 进出臂略微松弛展开的单个核小体。",
+          "assert": [
+            "若正电荷符号未消失，与中和态冲突"
+          ]
+        }
+      ]
+    },
+    {
+      "assetId": "BIO-HISTONE-TAIL-001",
+      "slug": "histone-tail",
+      "component": "HistoneTail",
+      "states": [
+        {
+          "id": "tail-idle",
+          "props": {
+            "state": "idle",
+            "progress": 0,
+            "siteCount": 4,
+            "bend": 0.3
+          },
+          "meaning": "单条带 4 个空白修饰位点桩的组蛋白 N 端尾部。",
+          "assert": [
+            "若缺少位点挂载桩，无法对接 ModificationTag"
+          ]
+        },
+        {
+          "id": "tail-highlighted",
+          "props": {
+            "state": "highlighted",
+            "progress": 1,
+            "siteCount": 4,
+            "bend": 0.3
+          },
+          "meaning": "高亮聚焦态 N 端尾部。",
+          "assert": [
+            "若未切换色相与外发光，缩到 25% 与 idle 难区分"
+          ]
+        }
+      ]
+    },
+    {
+      "assetId": "BIO-MOD-TAG-001",
+      "slug": "modification-tag",
+      "component": "ModificationTag",
+      "states": [
+        {
+          "id": "tag-ac",
+          "props": {
+            "state": "idle",
+            "kind": "Ac",
+            "polarity": "neutral"
+          },
+          "meaning": "单个青绿乙酰基（Ac）圆角矩形化学标记。",
+          "assert": [
+            "若缺少底部共价键连接柄，会像独立漂浮贴纸"
+          ]
+        },
+        {
+          "id": "tag-me-active",
+          "props": {
+            "state": "idle",
+            "kind": "Me",
+            "polarity": "active"
+          },
+          "meaning": "单个转录激活极性甲基（如 H3K4me，青绿菱形）。",
+          "assert": [
+            "若激活与抑制极性同色，无法传达位点差异"
+          ]
+        },
+        {
+          "id": "tag-me-repress",
+          "props": {
+            "state": "idle",
+            "kind": "Me",
+            "polarity": "repress"
+          },
+          "meaning": "单个转录抑制极性甲基（如 H3K9me，红菱形）。",
+          "assert": [
+            "若未用 Bauhaus Red 警示，抑制语义不清"
+          ]
+        },
+        {
+          "id": "tag-p",
+          "props": {
+            "state": "idle",
+            "kind": "P",
+            "polarity": "neutral"
+          },
+          "meaning": "单个黄色磷酸化（P）圆形标记。",
+          "assert": [
+            "与 Ac/Me 形状需明显区分"
+          ]
+        },
+        {
+          "id": "tag-ub",
+          "props": {
+            "state": "idle",
+            "kind": "Ub",
+            "polarity": "neutral"
+          },
+          "meaning": "单个红色泛素化（Ub）六边形标记。",
+          "assert": [
+            "与 P/Me 形状需明显区分"
+          ]
+        }
+      ]
+    },
+    {
+      "assetId": "BIO-REG-PROTEIN-001",
+      "slug": "regulatory-protein",
+      "component": "RegulatoryProtein",
+      "states": [
+        {
+          "id": "prot-writer",
+          "props": {
+            "state": "idle",
+            "role": "writer"
+          },
+          "meaning": "单个写入酶模块（如 HAT / GCN5，青绿带催化口袋）。",
+          "assert": [
+            "若无结合口袋缺口，缺少酶识别特征"
+          ]
+        },
+        {
+          "id": "prot-eraser",
+          "props": {
+            "state": "idle",
+            "role": "eraser"
+          },
+          "meaning": "单个擦除酶模块（如 HDAC / RPD3，红带催化口袋）。",
+          "assert": [
+            "需与 writer 色相截然相反"
+          ]
+        },
+        {
+          "id": "prot-activator",
+          "props": {
+            "state": "idle",
+            "role": "activator"
+          },
+          "meaning": "单个激活转录因子（如 GCN4，黄）。",
+          "assert": [
+            "需保留 DNA 结合凹槽"
+          ]
+        },
+        {
+          "id": "prot-repressor",
+          "props": {
+            "state": "idle",
+            "role": "repressor"
+          },
+          "meaning": "单个抑制转录因子（如 UME6，紫）。",
+          "assert": [
+            "需与 activator 色相区分"
+          ]
+        },
+        {
+          "id": "prot-reader",
+          "props": {
+            "state": "unwinding",
+            "progress": 1,
+            "role": "reader"
+          },
+          "meaning": "单个效应读取蛋白（白底青绿顶条，底部读取凹槽张开）。",
+          "assert": [
+            "unwinding 时凹槽需可见张开"
+          ]
+        }
+      ]
+    },
+    {
+      "assetId": "BIO-DNA-SEGMENT-001",
+      "slug": "dna-segment",
+      "component": "DnaSegment",
+      "states": [
+        {
+          "id": "seg-uas",
+          "props": {
+            "state": "idle",
+            "siteKind": "UAS"
+          },
+          "meaning": "单段嵌入青绿 UAS 上游激活序列的线性 DNA。",
+          "assert": [
+            "UAS 必须嵌在双链中，不可漂浮"
+          ]
+        },
+        {
+          "id": "seg-urs1",
+          "props": {
+            "state": "idle",
+            "siteKind": "URS1"
+          },
+          "meaning": "单段嵌入红色 URS1 上游抑制序列的线性 DNA。",
+          "assert": [
+            "URS1 须用红色区分抑制位点"
+          ]
+        },
+        {
+          "id": "seg-separating",
+          "props": {
+            "state": "separating",
+            "progress": 1,
+            "siteKind": "none"
+          },
+          "meaning": "单段线性 DNA 双链上下平移分离态。",
+          "assert": [
+            "双链位移必须 >= 画布短边 5%"
+          ]
+        }
+      ]
+    }
+  ]
+}

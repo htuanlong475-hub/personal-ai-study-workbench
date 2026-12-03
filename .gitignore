@@ -1,0 +1,53 @@
+# 个人隐私、密钥与超大运行产物（严禁提交）
+.env
+.env.*
+data.json
+*cookies*
+*secret*
+*token*
+*.key
+
+# Node / Python / Remotion 运行时缓存
+node_modules/
+__pycache__/
+*.pyc
+.remotion/
+out/
+.contact_tmp/
+v11_gsv_tmp/
+*.log
+*.tmp
+
+# 音视频大文件与本地渲染产物
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.wav
+*.m4a
+*.mp3
+workspace/Ch*/
+engine/public/audio/*.wav
+
+# Obsidian 本地运行态与第三方插件捆绑包
+study-vault/.workbench/
+study-vault/.obsidian/workspace.json
+study-vault/.obsidian/plugins/dataview/
+study-vault/.obsidian/plugins/homepage/
+study-vault/.obsidian/plugins/obsidian-excalidraw-plugin/
+study-vault/.obsidian/plugins/recent-files-obsidian/
+study-vault/Docs/draft/
+
+# 第三方上游克隆仓库与大媒体下载（需本机按需拉取）
+study-video-studio/workspace/upstream_showcases/hyperframes-launches/
+study-video-studio/workspace/upstream_showcases/vibe-motion-skills/
+study-video-studio/workspace/upstream_showcases/vibe-motion-generated/
+study-video-studio/workspace/upstream_showcases/manim-official-clips/
+study-video-studio/workspace/upstream_showcases/magicui-official-clips/
+study-video-studio/workspace/upstream_showcases/real-gsap/node_modules/
+
+# OS 垃圾文件
+.DS_Store
+Thumbs.db
+desktop.ini
+*.bak

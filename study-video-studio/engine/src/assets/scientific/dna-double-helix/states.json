@@ -1,0 +1,123 @@
+{
+  "assetId": "BIO-DNA-HELIX-001",
+  "slug": "dna-double-helix",
+  "name": "DNA Double Helix",
+  "nameCn": "DNA 双螺旋结构",
+  "scientificConstraints": [
+    "右手双螺旋且两条糖-磷酸骨架反向平行（5'→3' 与 3'→5'），端点必须区分 5' 与 3' 标记",
+    "两条骨架保持非对称相位差（140°/220°），呈现宽大沟与窄小沟交替结构",
+    "碱基对垂直于螺旋轴连接双链；unwinding 时从解旋起点逐步断开氢键并随单链展开；separating 时双链携各自半碱基与端点整体平移分离，不崩成 V 字或断裂"
+  ],
+  "states": [
+    {
+      "id": "idle",
+      "props": {
+        "width": 1920,
+        "height": 1080,
+        "state": "idle",
+        "progress": 0,
+        "draw": 1,
+        "spin": 0,
+        "opacity": 1,
+        "turns": 2.5,
+        "pairsPerTurn": 10,
+        "showTermini": true,
+        "highlightTarget": "all"
+      },
+      "meaning": "稳定态 B-DNA 右手双螺旋结构，双链通过互补碱基对氢键完整配对，清晰呈现大沟、小沟与反向平行 5'/3' 末端。",
+      "assert": [
+        "若两条骨架间距过窄或相位做成 180° 完全对称，大沟与小沟差异会消失，缩到 25% 像单条麻花绳",
+        "若深度翻转点未切段，画面中会出现横穿螺旋主体的斜向直线弦",
+        "若 5'/3' 端点半径小于主线宽 ×0.8 或与骨架同色，两端方向性在缩略图中会完全不可见"
+      ]
+    },
+    {
+      "id": "highlighted",
+      "props": {
+        "width": 1920,
+        "height": 1080,
+        "state": "highlighted",
+        "progress": 1,
+        "draw": 1,
+        "spin": 0,
+        "opacity": 1,
+        "turns": 2.5,
+        "pairsPerTurn": 10,
+        "showTermini": true,
+        "highlightTarget": "backbone"
+      },
+      "meaning": "教学聚焦态，强调 DNA 糖-磷酸骨架（或指定目标结构），用于在镜头中将观众视线锁定到关键功能区域。",
+      "assert": [
+        "若高亮未切换色相（仍保持主色蓝）或仅微调亮度，与 idle 并排缩到 25% 时几乎无法分辨",
+        "若高亮描边未达到主线宽 ×1.5 且外轮廓发光未达到 ×2（opacity 0.4–0.6），在 1920×1080 远景中强度不足",
+        "若错误使用 CSS filter: blur 实现发光，会违反硬性渲染约束并导致 Remotion 帧间渲染不一致"
+      ]
+    },
+    {
+      "id": "rotating",
+      "props": {
+        "width": 1920,
+        "height": 1080,
+        "state": "rotating",
+        "progress": 0.5,
+        "draw": 1,
+        "spin": 0.25,
+        "opacity": 1,
+        "turns": 2.5,
+        "pairsPerTurn": 10,
+        "showTermini": true,
+        "highlightTarget": "all"
+      },
+      "meaning": "绕螺旋中心轴旋转的空间观察态，用于展示双螺旋的三维立体缠绕关系以及大沟/小沟随视角变化的交替露出。",
+      "assert": [
+        "若旋转未同步更新每段骨架的 z 深度排序，正面与背面骨架会在交叉处发生错误的层级穿透",
+        "若碱基对横档未跟随旋转后的前后骨架投影端点更新，横档会脱离骨架悬空或长度畸变",
+        "若 spin=0.25 静态帧与 idle 的波峰/交点相位看不出位移，缩到 25% 无法识别旋转形态"
+      ]
+    },
+    {
+      "id": "unwinding",
+      "props": {
+        "width": 1920,
+        "height": 1080,
+        "state": "unwinding",
+        "progress": 0.65,
+        "draw": 1,
+        "spin": 0,
+        "opacity": 1,
+        "turns": 2.5,
+        "pairsPerTurn": 10,
+        "showTermini": true,
+        "highlightTarget": "all"
+      },
+      "meaning": "DNA 复制起始与解旋叉展开态，未解旋区保持双螺旋，已解旋区氢键从解旋叉节点处逐步断开，双链向两侧展开暴露单链碱基。",
+      "assert": [
+        "若解旋区碱基对直接消失而不是从氢键中点断开并附着在各自骨架内侧，会丢失互补配对的科学关系",
+        "若展开端张开位移小于画布短边 ×5%，Y 形复制叉在 25% 缩放下会糊成一团",
+        "若解旋起点缺少特征节点或未解旋段发生断裂，会让观众误以为 DNA 链本身被切断"
+      ]
+    },
+    {
+      "id": "separating",
+      "props": {
+        "width": 1920,
+        "height": 1080,
+        "state": "separating",
+        "progress": 1,
+        "draw": 1,
+        "spin": 0,
+        "opacity": 1,
+        "turns": 2.5,
+        "pairsPerTurn": 10,
+        "showTermini": true,
+        "highlightTarget": "all"
+      },
+      "meaning": "双链完全解离态，两条完整的单链 DNA 携带各自的半碱基与 5'/3' 末端向两侧平移分开，为半保留复制模板展示做准备。",
+      "assert": [
+        "若分离后两条单链崩成 V 字或断成多截而非完整单链的整体平移，说明碱基与端点连接坐标未同步偏移",
+        "若双链间可见分离位移小于画布短边 ×5%（54 px），两条单链仍会粘连成一条",
+        "若分离态仍保留横跨中缝的完整碱基横档，会违背氢键已全部断开的科学事实"
+      ]
+    }
+  ]
+}

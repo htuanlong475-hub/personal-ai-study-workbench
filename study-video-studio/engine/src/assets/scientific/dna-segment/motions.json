@@ -1,0 +1,63 @@
+{
+  "packId": "V11_BIO_CHROMATIN_ATOMS_v01",
+  "bpm": 120,
+  "fps": 30,
+  "motions": [
+    {
+      "id": "nuc-unwrap",
+      "asset": "nucleosome",
+      "state": "unwinding",
+      "from": {
+        "progress": 0
+      },
+      "to": {
+        "progress": 1
+      },
+      "beats": 2,
+      "easing": "easeInOutQuad",
+      "expect": "单个核小体两端 DNA 臂平滑松弛张开。"
+    },
+    {
+      "id": "tail-bend",
+      "asset": "histone-tail",
+      "state": "unwinding",
+      "from": {
+        "progress": 0
+      },
+      "to": {
+        "progress": 1
+      },
+      "beats": 2,
+      "easing": "easeInOutQuad",
+      "expect": "单条 N 端尾部柔性弯曲，4 个位点桩同步随曲线移动。"
+    },
+    {
+      "id": "reader-open",
+      "asset": "regulatory-protein",
+      "state": "unwinding",
+      "from": {
+        "progress": 0
+      },
+      "to": {
+        "progress": 1
+      },
+      "beats": 2,
+      "easing": "easeOutQuad",
+      "expect": "效应蛋白底部识别凹槽平滑张开进入待读取态。"
+    },
+    {
+      "id": "segment-separate",
+      "asset": "dna-segment",
+      "state": "separating",
+      "from": {
+        "progress": 0
+      },
+      "to": {
+        "progress": 1
+      },
+      "beats": 2,
+      "easing": "easeInOutQuad",
+      "expect": "单段线性 DNA 双链上下平移分开。"
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "episodeId": "Ch01-E03",
+  "title": "慢工匠与快军师：双系统状态空间模型",
+  "complexity": "L2",
+  "fps": 30,
+  "bpm": 120,
+  "timingMode": "local-gsv-ruanmei",
+  "hasAudioTrack": true,
+  "voicePreset": "ruanmei",
+  "totalBeats": 103,
+  "totalSec": 51.5,
+  "totalFrames": 1545,
+  "shots": [
+    {
+      "shotId": "S01",
+      "beats": 11,
+      "holdBeats": 1,
+      "subtitleText": "状态空间模型（简称 SSM）认为，动作背后藏着一慢一快两条内部记忆线。",
+      "ttsText": "状态空间模型认为，动作背后藏着一慢一快两条内部记忆线。",
+      "emphasisWords": [
+        "一慢一快",
+        "内部记忆线"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "一慢一快",
+          "atRatio": 0.548
+        },
+        {
+          "id": "c2",
+          "atWord": "内部记忆线",
+          "atRatio": 0.784
+        }
+      ]
+    },
+    {
+      "shotId": "S02",
+      "beats": 13,
+      "holdBeats": 1,
+      "subtitleText": "慢系统像老工匠，每次遇到误差只微调一点点，但记得极牢不容易忘。",
+      "ttsText": "慢系统像老工匠，每次遇到误差只微调一点点，但记得极牢不容易忘。",
+      "emphasisWords": [
+        "慢系统",
+        "记得极牢"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "慢系统",
+          "atRatio": 0.02
+        },
+        {
+          "id": "c2",
+          "atWord": "记得极牢",
+          "atRatio": 0.659
+        }
+      ]
+    },
+    {
+      "shotId": "S03",
+      "beats": 14,
+      "holdBeats": 1,
+      "subtitleText": "快系统像快军师，反应极快大幅调整，可一旦撤回或停练就衰减得很快。",
+      "ttsText": "快系统像快军师，反应极快大幅调整，可一旦撤回或停练就衰减得很快。",
+      "emphasisWords": [
+        "快系统",
+        "衰减得很快"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "快系统",
+          "atRatio": 0.02
+        },
+        {
+          "id": "c2",
+          "atWord": "衰减得很快",
+          "atRatio": 0.792
+        }
+      ]
+    },
+    {
+      "shotId": "S04",
+      "beats": 11,
+      "holdBeats": 1,
+      "subtitleText": "不管慢线还是快线，每一题的更新都只靠同一条极简递推规律。",
+      "ttsText": "不管慢线还是快线，每一题的更新都只靠同一条极简递推规律。",
+      "emphasisWords": [
+        "递推规律"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "递推规律",
+          "atRatio": 0.83
+        }
+      ]
+    },
+    {
+      "shotId": "S05",
+      "beats": 12,
+      "holdBeats": 1,
+      "subtitleText": "第一颗旋钮叫保留率，决定了上一题的记忆能有多少比例留到下一题。",
+      "ttsText": "第一颗旋钮叫保留率，决定了上一题的记忆能有多少比例留到下一题。",
+      "emphasisWords": [
+        "保留率",
+        "留到下一题"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "保留率",
+          "atRatio": 0.181
+        },
+        {
+          "id": "c2",
+          "atWord": "留到下一题",
+          "atRatio": 0.752
+        }
+      ]
+    },
+    {
+      "shotId": "S06",
+      "beats": 12,
+      "holdBeats": 1,
+      "subtitleText": "第二颗旋钮叫学习率，决定了同样偏了十度时下一题掰回来的幅度。",
+      "ttsText": "第二颗旋钮叫学习率，决定了同样偏了十度时下一题掰回来的幅度。",
+      "emphasisWords": [
+        "学习率",
+        "掰回来的幅度"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "学习率",
+          "atRatio": 0.201
+        },
+        {
+          "id": "c2",
+          "atWord": "掰回来的幅度",
+          "atRatio": 0.718
+        }
+      ]
+    },
+    {
+      "shotId": "S07",
+      "beats": 14,
+      "holdBeats": 1,
+      "subtitleText": "有光标时模型把两条线相加输出，到了无反馈探针则简化为只输出慢系统。",
+      "ttsText": "有光标时模型把两条线相加输出，到了无反馈探针则简化为只输出慢系统。",
+      "emphasisWords": [
+        "相加输出",
+        "只输出慢系统"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "相加输出",
+          "atRatio": 0.313
+        },
+        {
+          "id": "c2",
+          "atWord": "只输出慢系统",
+          "atRatio": 0.778
+        }
+      ]
+    },
+    {
+      "shotId": "S08",
+      "beats": 16,
+      "holdBeats": 2,
+      "subtitleText": "记住这只是模型的工作假设，旋钮大小刻画节奏而非成绩好坏，更不等于脑电。",
+      "ttsText": "记住这只是模型的工作假设，旋钮大小刻画节奏而非成绩好坏，更不等于脑电。",
+      "emphasisWords": [
+        "工作假设",
+        "而非成绩好坏"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "工作假设",
+          "atRatio": 0.218
+        },
+        {
+          "id": "c2",
+          "atWord": "而非成绩好坏",
+          "atRatio": 0.56
+        }
+      ]
+    }
+  ]
+}

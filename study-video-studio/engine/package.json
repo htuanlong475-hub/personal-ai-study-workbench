@@ -1,0 +1,26 @@
+{
+  "name": "study-video-studio-engine",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "prestudio": "python3 scripts/gen_root.py || py scripts/gen_root.py",
+    "studio": "remotion studio src/index.ts",
+    "gen:root": "python3 scripts/gen_root.py || py scripts/gen_root.py",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/noise": "4.0.548",
+    "@remotion/paths": "4.0.548",
+    "gsap": "^3.15.1",
+    "katex": "^0.16.11",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.220"
+  },
+  "devDependencies": {
+    "@remotion/cli": "^4.0.220",
+    "@types/katex": "^0.16.7",
+    "@types/react": "^18.3.12",
+    "typescript": "^5.6.3"
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "episodeId": "L03",
+  "title": "真假影与分层导PS（真实倒影 · 阴影捕获 · 多通道分层导出 PS）",
+  "bpm": 60,
+  "totalSec": 288.5,
+  "shots": [
+    {
+      "shotId": "ch01_c01",
+      "beats": 8.16,
+      "holdBeats": 0,
+      "subtitleText": "合成里最假的一种效果，是人物像贴纸一样浮在背景上：脚下没有影子，水面没有倒影。"
+    },
+    {
+      "shotId": "ch01_c02",
+      "beats": 5.04,
+      "holdBeats": 0,
+      "subtitleText": "原因只有一个——你看到的那个背景，从来没被这个人物影响过。"
+    },
+    {
+      "shotId": "ch01_c03",
+      "beats": 9.72,
+      "holdBeats": 0,
+      "subtitleText": "真实世界里人和环境是互相作用的：人挡住光，地面才有影子；人反射光，水面才有倒影。"
+    },
+    {
+      "shotId": "ch01_c04",
+      "beats": 6.62,
+      "holdBeats": 0,
+      "subtitleText": "而一张平面贴图的纸片人，默认什么都不影响，它只是被印在了画面上。"
+    },
+    {
+      "shotId": "ch01_c05",
+      "beats": 5.8,
+      "holdBeats": 0,
+      "subtitleText": "更麻烦的是它还会挡住后面的景物，看着像一张贴在镜头前的海报。"
+    },
+    {
+      "shotId": "ch01_c06",
+      "beats": 7.78,
+      "holdBeats": 0,
+      "subtitleText": "要么它完整出现，把场景挡掉一块；要么你手动抠掉它，影子和倒影也跟着没了。"
+    },
+    {
+      "shotId": "ch01_c07",
+      "beats": 5.56,
+      "holdBeats": 0,
+      "subtitleText": "这就是所有假抠图的通病：人和环境之间没有任何物理联系。"
+    },
+    {
+      "shotId": "ch01_c08",
+      "beats": 7.94,
+      "holdBeats": 0,
+      "subtitleText": "Blender 里解决这件事只要两步：让它该被看见的地方被看见，该被忽略的地方被忽略。"
+    },
+    {
+      "shotId": "ch01_c09",
+      "beats": 7.9,
+      "holdBeats": 0,
+      "subtitleText": "具体说，就是关掉它对摄像机射线的可见性，但保留它对漫射、光泽和阴影的可见性。"
+    },
+    {
+      "shotId": "ch01_c10",
+      "beats": 6.12,
+      "holdBeats": 0,
+      "subtitleText": "这样渲出来的画面里没有纸片人本体，可地面照样收到它的影子和倒影。"
+    },
+    {
+      "shotId": "ch01_c11",
+      "beats": 7.6,
+      "holdBeats": 0,
+      "subtitleText": "听起来像作弊，其实这正是真实拍摄的物理：摄影机看不见的东西，光看得见。"
+    },
+    {
+      "shotId": "ch01_c12",
+      "beats": 6.94,
+      "holdBeats": 0,
+      "subtitleText": "先看效果：左边是默认渲染，右边是关掉摄像机射线之后的同一个机位。"
+    },
+    {
+      "shotId": "ch02_gap",
+      "beats": 2.22,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "ch02_c13",
+      "beats": 4.28,
+      "holdBeats": 0,
+      "subtitleText": "选中你的 Coser 替身，打开右侧的物体属性。"
+    },
+    {
+      "shotId": "ch02_c14",
+      "beats": 4.08,
+      "holdBeats": 0,
+      "subtitleText": "往下找到可见性，展开里面的射线可见性。"
+    },
+    {
+      "shotId": "ch02_c15",
+      "beats": 5.34,
+      "holdBeats": 0,
+      "subtitleText": "这里有四个勾：摄像机、漫射、光泽、阴影。"
+    },
+    {
+      "shotId": "ch02_c16",
+      "beats": 5.96,
+      "holdBeats": 0,
+      "subtitleText": "四个名字对应四种射线，你可以把它们理解成四条不同的光路。"
+    },
+    {
+      "shotId": "ch02_c17",
+      "beats": 6.86,
+      "holdBeats": 0,
+      "subtitleText": "摄像机射线决定它会不会出现在画面里；漫射决定它会不会照亮别的物体。"
+    },
+    {
+      "shotId": "ch02_c18",
+      "beats": 7,
+      "holdBeats": 0,
+      "subtitleText": "光泽决定它会不会出现在反射里；阴影决定它会不会挡住光、投出影子。"
+    },
+    {
+      "shotId": "ch02_c19",
+      "beats": 3.72,
+      "holdBeats": 0,
+      "subtitleText": "取消勾选摄像机，其余三个全部保留。"
+    },
+    {
+      "shotId": "ch02_c20",
+      "beats": 6.78,
+      "holdBeats": 0,
+      "subtitleText": "这一步的意思是：允许光照和阴影撞到它，但不允许摄像机拍到它。"
+    },
+    {
+      "shotId": "ch02_c21",
+      "beats": 5.64,
+      "holdBeats": 0,
+      "subtitleText": "渲一次，纸片人消失了，可地面上多了一道影子和一片倒影。"
+    },
+    {
+      "shotId": "ch02_c22",
+      "beats": 5.84,
+      "holdBeats": 0,
+      "subtitleText": "如果连影子也没有，回头检查一下阴影那一项是不是被一起取消了。"
+    },
+    {
+      "shotId": "ch02_c23",
+      "beats": 5.06,
+      "holdBeats": 0,
+      "subtitleText": "想让它重新出现，把摄像机勾回来就行，其余不用动。"
+    },
+    {
+      "shotId": "ch02_c24",
+      "beats": 6.24,
+      "holdBeats": 0,
+      "subtitleText": "这是整个 Cos 合成里最划算的一个开关，一行勾选就把浮空感解决掉。"
+    },
+    {
+      "shotId": "ch03_gap",
+      "beats": 2.2,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "ch03_c25",
+      "beats": 4.92,
+      "holdBeats": 0,
+      "subtitleText": "接下来把影子和人物彻底分开，方便进 PS 单独调整。"
+    },
+    {
+      "shotId": "ch03_c26",
+      "beats": 4.2,
+      "holdBeats": 0,
+      "subtitleText": "选中地面，在物体属性里勾上阴影捕捉。"
+    },
+    {
+      "shotId": "ch03_c27",
+      "beats": 7.62,
+      "holdBeats": 0,
+      "subtitleText": "勾上之后地面本身不参与渲染，只输出落在它上面的阴影，其余部分变成透明。"
+    },
+    {
+      "shotId": "ch03_c28",
+      "beats": 4.9,
+      "holdBeats": 0,
+      "subtitleText": "这就是所谓的阴影捕捉：只留影子，不留地面。"
+    },
+    {
+      "shotId": "ch03_c29",
+      "beats": 7.42,
+      "holdBeats": 0,
+      "subtitleText": "它特别适合做后期合成的阴影层，因为你可以随时改阴影的浓度和颜色，不影响背景。"
+    },
+    {
+      "shotId": "ch03_c30",
+      "beats": 4.98,
+      "holdBeats": 0,
+      "subtitleText": "然后去渲染属性，找到最下面的胶片，勾选透明。"
+    },
+    {
+      "shotId": "ch03_c31",
+      "beats": 6.66,
+      "holdBeats": 0,
+      "subtitleText": "这样背景不再是黑或者灰，而是真正的 Alpha 通道，可以直接叠在任何背景上。"
+    },
+    {
+      "shotId": "ch03_c32",
+      "beats": 6.98,
+      "holdBeats": 0,
+      "subtitleText": "输出设置里把格式改成 PNG，颜色模式选 RGBA，色深选十六位。"
+    },
+    {
+      "shotId": "ch03_c33",
+      "beats": 6.5,
+      "holdBeats": 0,
+      "subtitleText": "十六位很关键，它让暗部的阴影保留足够过渡，一压不会断层。"
+    },
+    {
+      "shotId": "ch03_c34",
+      "beats": 6.24,
+      "holdBeats": 0,
+      "subtitleText": "八位在暗部只有两百多个色阶，稍微一拉曲线就出现一圈一圈的色带。"
+    },
+    {
+      "shotId": "ch03_c35",
+      "beats": 6.64,
+      "holdBeats": 0,
+      "subtitleText": "分别渲背景层和前景层，你就得到两张可以直接拖进 PS 的透明图。"
+    },
+    {
+      "shotId": "ch04_gap",
+      "beats": 2.24,
+      "holdBeats": 0,
+      "subtitleText": ""
+    },
+    {
+      "shotId": "ch04_c36",
+      "beats": 3.42,
+      "holdBeats": 0,
+      "subtitleText": "最后一样东西决定空气感：雾。"
+    },
+    {
+      "shotId": "ch04_c37",
+      "beats": 3.84,
+      "holdBeats": 0,
+      "subtitleText": "打开视图层属性，在通道里勾选雾场。"
+    },
+    {
+      "shotId": "ch04_c38",
+      "beats": 5.66,
+      "holdBeats": 0,
+      "subtitleText": "雾场会按距离输出一张灰度图，近的地方亮、远的地方暗。"
+    },
+    {
+      "shotId": "ch04_c39",
+      "beats": 6.92,
+      "holdBeats": 0,
+      "subtitleText": "它本质上是深度，但比深度图好用的地方在于它已经按你的雾参数做了衰减。"
+    },
+    {
+      "shotId": "ch04_c40",
+      "beats": 6.12,
+      "holdBeats": 0,
+      "subtitleText": "这张图在 PS 里就是一张完美的深度遮罩，用来叠大气雾和景深。"
+    },
+    {
+      "shotId": "ch04_c41",
+      "beats": 7.26,
+      "holdBeats": 0,
+      "subtitleText": "合成器里也可以把它接进雾辉光，先在 Blender 里看到效果，再决定要不要进 PS。"
+    },
+    {
+      "shotId": "ch04_c42",
+      "beats": 5.86,
+      "holdBeats": 0,
+      "subtitleText": "最终交付是四层：背景、前景、阴影、雾场。"
+    },
+    {
+      "shotId": "ch04_c43",
+      "beats": 7.82,
+      "holdBeats": 0,
+      "subtitleText": "在 PS 里按顺序叠起来，调一下雾的透明度和颜色，画面立刻有了空间纵深。"
+    },
+    {
+      "shotId": "ch04_c44",
+      "beats": 6.36,
+      "holdBeats": 0,
+      "subtitleText": "这套流程的好处是每一层都能单独返工，改背景不会把人物重渲一遍。"
+    },
+    {
+      "shotId": "ch04_c45",
+      "beats": 7.3,
+      "holdBeats": 0,
+      "subtitleText": "三节课到这里就闭环了：搭台、打光、分层。剩下的就是你自己的审美。"
+    }
+  ]
+}

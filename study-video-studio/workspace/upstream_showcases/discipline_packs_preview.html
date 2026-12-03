@@ -1,0 +1,4070 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三科专属视觉组件库 · Math / Psych / Bio 实景检阅</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      /* Swiss Archival Gallery Shell (aligned with core_components_preview.html) */
+      --shell-bg: #F6F4EF;
+      --shell-surface: #FCFBF8;
+      --shell-surface-alt: #EFECE4;
+      --shell-hairline: #DFDBD2;
+      --shell-hairline-strong: #C9C3B8;
+      --shell-ink: #171614;
+      --shell-muted: #5E5A53;
+      --shell-subtle: #625E56;
+      --keep-bg: #EAF3EE;
+      --keep-ink: #1F5B42;
+      --keep-border: #B8D6C6;
+      --drop-bg: #F7ECE9;
+      --drop-ink: #9A3B2D;
+      --drop-border: #E0BEB7;
+
+      --font-serif: "Georgia", "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+      --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Authentic Discipline Stage Tokens */
+    .stage-math {
+      --st-bg: #0B0E14;
+      --st-surface: #121824;
+      --st-ink: #F2EFE9;
+      --st-muted: #9AA5B8;
+      --st-cyan: #38BDF8;
+      --st-amber: #F59E0B;
+      --st-emerald: #34D399;
+      --st-coral: #FB7185;
+      --st-hairline: rgba(242, 239, 233, 0.14);
+      --st-hairline-strong: rgba(242, 239, 233, 0.28);
+      background: #0B0E14;
+      color: #F2EFE9;
+      border-color: rgba(242, 239, 233, 0.16);
+    }
+
+    .stage-psych {
+      --st-bg: #FAF9F6;
+      --st-surface: #FFFFFF;
+      --st-ink: #1C2430;
+      --st-muted: #586170;
+      --st-navy: #1E3A5F;
+      --st-terracotta: #B85042;
+      --st-sage: #4A7C59;
+      --st-amber: #B06A12;
+      --st-hairline: rgba(28, 36, 48, 0.12);
+      --st-hairline-strong: rgba(28, 36, 48, 0.26);
+      background: #FAF9F6;
+      color: #1C2430;
+      border-color: rgba(28, 36, 48, 0.14);
+    }
+
+    .stage-bio {
+      --st-bg: #F1E9DA;
+      --st-surface: #FAF5EB;
+      --st-ink: #141311;
+      --st-muted: #4D473E;
+      --st-cobalt: #1E4FA3;
+      --st-vermilion: #B8381E;
+      --st-vermilion-fill: #C84628;
+      --st-ochre: #9A3F0D;
+      --st-ochre-fill: #B04B12;
+      --st-forest: #1F5D40;
+      --st-hairline: rgba(20, 19, 17, 0.16);
+      --st-hairline-strong: rgba(20, 19, 17, 0.36);
+      background: #F1E9DA;
+      color: #141311;
+      border-color: rgba(20, 19, 17, 0.20);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--shell-bg);
+      color: var(--shell-ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--shell-bg);
+      color: var(--shell-ink);
+      line-height: 1.55;
+      padding-bottom: 84px;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* Sticky Editorial Masthead */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(246, 244, 239, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--shell-hairline);
+    }
+
+    .masthead-inner {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 14px 28px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .masthead-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--shell-subtle);
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--shell-ink);
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--shell-muted);
+    }
+
+    /* 3-Tab Discipline Pack Switcher */
+    .pack-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+      background: var(--shell-surface-alt);
+      border: 1px solid var(--shell-hairline);
+      border-radius: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pack-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--shell-muted);
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .pack-tab-btn:hover {
+      color: var(--shell-ink);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .pack-tab-btn.is-active {
+      background: var(--shell-surface);
+      color: var(--shell-ink);
+      border-color: var(--shell-hairline-strong);
+      font-weight: 600;
+    }
+
+    .tab-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      flex: none;
+    }
+
+    .tab-count-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--shell-subtle);
+      padding: 0 5px;
+      border-radius: 3px;
+      background: var(--shell-bg);
+      border: 1px solid var(--shell-hairline);
+    }
+
+    .masthead-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--shell-hairline);
+      flex-wrap: wrap;
+    }
+
+    .nav-meta-text {
+      font-size: 12px;
+      color: var(--shell-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-size: 12px;
+      color: var(--shell-muted);
+      text-decoration: none;
+      padding: 4px 10px;
+      border: 1px solid var(--shell-hairline);
+      border-radius: 4px;
+      background: var(--shell-surface);
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--shell-ink);
+      border-color: var(--shell-hairline-strong);
+      background: var(--shell-surface-alt);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 4px;
+      border: 1px solid var(--shell-hairline-strong);
+      background: var(--shell-surface);
+      color: var(--shell-ink);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--shell-surface-alt);
+    }
+
+    /* Main Catalog */
+    .catalog {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 26px 28px 40px;
+    }
+
+    .pack-panel {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .pack-panel.is-active {
+      display: flex;
+    }
+
+    .pack-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--shell-hairline-strong);
+      flex-wrap: wrap;
+    }
+
+    .pack-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pack-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--shell-subtle);
+      letter-spacing: 0.06em;
+    }
+
+    .pack-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--shell-ink);
+    }
+
+    .pack-desc {
+      font-size: 12.5px;
+      color: var(--shell-muted);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 980px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .masthead-inner, .catalog {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+
+    /* Component Card */
+    .comp-card {
+      background: var(--shell-surface);
+      border: 1px solid var(--shell-hairline);
+      border-radius: 6px;
+      padding: 20px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .comp-card.is-dropped {
+      opacity: 0.54;
+      border-style: dashed;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-index {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #56524B;
+      font-weight: 600;
+      padding: 1px 6px;
+      border: 1px solid var(--shell-hairline);
+      border-radius: 3px;
+      background: var(--shell-bg);
+    }
+
+    .card-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--shell-ink);
+      letter-spacing: -0.01em;
+    }
+
+    .card-id-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--shell-muted);
+      padding: 1px 7px;
+      background: var(--shell-surface-alt);
+      border-radius: 3px;
+    }
+
+    .decision-btn {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--keep-border);
+      background: var(--keep-bg);
+      color: var(--keep-ink);
+      transition: all 0.15s ease;
+    }
+
+    .decision-btn.is-dropped {
+      border-color: var(--drop-border);
+      background: var(--drop-bg);
+      color: var(--drop-ink);
+    }
+
+    .card-explain {
+      font-size: 13px;
+      color: var(--shell-ink);
+      line-height: 1.55;
+    }
+
+    .card-fit-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--shell-hairline);
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--shell-muted);
+    }
+
+    @media (max-width: 600px) {
+      .card-fit-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+
+    .fit-label {
+      font-weight: 600;
+      color: var(--shell-ink);
+      margin-right: 3px;
+    }
+
+    .fit-label.upgrade {
+      color: #8E4B10;
+    }
+
+    /* Live Stage */
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .stage {
+      position: relative;
+      height: 290px;
+      border-radius: 4px;
+      border: 1px solid var(--shell-hairline);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .stage-badge {
+      position: absolute;
+      top: 9px;
+      right: 11px;
+      z-index: 10;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 3px;
+      pointer-events: none;
+      opacity: 0.86;
+    }
+
+    .stage-math .stage-badge {
+      color: #9AA5B8;
+      border: 1px solid rgba(242, 239, 233, 0.18);
+      background: rgba(11, 14, 20, 0.72);
+    }
+
+    .stage-psych .stage-badge {
+      color: #586170;
+      border: 1px solid rgba(28, 36, 48, 0.15);
+      background: rgba(250, 249, 246, 0.85);
+    }
+
+    .stage-bio .stage-badge {
+      color: #4D473E;
+      border: 1px solid rgba(20, 19, 17, 0.22);
+      background: rgba(241, 233, 218, 0.88);
+    }
+
+    .stage-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-height: 30px;
+    }
+
+    .stage-subcontrols {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      padding: 4px 10px;
+      font-size: 11.5px;
+      border-radius: 4px;
+      border: 1px solid var(--shell-hairline-strong);
+      background: var(--shell-bg);
+      color: var(--shell-muted);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .ctrl-btn:hover {
+      color: var(--shell-ink);
+      border-color: var(--shell-ink);
+    }
+
+    .ctrl-btn.is-active {
+      background: var(--shell-ink);
+      color: var(--shell-bg);
+      border-color: var(--shell-ink);
+    }
+
+    .replay-btn {
+      padding: 4px 11px;
+      font-size: 11.5px;
+      font-weight: 500;
+      border-radius: 4px;
+      border: 1px solid var(--shell-hairline-strong);
+      background: var(--shell-surface);
+      color: var(--shell-ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+      transition: background-color 0.14s ease;
+    }
+
+    .replay-btn:hover {
+      background: var(--shell-surface-alt);
+    }
+
+    .slider-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      color: var(--shell-muted);
+    }
+
+    .slider-inline input[type="range"] {
+      width: 118px;
+      accent-color: var(--shell-ink);
+      cursor: pointer;
+    }
+
+    .mono-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--shell-ink);
+      font-weight: 600;
+    }
+
+    /* Sticky Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 70;
+      background: rgba(252, 251, 248, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--shell-hairline-strong);
+      min-height: 60px;
+    }
+
+    .bottom-inner {
+      max-width: 1340px;
+      min-height: 60px;
+      margin: 0 auto;
+      padding: 8px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .bottom-status {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12.5px;
+      flex-wrap: wrap;
+    }
+
+    .pack-tally-chip {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--shell-ink);
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: var(--shell-surface-alt);
+      border: 1px solid var(--shell-hairline);
+    }
+
+    .dropped-hint {
+      font-size: 12px;
+      color: var(--shell-muted);
+    }
+
+    .bottom-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      padding: 8px 15px;
+      border-radius: 4px;
+      border: 1px solid var(--shell-ink);
+      background: var(--shell-ink);
+      color: var(--shell-bg);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    .btn-primary.is-copied {
+      background: var(--keep-ink);
+      border-color: var(--keep-ink);
+      color: #fff;
+    }
+
+    /* =======================================================
+       MATH STAGES (M1 - M8)
+       ======================================================= */
+    .m-stage-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* M1: DarkBoardStage comparison */
+    .m1-new-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 68% 58% at 50% 52%, rgba(56, 189, 248, 0.10) 0%, rgba(245, 158, 11, 0.04) 45%, rgba(11, 14, 20, 0) 76%);
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .m1-old-hud {
+      position: absolute;
+      inset: 20px 26px;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(18, 26, 40, 0.82);
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.12), inset 0 0 18px rgba(56, 189, 248, 0.06);
+      border-radius: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .m1-old-hud.is-visible {
+      opacity: 1;
+    }
+
+    .m1-hud-corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: #38BDF8;
+      border-style: solid;
+    }
+    .m1-hud-tl { top: -2px; left: -2px; border-width: 2.5px 0 0 2.5px; }
+    .m1-hud-tr { top: -2px; right: -2px; border-width: 2.5px 2.5px 0 0; }
+    .m1-hud-bl { bottom: -2px; left: -2px; border-width: 0 0 2.5px 2.5px; }
+    .m1-hud-br { bottom: -2px; right: -2px; border-width: 0 2.5px 2.5px 0; }
+
+    .m1-old-hud-label {
+      position: absolute;
+      top: 8px;
+      left: 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: #38BDF8;
+      opacity: 0.85;
+    }
+
+    .m1-content {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      padding: 28px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .m1-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: #38BDF8;
+    }
+
+    .m1-formula {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      font-style: italic;
+      color: #F2EFE9;
+      letter-spacing: 0.01em;
+    }
+
+    .m1-formula .hl-amber { color: #F59E0B; font-style: normal; }
+    .m1-formula .hl-emerald { color: #34D399; }
+
+    .m1-note {
+      font-size: 12.5px;
+      color: #9AA5B8;
+      max-width: 460px;
+    }
+
+    /* M2: FormulaBlock + TexMorph */
+    .m2-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 28px 18px;
+      background: radial-gradient(circle at 50% 48%, rgba(56, 189, 248, 0.07) 0%, rgba(11, 14, 20, 0) 70%);
+    }
+
+    .m2-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #9AA5B8;
+      letter-spacing: 0.06em;
+    }
+
+    .m2-morph-stage {
+      position: relative;
+      height: 138px;
+      width: 100%;
+    }
+
+    .m2-tok {
+      position: absolute;
+      top: 52px;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      white-space: nowrap;
+      transform-origin: center center;
+    }
+
+    .m2-tok sub {
+      font-size: 0.62em;
+      vertical-align: sub;
+    }
+
+    .m2-tok.c-cyan { color: #38BDF8; }
+    .m2-tok.c-amber { color: #F59E0B; }
+    .m2-tok.c-emerald { color: #34D399; }
+    .m2-tok.c-coral { color: #FB7185; }
+    .m2-tok.c-ink { color: #F2EFE9; }
+
+    .m2-circle-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .m2-caption {
+      font-size: 12px;
+      color: #9AA5B8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* M6: MatrixGrid */
+    .m6-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 22px 26px;
+      background: radial-gradient(circle at 42% 50%, rgba(56, 189, 248, 0.06) 0%, rgba(11, 14, 20, 0) 68%);
+    }
+
+    .m6-matrix-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 8px 18px;
+    }
+
+    .m6-bracket {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 12px;
+      border-color: rgba(242, 239, 233, 0.72);
+      border-style: solid;
+    }
+
+    .m6-bracket-l {
+      left: 0;
+      border-width: 1.8px 0 1.8px 1.8px;
+    }
+
+    .m6-bracket-r {
+      right: 0;
+      border-width: 1.8px 1.8px 1.8px 0;
+    }
+
+    .m6-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 54px);
+      grid-template-rows: repeat(4, 38px);
+      gap: 4px;
+      z-index: 2;
+    }
+
+    .m6-col-sweep {
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      left: 0;
+      width: 54px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .m6-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+      color: #CBD5E1;
+      position: relative;
+      transition: color 0.18s ease;
+    }
+
+    .m6-cell.is-col-lit {
+      color: #38BDF8;
+      font-weight: 600;
+    }
+
+    .m6-cell.is-pivot {
+      color: #F59E0B;
+      font-weight: 700;
+    }
+
+    .m6-cell.is-pivot::after {
+      content: "";
+      position: absolute;
+      width: 44px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1.5px solid #F59E0B;
+      background: rgba(245, 158, 11, 0.14);
+    }
+
+    .m6-side-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 175px;
+    }
+
+    .m6-side-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #38BDF8;
+      letter-spacing: 0.06em;
+    }
+
+    .m6-side-readout {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: #F2EFE9;
+      line-height: 1.55;
+    }
+
+    .m6-side-note {
+      font-size: 11.5px;
+      color: #9AA5B8;
+      line-height: 1.45;
+    }
+
+    /* M8: SignalSpectrum note */
+    .m8-manim-note {
+      position: absolute;
+      bottom: 8px;
+      left: 14px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #9AA5B8;
+      opacity: 0.9;
+    }
+
+    /* =======================================================
+       PSYCH STAGES (P1 - P8)
+       ======================================================= */
+    .p1-inner {
+      width: 100%;
+      height: 100%;
+      padding: 36px 28px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .p1-journal-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(28, 36, 48, 0.18);
+      padding-bottom: 6px;
+    }
+
+    .p1-journal-brand {
+      font-family: var(--font-serif);
+      font-size: 11.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #1E3A5F;
+      font-weight: 600;
+    }
+
+    .p1-journal-meta {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: #586170;
+    }
+
+    .p1-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .p1-block {
+      border-left: 2.5px solid #1E3A5F;
+      padding: 4px 0 4px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: all 0.25s ease;
+    }
+
+    .p1-block.is-terracotta {
+      border-left-color: #B85042;
+    }
+
+    /* Legacy card toggle look */
+    .p1-columns.is-legacy .p1-block {
+      border-left: 1px solid #D6D3CD;
+      border: 1px solid #D6D3CD;
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 8px 20px rgba(28, 36, 48, 0.08);
+    }
+
+    .p1-kicker {
+      font-family: var(--font-serif);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #B85042;
+      font-weight: 600;
+    }
+
+    .p1-block-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 600;
+      color: #1C2430;
+      line-height: 1.3;
+    }
+
+    .p1-block-body {
+      font-size: 12px;
+      color: #4B5563;
+      line-height: 1.5;
+    }
+
+    .p1-footer-note {
+      font-size: 11px;
+      color: #586170;
+      border-top: 1px solid rgba(28, 36, 48, 0.10);
+      padding-top: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* P6: RDM Heatmap */
+    .p6-inner {
+      width: 100%;
+      height: 100%;
+      padding: 20px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .p6-matrix-area {
+      display: grid;
+      grid-template-columns: 52px 186px;
+      grid-template-rows: 22px 186px;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .p6-top-labels {
+      grid-column: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #1E3A5F;
+      border-bottom: 1.5px solid #1E3A5F;
+      padding-bottom: 2px;
+    }
+
+    .p6-left-labels {
+      grid-row: 2;
+      height: 186px;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 4px;
+      align-items: center;
+      text-align: right;
+      padding-right: 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #1E3A5F;
+      border-right: 1.5px solid #1E3A5F;
+    }
+
+    .p6-grid {
+      grid-column: 2;
+      grid-row: 2;
+      width: 186px;
+      height: 186px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(6, 1fr);
+      gap: 2px;
+    }
+
+    .p6-cell {
+      border-radius: 2px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .p6-cell:hover {
+      transform: scale(1.06);
+      outline: 1.5px solid #B85042;
+      z-index: 2;
+    }
+
+    .p6-info {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 230px;
+    }
+
+    .p6-title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 600;
+      color: #1C2430;
+    }
+
+    .p6-legend {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: #586170;
+    }
+
+    .p6-ramp {
+      width: 96px;
+      height: 10px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #EFECE5 0%, #9BB2C4 50%, #1E3A5F 100%);
+      border: 1px solid rgba(28, 36, 48, 0.14);
+    }
+
+    .p6-readout {
+      font-size: 12px;
+      color: #1C2430;
+      border-left: 2px solid #B85042;
+      padding-left: 10px;
+      line-height: 1.5;
+    }
+
+    /* =======================================================
+       BIO STAGES (B1 - B6)
+       ======================================================= */
+    .b1-inner {
+      width: 100%;
+      height: 100%;
+      padding: 36px 24px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .b1-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2.5px solid #141311;
+      padding-bottom: 7px;
+    }
+
+    .b1-plate {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #141311;
+    }
+
+    .b1-sub {
+      font-size: 11px;
+      color: #4D473E;
+      font-weight: 500;
+    }
+
+    .b1-body {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      align-items: center;
+      flex: 1;
+      padding: 8px 0;
+    }
+
+    .b1-legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .b1-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #141311;
+      font-weight: 500;
+    }
+
+    .b1-swatch {
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid #141311;
+      flex: none;
+    }
+
+    .b1-footer {
+      border-top: 1px solid rgba(20, 19, 17, 0.25);
+      padding-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #4D473E;
+    }
+
+    /* B6: 4 Drawers */
+    .b6-inner {
+      width: 100%;
+      height: 100%;
+      padding: 14px 18px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .b6-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .b6-drawer {
+      background: #FAF5EB;
+      border: 1.5px solid rgba(20, 19, 17, 0.24);
+      border-radius: 3px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .b6-drawer:hover, .b6-drawer.is-active {
+      border-color: #141311;
+      background: #FFFDF8;
+      box-shadow: inset 3px 0 0 #1E4FA3;
+    }
+
+    .b6-drawer-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #141311;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .b6-drawer-count {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #1E4FA3;
+      font-weight: 700;
+    }
+
+    .b6-drawer-items {
+      font-size: 11px;
+      color: #4D473E;
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    .b6-status-strip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #141311;
+      border-top: 1px solid rgba(20, 19, 17, 0.2);
+      padding-top: 5px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Masthead -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-top">
+        <div class="brand-block">
+          <span class="brand-kicker">STUDY-VIDEO-STUDIO · DISCIPLINE PACKS PREVIEW</span>
+          <h1 class="brand-title">三科专属视觉组件库 · Math / Psych / Bio 实景检阅</h1>
+          <p class="brand-sub">真实 GSAP 3.15.1 引擎驱动 · 每次聚焦一科实景舞台，直观检验改版升级与逐项取舍</p>
+        </div>
+
+        <div class="pack-tabs" role="tablist" aria-label="三科专属组件包切换">
+          <button type="button" class="pack-tab-btn is-active" role="tab" aria-selected="true" data-tab="math">
+            <span class="tab-swatch" style="background:#0B0E14;"></span>
+            Math · 数学与动力学
+            <span class="tab-count-pill">8 件</span>
+          </button>
+          <button type="button" class="pack-tab-btn" role="tab" aria-selected="false" data-tab="psych">
+            <span class="tab-swatch" style="background:#FAF9F6;"></span>
+            Psych · 心理与认知神经
+            <span class="tab-count-pill">8 件</span>
+          </button>
+          <button type="button" class="pack-tab-btn" role="tab" aria-selected="false" data-tab="bio">
+            <span class="tab-swatch" style="background:#F1E9DA;"></span>
+            Bio · 生化与细胞生物学
+            <span class="tab-count-pill">6 组</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="masthead-nav">
+        <div class="nav-meta-text" id="active-pack-summary">
+          <span>当前检阅：<strong>Math 数学与动力学专属包 (8 件)</strong> · 3Blue1Brown 无框暗黑黑板 `#0B0E14`</span>
+        </div>
+        <div class="nav-actions">
+          <a class="nav-link" href="core_components_preview.html">← 通用 14 组件库</a>
+          <a class="nav-link" href="index.html">原厂样片放映厅</a>
+          <button type="button" class="btn-ghost" id="replay-tab-btn">↻ 重播本页全部</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="catalog">
+
+    <!-- ================================================================
+         TAB 1: MATH · 数学与动力学 (8 件)
+         ================================================================ -->
+    <section class="pack-panel is-active" id="panel-math" data-tab-panel="math">
+      <div class="pack-header">
+        <div class="pack-title-wrap">
+          <span class="pack-kicker">PACK 01 · MATHEMATICS &amp; DYNAMICS</span>
+          <h2 class="pack-title">Math · 数学与动力学（8 件）</h2>
+        </div>
+        <span class="pack-desc">主舞台：#0B0E14 无框暗黑黑板 · 信号青 #38BDF8 / 琥珀 #F59E0B / 翠绿 #34D399 / 珊瑚 #FB7185</span>
+      </div>
+
+      <div class="cards-grid">
+
+        <!-- M1: DarkBoardStage -->
+        <article class="comp-card" data-pack="math" data-comp-id="DarkBoardStage" data-comp-name="无框暗黑黑板舞台">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="card-index">M1</span>
+              <h3 class="card-name">无框暗黑黑板舞台</h3>
+              <code class="card-id-tag">DarkBoardStage</code>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="DarkBoardStage">✅ 保留</button>
+          </div>
+          <p class="card-explain">去掉旧版四角亮框与厚重面板底盒，只在深邃黑板上铺极淡中心径向微光，让视线百分百落在推导本身。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>公式推导、坐标系、动力学演示主舞台</div>
+            <div><span class="fit-label upgrade">改造重点：</span>砍掉四角 HUD 括号，只留纯黑板与微光</div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage stage-math" id="stage-m1">
+              <div class="stage-badge">3B1B · #0B0E14</div>
+              <div class="m-stage-inner">
+                <div class="m1-new-glow" id="m1-new-glow"></div>
+                <div class="m1-old-hud" id="m1-old-hud">
+                  <span class="m1-hud-corner m1-hud-tl"></span>
+                  <span class="m1-hud-corner m1-hud-tr"></span>
+                  <span class="m1-hud-corner m1-hud-bl"></span>
+                  <span class="m1-hud-corner m1-hud-br"></span>
+                  <span class="m1-old-hud-label">LEGACY HUD PANEL // FRAME_BOX</span>
+                </div>
+                <div class="m1-content" id="m1-content">
+                  <span class="m1-kicker" id="m1-kicker">THEOREM 01 · 无框推演舞台</span>
+                  <div class="m1-formula" id="m1-formula">
+                    <span class="hl-emerald">dθ/dt</span> = −α · ∇L(θ) + <span class="hl-amber">η(t)</span>
+                  </div>
+                  <p class="m1-note" id="m1-note">版面没有一圈一圈的装饰边框后，公式呼吸感与阅读焦点立刻拉开差距。</p>
+                </div>
+              </div>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <button type="button" class="ctrl-btn is-active" data-m1-mode="new">新版：无框黑板+淡径向光</button>
+                <button type="button" class="ctrl-btn" data-m1-mode="old">旧版：四角 HUD 括号+底框</button>
+              </div>
+              <button type="button" class="replay-btn" data-replay="m1">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- M2: FormulaBlock + TexMorph -->
+        <article class="comp-card" data-pack="math" data-comp-id="FormulaBlockAndTexMorph" data-comp-name="无框公式 + 项级变形">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="card-index">M2</span>
+              <h3 class="card-name">无框公式 + 项级变形</h3>
+              <code class="card-id-tag">FormulaBlock + TexMorph</code>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="FormulaBlockAndTexMorph">✅ 保留</button>
+          </div>
+          <p class="card-explain">公式直接浮在黑板上不加边框，相同代数项平滑滑移对齐变成新公式，关键系数自动画出手绘高亮圈。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>双状态更新方程推演、误差项拆分替换</div>
+            <div><span class="fit-label upgrade">改造重点：</span>逐项连续滑移变形 + DrawSVG 手绘圈住 λ</div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage stage-math" id="stage-m2">
+              <div class="stage-badge">FormulaBlock + TexMorph</div>
+              <div class="m2-inner">
+                <div class="m2-kicker" id="m2-state-label">状态 A：慢系统状态更新方程</div>
+                <div class="m2-morph-stage" id="m2-morph-stage">
+                  <!-- State A & B tokens positioned dynamically via GSAP -->
+                  <span class="m2-tok c-cyan" id="m2-t-xs1">x<sub>s</sub>(t+1)</span>
+                  <span class="m2-tok c-emerald" id="m2-t-eimp" style="opacity:0;">e<sub>imp</sub></span>
+                  <span class="m2-tok c-ink" id="m2-t-eq">=</span>
+                  <span class="m2-tok c-ink" id="m2-t-as">A<sub>s</sub>·x<sub>s</sub> + B<sub>s</sub>·</span>
+                  <span class="m2-tok c-ink" id="m2-t-lp">(</span>
+                  <span class="m2-tok c-cyan" id="m2-t-err">r − x<sub>s</sub></span>
+                  <span class="m2-tok c-ink" id="m2-t-rp">)</span>
+                  <span class="m2-tok c-coral" id="m2-t-minus" style="opacity:0;">−</span>
+                  <span class="m2-tok c-amber" id="m2-t-lambda" style="opacity:0;">λ</span>
+                  <span class="m2-tok c-ink" id="m2-t-dotxf" style="opacity:0;">·x<sub>f</sub></span>
+
+                  <!-- Rough hand-drawn circle around lambda -->
+                  <svg class="m2-circle-svg" viewBox="0 0 540 138" preserveAspectRatio="none">
+                    <path id="m2-lambda-loop" d="M 334,42 C 358,36 376,50 374,69 C 372,88 345,95 327,86 C 310,77 314,47 338,44" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div class="m2-caption">
+                  <span id="m2-caption-text">共用项 (r − x_s) 保持实体平滑平移，无硬切闪烁</span>
+                  <span style="font-family:var(--font-mono); color:#F59E0B;">λ = 隐式抑制耦合</span>
+                </div>
+              </div>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <button type="button" class="ctrl-btn is-active" data-m2-pose="morph">自动变形演示</button>
+                <button type="button" class="ctrl-btn" data-m2-pose="a">态 A：x_s(t+1)</button>
+                <button type="button" class="ctrl-btn" data-m2-pose="b">态 B：e_imp 拆解</button>
+              </div>
+              <button type="button" class="replay-btn" data-replay="m2">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- M3: CoordinatePlane -->
+        <article class="comp-card" data-pack="math" data-comp-id="CoordinatePlane" data-comp-name="非线性弯曲坐标系 + 动点切线">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="card-index">M3</span>
+              <h3 class="card-name">非线性弯曲坐标系 + 动点切线</h3>
+              <code class="card-id-tag">CoordinatePlane</code>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="CoordinatePlane">✅ 保留</button>
+          </div>
+          <p class="card-explain">无框渐隐网格随参数弯曲，动点沿函数曲线滑行并实时画出切线箭头与斜率读数，直觉建立极快。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>非线性空间映射、导数与瞬时斜率讲解</div>
+            <div><span class="fit-label upgrade">改造重点：</span>边缘渐隐无框网格 + 实时动点切线联动</div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage stage-math" id="stage-m3">
+              <div class="stage-badge">CoordinatePlane</div>
+              <svg width="100%" height="100%" viewBox="0 0 560 290" id="m3-svg">
+                <defs>
+                  <radialGradient id="m3-fade-mask-grad" cx="50%" cy="50%" r="52%">
+                    <stop offset="55%" stop-color="#fff" stop-opacity="1" />
+                    <stop offset="100%" stop-color="#fff" stop-opacity="0" />
+                  </radialGradient>
+                  <mask id="m3-grid-mask">
+                    <rect x="0" y="0" width="560" height="290" fill="url(#m3-fade-mask-grad)" />
+                  </mask>
+                  <marker id="m3-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#F59E0B" />
+                  </marker>
+                </defs>
+                <!-- Warping grid lines -->
+                <g id="m3-grid-group" mask="url(#m3-grid-mask)"></g>
+                <!-- Axes -->
+                <line x1="40" y1="185" x2="520" y2="185" stroke="rgba(242,239,233,0.40)" stroke-width="1.4" />
+                <line x1="120" y1="26" x2="120" y2="262" stroke="rgba(242,239,233,0.40)" stroke-width="1.4" />
+                <!-- Main function curve -->
+                <path id="m3-curve" d="" fill="none" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round" />
+                <!-- Live tangent vector -->
+                <line id="m3-tangent" x1="0" y1="0" x2="0" y2="0" stroke="#F59E0B" stroke-width="2.2" marker-end="url(#m3-arrow)" />
+                <!-- Moving tracker dot -->
+                <circle id="m3-dot" cx="200" cy="140" r="5.5" fill="#34D399" stroke="#0B0E14" stroke-width="2" />
+                <!-- Live readout -->
+                <text id="m3-readout" x="355" y="48" fill="#F2EFE9" font-family="JetBrains Mono, monospace" font-size="11.5">x = 1.20  |  dy/dx = +0.84</text>
+                <text x="355" y="66" fill="#9AA5B8" font-family="Inter, sans-serif" font-size="11">网格边缘自然隐入黑板，聚焦曲率与切线</text>
+              </svg>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <label class="slider-inline">
+                  空间弯曲度 α
+                  <input type="range" id="m3-warp-slider" min="0" max="1" step="0.02" value="0.55" />
+                  <span class="mono-val" id="m3-warp-val">0.55</span>
+                </label>
+              </div>
+              <button type="button" class="replay-btn" data-replay="m3">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- M4: PhasePortrait -->
+        <article class="comp-card" data-pack="math" data-comp-id="PhasePortrait" data-comp-name="相平面向量场与吸引子">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="card-index">M4</span>
+              <h3 class="card-name">相平面向量场与吸引子</h3>
+              <code class="card-id-tag">PhasePortrait</code>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="PhasePortrait">✅ 保留</button>
+          </div>
+          <p class="card-explain">无框相平面内用细密小箭头画出力场流向，粒子沿真实螺旋轨线收敛到稳定吸引子，远离不稳定鞍点。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>动力系统稳定性、吸引域、平衡态与相轨迹</div>
+            <div><span class="fit-label upgrade">改造重点：</span>向量短箭头流场 + MotionPath 螺旋收敛粒子</div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage stage-math" id="stage-m4">
+              <div class="stage-badge">PhasePortrait</div>
+              <svg width="100%" height="100%" viewBox="0 0 560 290" id="m4-svg">
+                <defs>
+                  <marker id="m4-vec-head" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto">
+                    <path d="M 0 1 L 7 4 L 0 7 z" fill="rgba(148,163,184,0.65)" />
+                  </marker>
+                </defs>
+                <!-- Subtle axes -->
+                <line x1="40" y1="145" x2="520" y2="145" stroke="rgba(242,239,233,0.14)" stroke-width="1" />
+                <line x1="330" y1="24" x2="330" y2="266" stroke="rgba(242,239,233,0.14)" stroke-width="1" />
+                <!-- Vector field arrows populated by JS -->
+                <g id="m4-field"></g>
+                <!-- Unstable saddle point & separatrix -->
+                <path d="M 105 54 Q 145 145 105 236" fill="none" stroke="rgba(251,113,133,0.42)" stroke-width="1.3" stroke-dasharray="4 4" />
+                <circle cx="122" cy="145" r="5" fill="#0B0E14" stroke="#FB7185" stroke-width="2" />
+                <text x="122" y="167" text-anchor="middle" fill="#FB7185" font-family="Inter, sans-serif" font-size="11">鞍点（不稳定）</text>
+                <!-- Spiral trajectory path -->
+                <path id="m4-spiral-path" d="M 178 52 C 250 18, 425 32, 444 128 C 460 212, 362 246, 290 212 C 232 184, 245 104, 306 96 C 360 88, 392 130, 368 164 C 348 190, 314 178, 318 152 C 322 138, 332 142, 330 145" fill="none" stroke="rgba(56,189,248,0.22)" stroke-width="1.4" />
+                <path id="m4-spiral-trail" d="M 178 52 C 250 18, 425 32, 444 128 C 460 212, 362 246, 290 212 C 232 184, 245 104, 306 96 C 360 88, 392 130, 368 164 C 348 190, 314 178, 318 152 C 322 138, 332 142, 330 145" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" />
+                <!-- Stable attractor -->
+                <circle cx="330" cy="145" r="7" fill="rgba(52,211,153,0.22)" stroke="#34D399" stroke-width="2" />
+                <text x="330" y="128" text-anchor="middle" fill="#34D399" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">稳定吸引子 (x*, y*)</text>
+                <!-- Moving phase particle -->
+                <circle id="m4-particle" cx="0" cy="0" r="5" fill="#F59E0B" stroke="#0B0E14" stroke-width="1.5" transform="translate(178, 52)" />
+              </svg>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <span style="font-size:11.5px; color:var(--shell-muted);">MotionPathPlugin 沿矢量流场螺旋收敛</span>
+              </div>
+              <button type="button" class="replay-btn" data-replay="m4">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- M5: DistributionPlot -->
+        <article class="comp-card" data-pack="math" data-comp-id="DistributionPlot" data-comp-name="概率与厚尾分布">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="card-index">M5</span>
+              <h3 class="card-name">概率与厚尾分布</h3>
+              <code class="card-id-tag">DistributionPlot</code>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="DistributionPlot">✅ 保留</button>
+          </div>
+          <p class="card-explain">无框基线上用不同颜色描出正态与厚尾 Student-t 分布，直接高亮尾部阴影与离群竖线，一眼看穿极端事件风险。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>厚尾极端值、置信区间、贝叶斯先验/后验对比</div>
+            <div><span class="fit-label upgrade">改造重点：</span>无外围方框 + DrawSVG 描绘双曲线 + 尾部面积高亮</div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage stage-math" id="stage-m5">
+              <div class="stage-badge">DistributionPlot</div>
+              <svg width="100%" height="100%" viewBox="0 0 560 290" id="m5-svg">
+                <!-- Baseline only (frameless) -->
+                <line x1="42" y1="224" x2="518" y2="224" stroke="rgba(242,239,233,0.34)" stroke-width="1.3" />
+                <line x1="280" y1="42" x2="280" y2="224" stroke="rgba(242,239,233,0.16)" stroke-width="1" stroke-dasharray="3 4" />
+                <!-- Heavy tail shaded area -->
+                <path id="m5-tail-area" d="" fill="rgba(245,158,11,0.28)" opacity="0" />
+                <!-- Curves -->
+                <path id="m5-gauss-path" d="" fill="none" stroke="#38BDF8" stroke-width="2.3" stroke-linecap="round" />
+                <path id="m5-t-path" d="" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" />
+                <!-- Outlier vertical marker -->
+                <g id="m5-outlier-group" opacity="0">
+                  <line x1="418" y1="78" x2="418" y2="224" stroke="#FB7185" stroke-width="1.8" stroke-dasharray="4 3" />
+                  <circle cx="418" cy="224" r="4" fill="#FB7185" />
+                  <text x="418" y="68" text-anchor="middle" fill="#FB7185" font-family="JetBrains Mono, monospace" font-size="11">离群阈值 +2.6σ</text>
+                  <text x="432" y="168" fill="#F59E0B" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">厚尾概率 ×4.6</text>
+                </g>
+                <!-- Legend -->
+                <g font-family="Inter, sans-serif" font-size="11.5">
+                  <line x1="56" y1="46" x2="80" y2="46" stroke="#38BDF8" stroke-width="2.4" />
+                  <text x="88" y="50" fill="#F2EFE9">高斯正态 N(0, 1)</text>
+                  <line x1="56" y1="68" x2="80" y2="68" stroke="#F59E0B" stroke-width="2.4" />
+                  <text x="88" y="72" fill="#F59E0B">厚尾 Student-t (ν = 5)</text>
+                </g>
+                <text x="280" y="248" text-anchor="middle" fill="#9AA5B8" font-family="JetBrains Mono, monospace" font-size="10.5">0σ (均值中心)</text>
+              </svg>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <button type="button" class="ctrl-btn is-active" data-m5-tail="on">高亮 2.6σ 厚尾区</button>
+                <button type="button" class="ctrl-btn" data-m5-tail="off">仅看双曲线对比</button>
+              </div>
+              <button type="button" class="replay-btn" data-replay="m5">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- M6: MatrixGrid -->
+        <article class="comp-card" data-pack="math" data-comp-id="MatrixGrid" data-comp-name="无格线矩阵">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="card-index">M6</span>
+              <h3 class="card-name">无格线矩阵</h3>
+              <code class="card-id-tag">MatrixGrid</code>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="MatrixGrid">✅ 保留</button>
+          </div>
+          <p class="card-explain">只用修长左右括号与等宽对齐数字排版矩阵，砍掉密密麻麻的单元格边框，用柔和列扫光突出主元与重点列。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>线性变换、主元消元、注意力权重矩阵</div>
+            <div><span class="fit-label upgrade">改造重点：</span>彻底去除网格线，只用列扫光 + 主元圆环聚焦</div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage stage-math" id="stage-m6">
+              <div class="stage-badge">MatrixGrid</div>
+              <div class="m6-inner">
+                <div class="m6-matrix-wrap">
+                  <span class="m6-bracket m6-bracket-l"></span>
+                  <div class="m6-grid" id="m6-grid">
+                    <div class="m6-col-sweep" id="m6-col-sweep"></div>
+                    <!-- 4x4 cells generated by JS -->
+                  </div>
+                  <span class="m6-bracket m6-bracket-r"></span>
+                </div>
+                <div class="m6-side-info">
+                  <span class="m6-side-title" id="m6-side-title">COLUMN FOCUS · COL 2</span>
+                  <div class="m6-side-readout" id="m6-side-readout">
+                    基向量 e₂ 映射：<br />[ 0.40, <strong>2.40</strong>, −0.35, 0.12 ]ᵀ
+                  </div>
+                  <p class="m6-side-note">无内框格线干扰，人眼可直接顺着列扫光读出主元位置与列向量含义。</p>
+                </div>
+              </div>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <button type="button" class="ctrl-btn" data-m6-col="0">第 1 列</button>
+                <button type="button" class="ctrl-btn is-active" data-m6-col="1">第 2 列（主元）</button>
+                <button type="button" class="ctrl-btn" data-m6-col="2">第 3 列</button>
+                <button type="button" class="ctrl-btn" data-m6-col="3">第 4 列</button>
+              </div>
+              <button type="button" class="replay-btn" data-replay="m6">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- M7: EnergyLandscape -->
+        <article class="comp-card" data-pack="math" data-comp-id="EnergyLandscape" data-comp-name="势能面 / 损失地形">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="card-index">M7</span>
+              <h3 class="card-name">势能面 / 损失地形</h3>
+              <code class="card-id-tag">EnergyLandscape</code>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="EnergyLandscape">✅ 保留</button>
+          </div>
+          <p class="card-explain">画出高低错落的势能谷与能垒，让小球真沿着地形曲线翻过山脊滚入全局最低点，一眼理解“局部最优与逃逸代价”。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>梯度下降、局部极小值逃逸、自由能活化能垒</div>
+            <div><span class="fit-label upgrade">改造重点：</span>MotionPath 真实沿势能曲线运动并区分成功/受困</div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage stage-math" id="stage-m7">
+              <div class="stage-badge">EnergyLandscape</div>
+              <svg width="100%" height="100%" viewBox="0 0 560 290" id="m7-svg">
+                <defs>
+                  <linearGradient id="m7-fill-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.01" />
+                  </linearGradient>
+                </defs>
+                <!-- Barrier reference line -->
+                <line x1="128" y1="90" x2="290" y2="90" stroke="rgba(245,158,11,0.45)" stroke-width="1.2" stroke-dasharray="4 4" />
+                <text x="242" y="76" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="11">能垒 ΔE</text>
+                <!-- Potential terrain fill & curve -->
+                <path id="m7-area" d="M 42 74 C 76 164, 108 176, 134 174 C 176 170, 206 90, 242 90 C 278 90, 308 232, 376 232 C 440 232, 476 128, 514 82 L 514 260 L 42 260 Z" fill="url(#m7-fill-grad)" />
+                <path id="m7-curve" d="M 42 74 C 76 164, 108 176, 134 174 C 176 170, 206 90, 242 90 C 278 90, 308 232, 376 232 C 440 232, 476 128, 514 82" fill="none" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round" />
+                <!-- Motion paths (hidden geometry) -->
+                <path id="m7-path-escape" d="M 134 174 C 176 170, 206 90, 242 90 C 278 90, 308 232, 376 232 C 392 232, 405 224, 376 232" fill="none" stroke="none" />
+                <path id="m7-path-trap" d="M 134 174 C 160 172, 184 142, 198 124 C 180 148, 152 174, 134 174" fill="none" stroke="none" />
+                <!-- Labels -->
+                <text x="134" y="200" text-anchor="middle" fill="#9AA5B8" font-family="Inter, sans-serif" font-size="11">局部极小谷</text>
+                <text x="376" y="254" text-anchor="middle" fill="#34D399" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">全局最低谷</text>
+                <text id="m7-status" x="382" y="54" fill="#34D399" font-family="Inter, sans-serif" font-size="12" font-weight="600">动能越过 ΔE → 收敛全局最优</text>
+                <!-- Ball -->
+                <circle id="m7-ball" cx="0" cy="0" r="7" fill="#F59E0B" stroke="#0B0E14" stroke-width="2" transform="translate(134, 174)" />
+              </svg>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <button type="button" class="ctrl-btn is-active" data-m7-mode="escape">动能充足：越垒进全局谷</button>
+                <button type="button" class="ctrl-btn" data-m7-mode="trap">动能不足：困在局部谷</button>
+              </div>
+              <button type="button" class="replay-btn" data-replay="m7">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- M8: SignalSpectrum -->
+        <article class="comp-card" data-pack="math" data-comp-id="SignalSpectrum" data-comp-name="时域 ↔ 频谱 FFT 联动">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="card-index">M8</span>
+              <h3 class="card-name">时域 ↔ 频谱 FFT 联动</h3>
+              <code class="card-id-tag">SignalSpectrum</code>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="SignalSpectrum">✅ 保留</button>
+          </div>
+          <p class="card-explain">上方合成波形叠加不同频率成分，下方频谱柱实时同步跳起，把“时间里的波动”直观翻译成“频率里的配方”。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>傅里叶级数、滤波去噪、脑波频段拆解</div>
+            <div><span class="fit-label upgrade">改造重点：</span>时域波形与频谱柱实时同步（3D 曲面按需挂 Manim 切片）</div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage stage-math" id="stage-m8">
+              <div class="stage-badge">SignalSpectrum · FFT</div>
+              <svg width="100%" height="100%" viewBox="0 0 560 290" id="m8-svg">
+                <!-- Time domain zone -->
+                <text x="34" y="34" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="10.5">TIME DOMAIN · x(t) = Σ a_k sin(2π f_k t)</text>
+                <line x1="34" y1="86" x2="526" y2="86" stroke="rgba(242,239,233,0.16)" stroke-width="1" />
+                <path id="m8-wave" d="" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" />
+
+                <!-- Divider -->
+                <line x1="34" y1="146" x2="526" y2="146" stroke="rgba(242,239,233,0.12)" stroke-width="1" stroke-dasharray="3 4" />
+
+                <!-- Frequency domain zone -->
+                <text x="34" y="168" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="10.5">FFT SPECTRUM · |X(f)|</text>
+                <line x1="48" y1="248" x2="516" y2="248" stroke="rgba(242,239,233,0.28)" stroke-width="1.2" />
+                <g id="m8-bars"></g>
+              </svg>
+              <div class="m8-manim-note">注：常规 2D 频谱全由 GSAP 实时渲染；极少数 3D 连续曲面可按需挂接本机 Manim 切片</div>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <button type="button" class="ctrl-btn is-active" data-m8-harm="2">基频 2Hz</button>
+                <button type="button" class="ctrl-btn is-active" data-m8-harm="5">3倍频 5Hz</button>
+                <button type="button" class="ctrl-btn" data-m8-harm="9">高频 9Hz</button>
+              </div>
+              <button type="button" class="replay-btn" data-replay="m8">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 2: PSYCH · 心理与认知神经 (8 件)
+         ================================================================ -->
+    <section class="pack-panel" id="panel-psych" data-tab-panel="psych">
+      <div class="pack-header">
+        <div class="pack-title-wrap">
+          <span class="pack-kicker">PACK 02 · PSYCHOLOGY &amp; COGNITIVE NEUROSCIENCE</span>
+          <h2 class="pack-title">Psych · 心理与认知神经（8 件）</h2>
+        </div>
+        <span class="pack-desc">主舞台：#FAF9F6 暖白期刊纸 · 海军蓝 #1E3A5F / 陶土红 #B85042 / 鼠尾草绿 #4A7C59 / 琥珀 #B06A12</span>
+      </div>
+
+      <div class="cards-grid">
+
+        <!-- P1: EditorialStage + EditorialBlock -->
+        <article class="comp-card" data-pack="psych" data-comp-id="EditorialStageAndBlock" data-comp-name="暖白期刊跨页 + 无框排版块">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="card-index">P1</span>
+              <h3 class="card-name">暖白期刊跨页 + 无框排版块</h3>
+              <code class="card-id-tag">EditorialStage + EditorialBlock</code>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="EditorialStageAndBlock">✅ 保留</button>
+          </div>
+          <p class="card-explain">借鉴 Nature Reviews 期刊排版：暖白纸面上用“左侧细竖线 + 衬线眉标 + 留白”组织论点，彻底告别圆角白卡。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>理论机制对比、实验结论总结、综述式讲义</div>
+            <div><span class="fit-label upgrade">改造重点：</span>砍掉旧版圆角投影卡片，改用左细竖线+衬线眉标</div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage stage-psych" id="stage-p1">
+              <div class="stage-badge">Nature Reviews · #FAF9F6</div>
+              <div class="p1-inner">
+                <div class="p1-journal-head">
+                  <span class="p1-journal-brand">COGNITIVE NEUROSCIENCE · PLATE 02</span>
+                  <span class="p1-journal-meta">DUAL-PROCESS CONTROL</span>
+                </div>
+                <div class="p1-columns" id="p1-columns">
+                  <div class="p1-block" id="p1-col-1">
+                    <span class="p1-kicker">EXPLICIT STRATEGY</span>
+                    <h4 class="p1-block-title">显式认知重评</h4>
+                    <p class="p1-block-body">依赖前额叶工作记忆容量，起效快但耗费注意资源，受双任务干扰。</p>
+                  </div>
+                  <div class="p1-block is-terracotta" id="p1-col-2">
+                    <span class="p1-kicker">IMPLICIT ADAPTATION</span>
+                    <h4 class="p1-block-title">隐式感觉运动适应</h4>
+                    <p class="p1-block-body">由小脑预测误差缓慢驱动，无意识自动发生，消退慢且抗干扰极强。</p>
+                  </div>
+                </div>
+                <div class="p1-footer-note">
+                  <span id="p1-mode-note">当前：无框期刊排版（呼吸感充足、视线直接读内容）</span>
+                  <span style="font-family:var(--font-mono);">Fig. 1a</span>
+                </div>
+              </div>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <button type="button" class="ctrl-btn is-active" data-p1-mode="new">新版：无框左竖线 EditorialBlock</button>
+                <button type="button" class="ctrl-btn" data-p1-mode="old">旧版：白底圆角投影卡</button>
+              </div>
+              <button type="button" class="replay-btn" data-replay="p1">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- P2: BrainSchematic + SignalBeam -->
+        <article class="comp-card" data-pack="psych" data-comp-id="BrainSchematicAndSignalBeam" data-comp-name="脑区解剖与脉冲通路">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="card-index">P2</span>
+              <h3 class="card-name">脑区解剖与脉冲通路</h3>
+              <code class="card-id-tag">BrainSchematic + SignalBeam</code>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="BrainSchematicAndSignalBeam">✅ 保留</button>
+          </div>
+          <p class="card-explain">极简矢状脑轮廓标出核心脑区与损伤叉号，让信号脉冲沿绕行通路平滑流动，一秒讲清代偿神经回路。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>盲视皮层下通路、脑损伤功能代偿、神经环路</div>
+            <div><span class="fit-label upgrade">改造重点：</span>6 个干净 ROI 节点 + MotionPath 脉冲沿解剖弧线传导</div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage stage-psych" id="stage-p2">
+              <div class="stage-badge">BrainSchematic</div>
+              <svg width="100%" height="100%" viewBox="0 0 560 290" id="p2-svg">
+                <!-- Clean Sagittal Brain Outline -->
+                <path d="M 122 184 C 95 162, 92 104, 134 68 C 176 34, 266 28, 344 46 C 414 62, 464 106, 462 158 C 460 198, 424 220, 386 218 C 362 216, 346 204, 326 206 C 300 208, 286 238, 258 242 C 232 246, 222 224, 212 212 C 186 212, 148 206, 122 184 Z" fill="rgba(30,58,95,0.045)" stroke="#1E3A5F" stroke-width="1.8" />
+                <!-- Subcortical outline -->
+                <path d="M 222 152 C 248 128, 294 128, 316 154 C 304 176, 256 180, 222 152 Z" fill="rgba(74,124,89,0.08)" stroke="rgba(28,36,48,0.22)" stroke-width="1.1" stroke-dasharray="3 3" />
+
+                <!-- V1 Main Route (attenuated in lesion mode) -->
+                <path id="p2-v1-path" d="M 218 148 Q 315 142 418 158 Q 375 112 318 106" fill="none" stroke="rgba(184,80,66,0.34)" stroke-width="1.8" stroke-dasharray="4 4" />
+                <!-- Subcortical Bypass Route -->
+                <path id="p2-bypass-path" d="M 218 148 Q 252 178 278 164 Q 306 146 318 106 Q 260 80 182 96" fill="none" stroke="rgba(30,58,95,0.28)" stroke-width="1.8" />
+                <path id="p2-bypass-trail" d="M 218 148 Q 252 178 278 164 Q 306 146 318 106 Q 260 80 182 96" fill="none" stroke="#4A7C59" stroke-width="2.6" stroke-linecap="round" />
+
+                <!-- Traveling Signal Beam -->
+                <circle id="p2-pulse" cx="0" cy="0" r="5" fill="#4A7C59" stroke="#FAF9F6" stroke-width="1.5" transform="translate(218, 148)" />
+
+                <!-- ROI Nodes -->
+                <g font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">
+                  <circle cx="218" cy="148" r="5.5" fill="#FAF9F6" stroke="#1E3A5F" stroke-width="2" />
+                  <text x="205" y="138" text-anchor="end" fill="#1E3A5F">LGN</text>
+
+                  <circle cx="256" cy="176" r="5.5" fill="#FAF9F6" stroke="#4A7C59" stroke-width="2" />
+                  <text x="256" y="196" text-anchor="middle" fill="#4A7C59">SC</text>
+
+                  <circle cx="288" cy="154" r="5.5" fill="#FAF9F6" stroke="#4A7C59" stroke-width="2" />
+                  <text x="302" y="170" fill="#4A7C59">Pulvinar</text>
+
+                  <circle cx="318" cy="106" r="6" fill="#FAF9F6" stroke="#1E3A5F" stroke-width="2" />
+                  <text x="330" y="101" fill="#1E3A5F">MT/V5</text>
+
+                  <circle cx="182" cy="96" r="6" fill="#FAF9F6" stroke="#1E3A5F" stroke-width="2" />
+                  <text x="182" y="81" text-anchor="middle" fill="#1E3A5F">DLPFC</text>
+
+                  <!-- V1 Lesion Node -->
+                  <circle cx="418" cy="158" r="8" fill="rgba(184,80,66,0.14)" stroke="#B85042" stroke-width="1.8" />
+                  <g id="p2-lesion-x" stroke="#B85042" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="412" y1="152" x2="424" y2="164" />
+                    <line x1="424" y1="152" x2="412" y2="164" />
+                  </g>
+                  <text x="418" y="180" text-anchor="middle" fill="#B85042" id="p2-v1-label">V1 损伤阻断</text>
+                </g>
+                <text id="p2-caption" x="28" y="272" fill="#586170" font-family="Inter, sans-serif" font-size="11.5">通路状态：V1 受损后，视觉脉冲经 SC → Pulvinar → MT/V5 绕行至前额叶</text>
+              </svg>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <button type="button" class="ctrl-btn is-active" data-p2-mode="lesion">V1 损伤：皮层下旁路激活</button>
+                <button type="button" class="ctrl-btn" data-p2-mode="intact">正常态：V1 主通路</button>
+              </div>
+              <button type="button" class="replay-btn" data-replay="p2">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- P3: ParadigmTimeline -->
+        <article class="comp-card" data-pack="psych" data-comp-id="ParadigmTimeline" data-comp-name="实验试次范式轴">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="card-index">P3</span>
+              <h3 class="card-name">实验试次范式轴</h3>
+              <code class="card-id-tag">ParadigmTimeline</code>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="ParadigmTimeline">✅ 保留</button>
+          </div>
+          <p class="card-explain">把心理实验单个试次的时序阶段排在水平时间轴上，配极简微图标逐拍亮起，观众不用看长文字就能秒懂任务流程。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>运动适应、视觉掩蔽、注意力线索范式讲解</div>
+            <div><span class="fit-label upgrade">改造重点：</span>加入试次微图标 + 毫秒标尺游标逐拍推进</div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage stage-psych" id="stage-p3">
+              <div class="stage-badge">ParadigmTimeline</div>
+              <svg width="100%" height="100%" viewBox="0 0 560 290" id="p3-svg">
+                <text x="34" y="42" fill="#1E3A5F" font-family="Georgia, serif" font-size="13" font-weight="600">单试次范式流 · VISUOMOTOR ROTATION TRIAL</text>
+                <!-- Horizontal Axis & Playhead -->
+                <line x1="48" y1="196" x2="512" y2="196" stroke="rgba(28,36,48,0.26)" stroke-width="1.6" />
+                <line id="p3-progress-line" x1="48" y1="196" x2="512" y2="196" stroke="#B85042" stroke-width="2.4" />
+
+                <!-- 4 Paradigm Steps -->
+                <g class="p3-step" data-p3-idx="0">
+                  <rect x="44" y="72" width="102" height="102" rx="4" fill="#FFFFFF" stroke="rgba(28,36,48,0.16)" stroke-width="1.2" />
+                  <!-- Crosshair icon -->
+                  <line x1="95" y1="100" x2="95" y2="122" stroke="#1E3A5F" stroke-width="2" />
+                  <line x1="84" y1="111" x2="106" y2="111" stroke="#1E3A5F" stroke-width="2" />
+                  <text x="95" y="148" text-anchor="middle" fill="#1C2430" font-family="Inter, sans-serif" font-size="12" font-weight="600">注视点 +</text>
+                  <text x="95" y="164" text-anchor="middle" fill="#586170" font-family="JetBrains Mono, monospace" font-size="10">500 ms</text>
+                  <circle cx="95" cy="196" r="5" fill="#FAF9F6" stroke="#1E3A5F" stroke-width="2" />
+                </g>
+
+                <g class="p3-step" data-p3-idx="1">
+                  <rect x="168" y="72" width="102" height="102" rx="4" fill="#FFFFFF" stroke="rgba(28,36,48,0.16)" stroke-width="1.2" />
+                  <!-- Rotated cursor icon -->
+                  <circle cx="219" cy="111" r="14" fill="none" stroke="rgba(184,80,66,0.35)" stroke-width="1.3" stroke-dasharray="3 2" />
+                  <path d="M 219 111 L 231 98" stroke="#B85042" stroke-width="2.2" stroke-linecap="round" />
+                  <circle cx="231" cy="98" r="3" fill="#B85042" />
+                  <text x="219" y="148" text-anchor="middle" fill="#1C2430" font-family="Inter, sans-serif" font-size="12" font-weight="600">光标旋转 +45°</text>
+                  <text x="219" y="164" text-anchor="middle" fill="#B85042" font-family="JetBrains Mono, monospace" font-size="10">1200 ms</text>
+                  <circle cx="219" cy="196" r="5" fill="#FAF9F6" stroke="#1E3A5F" stroke-width="2" />
+                </g>
+
+                <g class="p3-step" data-p3-idx="2">
+                  <rect x="292" y="72" width="102" height="102" rx="4" fill="#FFFFFF" stroke="rgba(28,36,48,0.16)" stroke-width="1.2" />
+                  <!-- Reach reaction icon -->
+                  <path d="M 326 122 Q 340 104 358 98" fill="none" stroke="#4A7C59" stroke-width="2.2" stroke-linecap="round" />
+                  <circle cx="358" cy="98" r="4" fill="#4A7C59" />
+                  <text x="343" y="148" text-anchor="middle" fill="#1C2430" font-family="Inter, sans-serif" font-size="12" font-weight="600">伸手反应 RT</text>
+                  <text x="343" y="164" text-anchor="middle" fill="#4A7C59" font-family="JetBrains Mono, monospace" font-size="10">800 ms</text>
+                  <circle cx="343" cy="196" r="5" fill="#FAF9F6" stroke="#1E3A5F" stroke-width="2" />
+                </g>
+
+                <g class="p3-step" data-p3-idx="3">
+                  <rect x="416" y="72" width="102" height="102" rx="4" fill="#FFFFFF" stroke="rgba(28,36,48,0.16)" stroke-width="1.2" />
+                  <!-- No-feedback blank circle -->
+                  <circle cx="467" cy="111" r="11" fill="none" stroke="#586170" stroke-width="1.6" stroke-dasharray="3 3" />
+                  <line x1="459" y1="119" x2="475" y2="103" stroke="#586170" stroke-width="1.5" />
+                  <text x="467" y="148" text-anchor="middle" fill="#1C2430" font-family="Inter, sans-serif" font-size="12" font-weight="600">无反馈 No-FB</text>
+                  <text x="467" y="164" text-anchor="middle" fill="#586170" font-family="JetBrains Mono, monospace" font-size="10">600 ms</text>
+                  <circle cx="467" cy="196" r="5" fill="#FAF9F6" stroke="#1E3A5F" stroke-width="2" />
+                </g>
+
+                <text x="48" y="236" fill="#586170" font-family="JetBrains Mono, monospace" font-size="10.5">0 ms</text>
+                <text x="478" y="236" fill="#586170" font-family="JetBrains Mono, monospace" font-size="10.5">3100 ms</text>
+                <text id="p3-active-note" x="280" y="264" text-anchor="middle" fill="#1E3A5F" font-family="Inter, sans-serif" font-size="12" font-weight="500">当前阶段：1 / 4 注视准备期</text>
+              </svg>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <span style="font-size:11.5px; color:var(--shell-muted);">逐拍高亮每个试次节点，替代大段文字说明实验流程</span>
+              </div>
+              <button type="button" class="replay-btn" data-replay="p3">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- P4: GroupStatPlot -->
+        <article class="comp-card" data-pack="psych" data-comp-id="GroupStatPlot" data-comp-name="期刊三线误差棒图">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="card-index">P4</span>
+              <h3 class="card-name">期刊三线误差棒图</h3>
+              <code class="card-id-tag">GroupStatPlot</code>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="GroupStatPlot">✅ 保留</button>
+          </div>
+          <p class="card-explain">严格遵循期刊 Booktabs 三线规矩（无外围方框），配莫兰迪色柱、误差须、随机基线与自动画出的显著性支架。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>多组行为准确率、反应时、消融实验结果汇报</div>
+            <div><span class="fit-label upgrade">改造重点：</span>去外框用三线横规 + DrawSVG 显著性星号支架</div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage stage-psych" id="stage-p4">
+              <div class="stage-badge">GroupStatPlot · Booktabs</div>
+              <svg width="100%" height="100%" viewBox="0 0 560 290" id="p4-svg">
+                <text x="58" y="30" fill="#1C2430" font-family="Georgia, serif" font-size="13" font-weight="600">提取正确率对比 · RECALL ACCURACY (%)</text>
+                <!-- Booktabs top & bottom horizontal rules (NO side walls!) -->
+                <line x1="58" y1="44" x2="512" y2="44" stroke="#1C2430" stroke-width="1.5" />
+                <line x1="58" y1="226" x2="512" y2="226" stroke="#1C2430" stroke-width="1.5" />
+                <!-- Chance baseline -->
+                <line x1="58" y1="156" x2="512" y2="156" stroke="#8A4E08" stroke-width="1.2" stroke-dasharray="4 4" />
+                <text x="512" y="149" text-anchor="end" fill="#8A4E08" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">随机基线 50%</text>
+                <!-- Y labels -->
+                <g font-family="JetBrains Mono, monospace" font-size="10" fill="#586170" text-anchor="end">
+                  <text x="50" y="54">100%</text>
+                  <text x="50" y="159">50%</text>
+                  <text x="50" y="229">0%</text>
+                </g>
+
+                <!-- Bars (anchor at y=226) -->
+                <rect id="p4-bar-1" x="100" y="148" width="66" height="78" fill="#8D99AE" opacity="0.82" />
+                <rect id="p4-bar-2" x="224" y="114" width="66" height="112" fill="#1E3A5F" opacity="0.90" />
+                <rect id="p4-bar-3" x="348" y="88" width="66" height="138" fill="#4A7C59" opacity="0.92" />
+
+                <!-- Error whiskers -->
+                <g id="p4-whiskers" stroke="#1C2430" stroke-width="1.6">
+                  <line x1="133" y1="134" x2="133" y2="162" /><line x1="126" y1="134" x2="140" y2="134" /><line x1="126" y1="162" x2="140" y2="162" />
+                  <line x1="257" y1="101" x2="257" y2="127" /><line x1="250" y1="101" x2="264" y2="101" /><line x1="250" y1="127" x2="264" y2="127" />
+                  <line x1="381" y1="77" x2="381" y2="99" /><line x1="374" y1="77" x2="388" y2="77" /><line x1="374" y1="99" x2="388" y2="99" />
+                </g>
+
+                <!-- Significance bracket -->
+                <path id="p4-sig-bracket" d="M 133 124 L 133 70 L 381 70 L 381 73" fill="none" stroke="#B85042" stroke-width="1.6" />
+                <text id="p4-sig-text" x="257" y="61" text-anchor="middle" fill="#B85042" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" opacity="0">*** p &lt; 0.001 (d = 1.18)</text>
+
+                <!-- X labels -->
+                <g font-family="Inter, sans-serif" font-size="11.5" fill="#1C2430" text-anchor="middle" font-weight="500">
+                  <text x="133" y="246">重复朗读组</text>
+                  <text x="257" y="246">线索提示组</text>
+                  <text x="381" y="246">闭卷提取组</text>
+                </g>
+              </svg>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <span style="font-size:11.5px; color:var(--shell-muted);">无侧边竖框，三线净版直接体现统计学差异</span>
+              </div>
+              <button type="button" class="replay-btn" data-replay="p4">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- P5: SignalTrace -->
+        <article class="comp-card" data-pack="psych" data-comp-id="SignalTrace" data-comp-name="多通道 EEG / ERP 波形">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="card-index">P5</span>
+              <h3 class="card-name">多通道 EEG / ERP 波形</h3>
+              <code class="card-id-tag">SignalTrace</code>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="SignalTrace">✅ 保留</button>
+          </div>
+          <p class="card-explain">同步展开 Fz、Cz、Pz 三道脑电波形，并给 N170、P300 等核心时间窗打上淡色带，潜伏期与波幅差异一目了然。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>ERP 波形对比、关键潜伏期时间窗标记</div>
+            <div><span class="fit-label upgrade">改造重点：</span>三通道零点对齐 + DrawSVG 描波 + 色带高亮成分窗</div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage stage-psych" id="stage-p5">
+              <div class="stage-badge">SignalTrace · EEG/ERP</div>
+              <svg width="100%" height="100%" viewBox="0 0 560 290" id="p5-svg">
+                <!-- Component time windows -->
+                <rect id="p5-win-n170" x="192" y="42" width="44" height="206" fill="rgba(184,80,66,0.12)" />
+                <text x="214" y="36" text-anchor="middle" fill="#B85042" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">N170</text>
+                <rect id="p5-win-p300" x="288" y="42" width="66" height="206" fill="rgba(30,58,95,0.10)" />
+                <text x="321" y="36" text-anchor="middle" fill="#1E3A5F" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">P300</text>
+
+                <!-- Stimulus onset line (0 ms) -->
+                <line x1="126" y1="42" x2="126" y2="248" stroke="#1C2430" stroke-width="1.2" stroke-dasharray="3 3" />
+                <text x="126" y="264" text-anchor="middle" fill="#1C2430" font-family="JetBrains Mono, monospace" font-size="10">0 ms 刺激出现</text>
+                <text x="488" y="264" text-anchor="end" fill="#586170" font-family="JetBrains Mono, monospace" font-size="10">+800 ms</text>
+
+                <!-- 3 Channel Baselines & Labels -->
+                <text x="58" y="84" fill="#1E3A5F" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">Fz</text>
+                <line x1="82" y1="80" x2="500" y2="80" stroke="rgba(28,36,48,0.16)" stroke-width="1" />
+
+                <text x="58" y="148" fill="#4A7C59" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">Cz</text>
+                <line x1="82" y1="144" x2="500" y2="144" stroke="rgba(28,36,48,0.16)" stroke-width="1" />
+
+                <text x="58" y="212" fill="#B85042" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">Pz</text>
+                <line x1="82" y1="208" x2="500" y2="208" stroke="rgba(28,36,48,0.16)" stroke-width="1" />
+
+                <!-- EEG Waveforms -->
+                <path id="p5-wave-fz" d="M 82 80 L 126 80 Q 150 76 170 84 Q 196 102 214 96 Q 238 72 268 74 Q 302 58 326 62 Q 368 82 418 78 L 500 80" fill="none" stroke="#1E3A5F" stroke-width="2.1" stroke-linecap="round" />
+                <path id="p5-wave-cz" d="M 82 144 L 126 144 Q 152 140 174 148 Q 198 164 214 158 Q 242 136 276 132 Q 312 104 332 112 Q 374 148 424 142 L 500 144" fill="none" stroke="#4A7C59" stroke-width="2.1" stroke-linecap="round" />
+                <path id="p5-wave-pz" d="M 82 208 L 126 208 Q 152 204 176 212 Q 200 228 216 222 Q 246 196 278 184 Q 316 154 336 164 Q 382 212 434 206 L 500 208" fill="none" stroke="#B85042" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <span style="font-size:11.5px; color:var(--shell-muted);">DrawSVG 三通道同步展开，Pz 在 P300 窗显著抬升</span>
+              </div>
+              <button type="button" class="replay-btn" data-replay="p5">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- P6: RDMHeatmap -->
+        <article class="comp-card" data-pack="psych" data-comp-id="RDMHeatmap" data-comp-name="表征相似性矩阵热图">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="card-index">P6</span>
+              <h3 class="card-name">表征相似性矩阵热图</h3>
+              <code class="card-id-tag">RDMHeatmap</code>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="RDMHeatmap">✅ 保留</button>
+          </div>
+          <p class="card-explain">用克制的莫兰迪蓝灰阶色块呈现脑激活模式相似度，对角线附近的类别聚类区块直接浮现，不加刺眼彩虹色。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>表征相似性分析 RSA、概念空间聚类、混淆矩阵</div>
+            <div><span class="fit-label upgrade">改造重点：</span>莫兰迪学术色阶 + 区块逐格揭晓 + 类别括号</div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage stage-psych" id="stage-p6">
+              <div class="stage-badge">RDMHeatmap · RSA</div>
+              <div class="p6-inner">
+                <div class="p6-matrix-area">
+                  <div class="p6-top-labels">
+                    <span>生物类 (3)</span>
+                    <span>工具类 (3)</span>
+                  </div>
+                  <div class="p6-left-labels">
+                    <span>生物类</span>
+                    <span>工具类</span>
+                  </div>
+                  <div class="p6-grid" id="p6-grid"></div>
+                </div>
+                <div class="p6-info">
+                  <h4 class="p6-title">腹侧颞叶表征相似性矩阵</h4>
+                  <div class="p6-legend">
+                    <span>低 0.0</span>
+                    <div class="p6-ramp"></div>
+                    <span>高 1.0</span>
+                  </div>
+                  <div class="p6-readout" id="p6-readout">
+                    移至任意色块查看两类刺激的神经模式相似度。对角两块呈现清晰的类别聚类。
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <span style="font-size:11.5px; color:var(--shell-muted);">支持悬停检查单个单元格相似度 r 值</span>
+              </div>
+              <button type="button" class="replay-btn" data-replay="p6">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- P7: DDMAccumulator -->
+        <article class="comp-card" data-pack="psych" data-comp-id="DDMAccumulator" data-comp-name="漂移扩散决策累加器">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="card-index">P7</span>
+              <h3 class="card-name">漂移扩散决策累加器</h3>
+              <code class="card-id-tag">DDMAccumulator</code>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="DDMAccumulator">✅ 保留</button>
+          </div>
+          <p class="card-explain">用上下决策边界和一条不断抖动累积的随机游走折线，直白演示大脑如何在证据充分时拍板并产生反应时。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>二选一感知决策、速度-准确率权衡、反应时建模</div>
+            <div><span class="fit-label upgrade">改造重点：</span>DrawSVG 描绘真实锯齿证据路径撞线触发决策</div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage stage-psych" id="stage-p7">
+              <div class="stage-badge">DDMAccumulator</div>
+              <svg width="100%" height="100%" viewBox="0 0 560 290" id="p7-svg">
+                <!-- Upper & Lower Decision Boundaries -->
+                <line x1="68" y1="64" x2="508" y2="64" stroke="#1E3A5F" stroke-width="2" />
+                <text x="68" y="54" fill="#1E3A5F" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">上边界 +a：选择 A</text>
+
+                <line x1="68" y1="226" x2="508" y2="226" stroke="#B85042" stroke-width="2" />
+                <text x="68" y="244" fill="#B85042" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">下边界 −a：选择 B</text>
+
+                <!-- Starting point z0 -->
+                <line x1="68" y1="145" x2="508" y2="145" stroke="rgba(28,36,48,0.16)" stroke-width="1" stroke-dasharray="3 4" />
+                <circle cx="68" cy="145" r="4" fill="#1C2430" />
+                <text x="58" y="149" text-anchor="end" fill="#586170" font-family="JetBrains Mono, monospace" font-size="10.5">z₀</text>
+
+                <!-- Mean drift vector dashed line -->
+                <line id="p7-drift-line" x1="68" y1="145" x2="350" y2="64" stroke="rgba(74,124,89,0.45)" stroke-width="1.5" stroke-dasharray="5 4" />
+                <text id="p7-drift-label" x="230" y="88" fill="#4A7C59" font-family="JetBrains Mono, monospace" font-size="10.5">平均漂移率 v = 0.80</text>
+
+                <!-- Stochastic random walk path -->
+                <path id="p7-walk-fast" d="M 68 145 L 88 139 L 106 146 L 126 130 L 146 134 L 166 116 L 188 122 L 210 101 L 232 106 L 254 88 L 278 93 L 302 74 L 326 78 L 348 64" fill="none" stroke="#1E3A5F" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+                <path id="p7-walk-slow" d="M 68 145 L 90 152 L 114 140 L 138 158 L 162 146 L 188 152 L 214 134 L 240 142 L 266 124 L 294 132 L 322 112 L 352 120 L 382 96 L 412 104 L 444 82 L 474 86 L 494 64" fill="none" stroke="#B06A12" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" opacity="0" />
+
+                <!-- Hit dot & RT callout -->
+                <g id="p7-hit-badge" opacity="0">
+                  <circle id="p7-hit-dot" cx="348" cy="64" r="5.5" fill="#4A7C59" stroke="#FAF9F6" stroke-width="2" />
+                  <line id="p7-rt-drop" x1="348" y1="64" x2="348" y2="226" stroke="rgba(74,124,89,0.45)" stroke-width="1.2" stroke-dasharray="3 3" />
+                  <text id="p7-rt-text" x="358" y="84" fill="#4A7C59" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">触发决策 · RT = 640 ms</text>
+                </g>
+              </svg>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <button type="button" class="ctrl-btn is-active" data-p7-speed="fast">高漂移率 v=0.80 (快且稳)</button>
+                <button type="button" class="ctrl-btn" data-p7-speed="slow">低漂移率 v=0.25 (犹豫慢)</button>
+              </div>
+              <button type="button" class="replay-btn" data-replay="p7">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- P8: CognitiveFlow Merge Comparison -->
+        <article class="comp-card" data-pack="psych" data-comp-id="CognitiveFlowMergeCompare" data-comp-name="CognitiveFlow 合并对比">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="card-index">P8</span>
+              <h3 class="card-name">CognitiveFlow 合并对比</h3>
+              <code class="card-id-tag">CognitiveFlow vs 通用 CausalGraph</code>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="CognitiveFlowMergeCompare">✅ 保留</button>
+          </div>
+          <p class="card-explain">对比“单独维护 CognitiveFlow”和“直接用通用 CausalGraph + SignalBeam 换暖白皮肤”——效果一致时建议砍掉重复组件。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">判断依据：</span>如果右侧换肤已满足需要，点「❌ 先砍掉」精简包体积</div>
+            <div><span class="fit-label upgrade">改造重点：</span>建议并入通用 CausalGraph + SignalBeam，避免重复造轮子</div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage stage-psych" id="stage-p8">
+              <div class="stage-badge" id="p8-badge">对比：合并入通用 CausalGraph</div>
+              <svg width="100%" height="100%" viewBox="0 0 560 290" id="p8-svg">
+                <text id="p8-header" x="28" y="50" fill="#1E3A5F" font-family="Georgia, serif" font-size="13" font-weight="600">方案 A（推荐）：通用 CausalGraph + SignalBeam 自动换 Psych 皮肤</text>
+
+                <!-- Flow paths -->
+                <path id="p8-path-1" d="M 142 136 C 185 136, 195 136, 232 136" fill="none" stroke="rgba(30,58,95,0.28)" stroke-width="2" />
+                <path id="p8-path-2" d="M 328 136 C 365 136, 375 136, 418 136" fill="none" stroke="rgba(30,58,95,0.28)" stroke-width="2" />
+                <path id="p8-fb-path" d="M 465 166 C 420 226, 140 226, 95 166" fill="none" stroke="rgba(184,80,66,0.34)" stroke-width="1.6" stroke-dasharray="4 4" />
+
+                <!-- Traveling pulses -->
+                <circle id="p8-pulse-fwd" cx="0" cy="0" r="4.5" fill="#1E3A5F" transform="translate(142, 136)" />
+                <circle id="p8-pulse-fb" cx="0" cy="0" r="4" fill="#B85042" transform="translate(465, 166)" opacity="0" />
+
+                <!-- Nodes -->
+                <g id="p8-nodes">
+                  <rect x="44" y="106" width="98" height="60" rx="4" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.8" />
+                  <text x="93" y="132" text-anchor="middle" fill="#1C2430" font-family="Inter, sans-serif" font-size="12" font-weight="600">工作记忆</text>
+                  <text x="93" y="150" text-anchor="middle" fill="#586170" font-family="JetBrains Mono, monospace" font-size="10">WM BUFFER</text>
+
+                  <rect x="232" y="106" width="96" height="60" rx="4" fill="#FFFFFF" stroke="#4A7C59" stroke-width="1.8" />
+                  <text x="280" y="132" text-anchor="middle" fill="#1C2430" font-family="Inter, sans-serif" font-size="12" font-weight="600">注意门控</text>
+                  <text x="280" y="150" text-anchor="middle" fill="#4A7C59" font-family="JetBrains Mono, monospace" font-size="10">GATING</text>
+
+                  <rect x="418" y="106" width="98" height="60" rx="4" fill="#FFFFFF" stroke="#B85042" stroke-width="1.8" />
+                  <text x="467" y="132" text-anchor="middle" fill="#1C2430" font-family="Inter, sans-serif" font-size="12" font-weight="600">反应选择</text>
+                  <text x="467" y="150" text-anchor="middle" fill="#B85042" font-family="JetBrains Mono, monospace" font-size="10">RESPONSE</text>
+                </g>
+
+                <text x="280" y="218" text-anchor="middle" fill="#B85042" font-family="Inter, sans-serif" font-size="11">预测误差负反馈调节</text>
+                <text id="p8-verdict" x="280" y="262" text-anchor="middle" fill="#4A7C59" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">结论：外观与脉冲能力 100% 重合，合并进通用组件可省去一套维护成本</text>
+              </svg>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <button type="button" class="ctrl-btn is-active" data-p8-mode="merged">方案 A：并入通用 CausalGraph</button>
+                <button type="button" class="ctrl-btn" data-p8-mode="standalone">方案 B：保留独立 CognitiveFlow</button>
+              </div>
+              <button type="button" class="replay-btn" data-replay="p8">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 3: BIO · 生化与细胞生物学 (舞台 + 5大分子动作 + 4大资产抽屉)
+         ================================================================ -->
+    <section class="pack-panel" id="panel-bio" data-tab-panel="bio">
+      <div class="pack-header">
+        <div class="pack-title-wrap">
+          <span class="pack-kicker">PACK 03 · BIOCHEMISTRY &amp; CELL BIOLOGY</span>
+          <h2 class="pack-title">Bio · 生化与细胞生物学（舞台 + 分子动作 + 4 大抽屉）</h2>
+        </div>
+        <span class="pack-desc">主舞台：#F1E9DA 奶油包豪斯 · 浓墨 #141311 / 钴蓝 #1E4FA3 / 朱红 #B8381E / 深赭 #9A3F0D</span>
+      </div>
+
+      <div class="cards-grid">
+
+        <!-- B1: BauhausStage -->
+        <article class="comp-card" data-pack="bio" data-comp-id="BauhausStage" data-comp-name="奶油包豪斯舞台">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="card-index">B1</span>
+              <h3 class="card-name">奶油包豪斯舞台</h3>
+              <code class="card-id-tag">BauhausStage</code>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="BauhausStage">✅ 保留</button>
+          </div>
+          <p class="card-explain">用包豪斯奶油纸配浓墨结构分割线，用钴蓝、朱红、深赭三原色分别编码受体、能量与底物，古典又清晰。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>代谢通路、细胞机制、分子图谱全片画布</div>
+            <div><span class="fit-label upgrade">改造重点：</span>去霓虹暗底，改用高对比包豪斯奶油印刷感</div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage stage-bio" id="stage-b1">
+              <div class="stage-badge">Bauhaus · #F1E9DA</div>
+              <div class="b1-inner">
+                <div class="b1-header">
+                  <span class="b1-plate">BAUHAUS PLATE 01 · 色彩功能编码规范</span>
+                  <span class="b1-sub">对比度 &gt; 4.5:1</span>
+                </div>
+                <div class="b1-body">
+                  <div class="b1-legend-list">
+                    <div class="b1-legend-item">
+                      <span class="b1-swatch" style="background:#1E4FA3;"></span>
+                      <span>钴蓝 #1E4FA3：细胞膜 / 受体 / 模板链</span>
+                    </div>
+                    <div class="b1-legend-item">
+                      <span class="b1-swatch" style="background:#C84628;"></span>
+                      <span>朱红 #C84628：配体 / 高能键 / 催化切点</span>
+                    </div>
+                    <div class="b1-legend-item">
+                      <span class="b1-swatch" style="background:#B04B12;"></span>
+                      <span>深赭 #9A3F0D：辅基 / 磷酸基团 / 新生链</span>
+                    </div>
+                    <div class="b1-legend-item">
+                      <span class="b1-swatch" style="background:#1F5D40;"></span>
+                      <span>森林绿 #1F5D40：稳态产物 / 通道激活</span>
+                    </div>
+                  </div>
+                  <svg width="100%" height="145" viewBox="0 0 210 145" id="b1-svg">
+                    <line x1="10" y1="72" x2="200" y2="72" stroke="#141311" stroke-width="1.5" />
+                    <line x1="105" y1="12" x2="105" y2="132" stroke="#141311" stroke-width="1.5" />
+                    <circle id="b1-geo-1" cx="62" cy="48" r="24" fill="#1E4FA3" stroke="#141311" stroke-width="1.8" />
+                    <polygon id="b1-geo-2" points="148,22 178,72 118,72" fill="#C84628" stroke="#141311" stroke-width="1.8" />
+                    <rect id="b1-geo-3" x="44" y="84" width="36" height="36" fill="#B04B12" stroke="#141311" stroke-width="1.8" />
+                    <circle id="b1-geo-4" cx="148" cy="102" r="20" fill="#1F5D40" stroke="#141311" stroke-width="1.8" />
+                  </svg>
+                </div>
+                <div class="b1-footer">
+                  <span>粗细结构线明确分栏，零模糊霓虹外发光</span>
+                  <span style="font-family:var(--font-mono); font-weight:700;">BAUHAUS · GRID</span>
+                </div>
+              </div>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <span style="font-size:11.5px; color:var(--shell-muted);">几何块刚性入场，配合浓墨结构线构成教科书版式</span>
+              </div>
+              <button type="button" class="replay-btn" data-replay="b1">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- B2: DockLock + SnapInsert -->
+        <article class="comp-card" data-pack="bio" data-comp-id="DockLockAndSnapInsert" data-comp-name="配体-受体咬合 & 亚基插槽">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="card-index">B2</span>
+              <h3 class="card-name">配体-受体咬合 &amp; 亚基插槽</h3>
+              <code class="card-id-tag">DockLock + SnapInsert</code>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="DockLockAndSnapInsert">✅ 保留</button>
+          </div>
+          <p class="card-explain">配体对准受体凹槽带机械阻尼卡入，撞击瞬间激活受体构象并让下游亚基精准滑入插槽，结构互补感拉满。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>激素结合受体、酶-底物锁钥模型、复合体组装</div>
+            <div><span class="fit-label upgrade">改造重点：</span>物理卡扣阻尼 + 咬合接触脉冲 + 亚基同步插槽</div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage stage-bio" id="stage-b2">
+              <div class="stage-badge">DockLock + SnapInsert</div>
+              <svg width="100%" height="100%" viewBox="0 0 560 290" id="b2-svg">
+                <!-- Cell Membrane Band -->
+                <rect x="28" y="128" width="504" height="36" fill="rgba(30,79,163,0.12)" stroke="#141311" stroke-width="1.5" />
+                <text x="40" y="150" fill="#141311" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">脂双分子层</text>
+
+                <!-- Transmembrane Receptor with U-pocket -->
+                <path d="M 244 92 L 266 92 L 266 122 L 294 122 L 294 92 L 316 92 L 316 196 L 244 196 Z" fill="#1E4FA3" stroke="#141311" stroke-width="2" />
+                <text x="328" y="114" fill="#1E4FA3" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">跨膜受体</text>
+
+                <!-- Contact Lock Ring -->
+                <circle id="b2-lock-ring" cx="280" cy="108" r="14" fill="none" stroke="#C84628" stroke-width="2.4" opacity="0" />
+
+                <!-- Moving Ligand (DockLock) -->
+                <g id="b2-ligand">
+                  <path d="M 268 88 L 292 88 L 292 120 L 268 120 Z" fill="#C84628" stroke="#141311" stroke-width="1.8" />
+                  <circle cx="280" cy="76" r="12" fill="#C84628" stroke="#141311" stroke-width="1.8" />
+                  <text x="280" y="54" text-anchor="middle" fill="#B8381E" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">配体分子</text>
+                </g>
+
+                <!-- Subunit SnapInsert -->
+                <g id="b2-subunit">
+                  <rect x="256" y="198" width="48" height="30" rx="2" fill="#B04B12" stroke="#141311" stroke-width="1.8" />
+                  <text x="280" y="217" text-anchor="middle" fill="#FAF5EB" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">Gα</text>
+                </g>
+                <text id="b2-status" x="280" y="264" text-anchor="middle" fill="#141311" font-family="Inter, sans-serif" font-size="12" font-weight="600">1. 配体精确咬合 → 2. 下游 Gα 亚基插槽激活</text>
+              </svg>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <span style="font-size:11.5px; color:var(--shell-muted);">上锁瞬间触发胞内亚基联动插接</span>
+              </div>
+              <button type="button" class="replay-btn" data-replay="b2">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- B3: SlashCleave -->
+        <article class="comp-card" data-pack="bio" data-comp-id="SlashCleave" data-comp-name="酶切刀光 & ATP 断键">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="card-index">B3</span>
+              <h3 class="card-name">酶切刀光 &amp; ATP 断键</h3>
+              <code class="card-id-tag">SlashCleave</code>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="SlashCleave">✅ 保留</button>
+          </div>
+          <p class="card-explain">一道锐利斜切刀光斩断高能磷酸键，把 ATP 拆成 ADP 与游离磷酸基团，并带真实弹开后坐力。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>ATP 水解供能、酶切位点、前体蛋白激活</div>
+            <div><span class="fit-label upgrade">改造重点：</span>DrawSVG 斜切刀光 + 断键产物弹性后坐力分离</div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage stage-bio" id="stage-b3">
+              <div class="stage-badge">SlashCleave · ATP</div>
+              <svg width="100%" height="100%" viewBox="0 0 560 290" id="b3-svg">
+                <!-- Left group: Adenosine + 2 P (ADP) -->
+                <g id="b3-adp-group">
+                  <rect x="92" y="114" width="110" height="58" fill="#1E4FA3" stroke="#141311" stroke-width="2" />
+                  <text x="147" y="148" text-anchor="middle" fill="#FAF5EB" font-family="Inter, sans-serif" font-size="13" font-weight="700">腺苷 Adenosine</text>
+                  <line x1="202" y1="143" x2="226" y2="143" stroke="#141311" stroke-width="2.5" />
+                  <circle cx="248" cy="143" r="22" fill="#FAF5EB" stroke="#141311" stroke-width="2" />
+                  <text x="248" y="148" text-anchor="middle" fill="#141311" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">Pα</text>
+                  <line x1="270" y1="143" x2="294" y2="143" stroke="#141311" stroke-width="2.5" />
+                  <circle cx="316" cy="143" r="22" fill="#FAF5EB" stroke="#141311" stroke-width="2" />
+                  <text x="316" y="148" text-anchor="middle" fill="#141311" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">Pβ</text>
+                </g>
+
+                <!-- High-energy bond ~ -->
+                <path id="b3-bond" d="M 338 143 Q 350 132 362 143 Q 374 154 386 143" fill="none" stroke="#C84628" stroke-width="3.2" stroke-linecap="round" />
+
+                <!-- Right group: Terminal P_gamma (Pi) -->
+                <g id="b3-pi-group">
+                  <circle cx="410" cy="143" r="24" fill="#C84628" stroke="#141311" stroke-width="2" />
+                  <text x="410" y="148" text-anchor="middle" fill="#FAF5EB" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">Pγ</text>
+                </g>
+
+                <!-- Diagonal Cleave Slash -->
+                <path id="b3-slash" d="M 392 78 L 332 208" fill="none" stroke="#141311" stroke-width="4" stroke-linecap="round" />
+                <path id="b3-slash-glow" d="M 392 78 L 332 208" fill="none" stroke="#C84628" stroke-width="2" stroke-linecap="round" />
+
+                <text id="b3-result-label" x="280" y="246" text-anchor="middle" fill="#141311" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">ATP → ADP + Pi + ΔG（释放自由能）</text>
+              </svg>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <span style="font-size:11.5px; color:var(--shell-muted);">刀光划过高能键，释放磷酸基团并带轻微物理后坐力</span>
+              </div>
+              <button type="button" class="replay-btn" data-replay="b3">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- B4: DuplicateSplit -->
+        <article class="comp-card" data-pack="bio" data-comp-id="DuplicateSplit" data-comp-name="半保留复制 & 细胞分裂">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="card-index">B4</span>
+              <h3 class="card-name">半保留复制 &amp; 细胞分裂</h3>
+              <code class="card-id-tag">DuplicateSplit</code>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="DuplicateSplit">✅ 保留</button>
+          </div>
+          <p class="card-explain">母体结构先脉冲蓄力，再一分为二平滑拉出两个对称子代，用钴蓝旧链与深赭新链清楚展示“半保留复制”。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>DNA 半保留复制、细胞分裂、细胞器增殖</div>
+            <div><span class="fit-label upgrade">改造重点：</span>母体蓄力微搏 + 镜像对称分离 + 新旧链双色编码</div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage stage-bio" id="stage-b4">
+              <div class="stage-badge">DuplicateSplit · 1→2</div>
+              <svg width="100%" height="100%" viewBox="0 0 560 290" id="b4-svg">
+                <text x="280" y="42" text-anchor="middle" fill="#141311" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">SEMICONSERVATIVE REPLICATION · 1 → 2</text>
+
+                <!-- Left Daughter Unit -->
+                <g id="b4-left-unit" opacity="0">
+                  <rect x="218" y="84" width="124" height="122" rx="61" fill="#FAF5EB" stroke="#141311" stroke-width="2" />
+                  <!-- Old template strand (Cobalt) + New strand (Ochre) -->
+                  <path d="M 260 106 C 242 126, 282 146, 260 184" fill="none" stroke="#1E4FA3" stroke-width="4" stroke-linecap="round" />
+                  <path id="b4-left-new" d="M 294 106 C 276 126, 316 146, 294 184" fill="none" stroke="#B04B12" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 4" />
+                  <text id="b4-left-label" x="280" y="228" text-anchor="middle" fill="#1E4FA3" font-family="Inter, sans-serif" font-size="11" font-weight="700" opacity="0">子代 A（旧蓝 + 新赭）</text>
+                </g>
+
+                <!-- Right Daughter Unit -->
+                <g id="b4-right-unit" opacity="0">
+                  <rect x="218" y="84" width="124" height="122" rx="61" fill="#FAF5EB" stroke="#141311" stroke-width="2" />
+                  <path id="b4-right-new" d="M 266 106 C 248 126, 288 146, 266 184" fill="none" stroke="#B04B12" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 4" />
+                  <path d="M 300 106 C 282 126, 322 146, 300 184" fill="none" stroke="#1E4FA3" stroke-width="4" stroke-linecap="round" />
+                  <text id="b4-right-label" x="280" y="228" text-anchor="middle" fill="#9A3F0D" font-family="Inter, sans-serif" font-size="11" font-weight="700" opacity="0">子代 B（新赭 + 旧蓝）</text>
+                </g>
+
+                <!-- Center Parent Outline (pulses then fades as split completes) -->
+                <g id="b4-parent-unit">
+                  <rect x="210" y="78" width="140" height="134" rx="67" fill="#FAF5EB" stroke="#141311" stroke-width="2.4" />
+                  <path d="M 264 104 C 246 126, 286 148, 264 186" fill="none" stroke="#1E4FA3" stroke-width="4.2" stroke-linecap="round" />
+                  <path d="M 296 104 C 278 126, 318 148, 296 186" fill="none" stroke="#1E4FA3" stroke-width="4.2" stroke-linecap="round" />
+                  <text x="280" y="232" text-anchor="middle" fill="#141311" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">母体双链蓄力解旋</text>
+                </g>
+
+                <text x="280" y="264" text-anchor="middle" fill="#4D473E" font-family="Inter, sans-serif" font-size="11.5">每个子代都严格保留一半旧链（实线）与一半新链（虚线）</text>
+              </svg>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <span style="font-size:11.5px; color:var(--shell-muted);">对称分裂出双子代，新旧链颜色一眼可辨</span>
+              </div>
+              <button type="button" class="replay-btn" data-replay="b4">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- B5: ParticleStream + TransferArc -->
+        <article class="comp-card" data-pack="bio" data-comp-id="ParticleStreamAndTransferArc" data-comp-name="跨膜离子涌流 & 基团弧光递交">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="card-index">B5</span>
+              <h3 class="card-name">跨膜离子涌流 &amp; 基团弧光递交</h3>
+              <code class="card-id-tag">ParticleStream + TransferArc</code>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="ParticleStreamAndTransferArc">✅ 保留</button>
+          </div>
+          <p class="card-explain">左侧通道闸门打开后，离子粒子顺梯度穿膜涌流；右侧磷酸基团沿着抛物线弧光精确递交到目标酶活性位点。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>离子通道动作电位、磷酸化级联、电子传递链</div>
+            <div><span class="fit-label upgrade">改造重点：</span>通道门控开关联动涌流 + MotionPath 抛物线递交</div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage stage-bio" id="stage-b5">
+              <div class="stage-badge">ParticleStream + TransferArc</div>
+              <svg width="100%" height="100%" viewBox="0 0 560 290" id="b5-svg">
+                <!-- Left half: Transmembrane Ion Channel -->
+                <text x="140" y="52" text-anchor="middle" fill="#1E4FA3" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">PARTICLE STREAM · Na⁺ 涌流</text>
+                <rect x="28" y="122" width="84" height="34" fill="rgba(30,79,163,0.14)" stroke="#141311" stroke-width="1.4" />
+                <rect x="168" y="122" width="90" height="34" fill="rgba(30,79,163,0.14)" stroke="#141311" stroke-width="1.4" />
+                <!-- Channel walls -->
+                <rect x="108" y="100" width="16" height="78" fill="#1E4FA3" stroke="#141311" stroke-width="1.6" />
+                <rect x="156" y="100" width="16" height="78" fill="#1E4FA3" stroke="#141311" stroke-width="1.6" />
+                <!-- Channel Gate -->
+                <rect id="b5-gate-l" x="124" y="134" width="16" height="10" fill="#B04B12" stroke="#141311" stroke-width="1.2" />
+                <rect id="b5-gate-r" x="140" y="134" width="16" height="10" fill="#B04B12" stroke="#141311" stroke-width="1.2" />
+                <!-- Ion stream paths -->
+                <path id="b5-ion-p1" d="M 134 68 C 132 114, 138 164, 132 234" fill="none" stroke="none" />
+                <path id="b5-ion-p2" d="M 146 68 C 148 114, 142 164, 148 234" fill="none" stroke="none" />
+                <circle id="b5-ion-1" cx="0" cy="0" r="5" fill="#1E4FA3" stroke="#141311" stroke-width="1.2" transform="translate(134, 68)" />
+                <circle id="b5-ion-2" cx="0" cy="0" r="5" fill="#1F5D40" stroke="#141311" stroke-width="1.2" transform="translate(146, 68)" opacity="0" />
+                <circle id="b5-ion-3" cx="0" cy="0" r="5" fill="#1E4FA3" stroke="#141311" stroke-width="1.2" transform="translate(134, 68)" opacity="0" />
+                <text id="b5-gate-status" x="140" y="260" text-anchor="middle" fill="#1F5D40" font-family="Inter, sans-serif" font-size="11" font-weight="700">通道开启：Na⁺ 顺梯度涌入</text>
+
+                <!-- Center Divider -->
+                <line x1="278" y1="36" x2="278" y2="268" stroke="rgba(20,19,17,0.22)" stroke-width="1.4" />
+
+                <!-- Right half: TransferArc -->
+                <text x="418" y="52" text-anchor="middle" fill="#B8381E" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">TRANSFER ARC · 基团弧光递交</text>
+                <!-- Donor & Acceptor -->
+                <rect x="304" y="172" width="76" height="44" fill="#FAF5EB" stroke="#141311" stroke-width="1.8" />
+                <text x="342" y="198" text-anchor="middle" fill="#141311" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">ATP 供体</text>
+
+                <rect x="454" y="172" width="76" height="44" fill="#1F5D40" stroke="#141311" stroke-width="1.8" />
+                <text x="492" y="198" text-anchor="middle" fill="#FAF5EB" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">目标激酶</text>
+
+                <!-- Parabolic Transfer Arc -->
+                <path id="b5-arc-path" d="M 342 158 Q 418 86 492 158" fill="none" stroke="rgba(184,56,30,0.45)" stroke-width="2" stroke-dasharray="5 4" />
+                <g id="b5-pi-group" transform="translate(342, 158)">
+                  <circle cx="0" cy="0" r="13" fill="#C84628" stroke="#141311" stroke-width="1.6" />
+                  <text x="0" y="4" text-anchor="middle" fill="#FAF5EB" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">Pi</text>
+                </g>
+                <text x="418" y="260" text-anchor="middle" fill="#B8381E" font-family="Inter, sans-serif" font-size="11" font-weight="700">抛物线精确递交磷酸基团</text>
+              </svg>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <button type="button" class="ctrl-btn is-active" data-b5-gate="open">通道开启：离子涌流</button>
+                <button type="button" class="ctrl-btn" data-b5-gate="closed">通道关闭：阻断</button>
+              </div>
+              <button type="button" class="replay-btn" data-replay="b5">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- B6: 4 大细胞/分子资产抽屉总览 -->
+        <article class="comp-card" data-pack="bio" data-comp-id="BioAssetDrawers4" data-comp-name="4 大细胞/分子资产抽屉总览">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="card-index">B6</span>
+              <h3 class="card-name">4 大细胞/分子资产抽屉总览</h3>
+              <code class="card-id-tag">35+ 矢量资产收口为 4 大抽屉</code>
+            </div>
+            <button type="button" class="decision-btn" data-toggle-keep="BioAssetDrawers4">✅ 保留</button>
+          </div>
+          <p class="card-explain">把 35+ 现成矢量生物零件整理成 4 个清晰抽屉，做新课件时不用重画，直接按名称点名调用细胞器、膜通道与核酸。</p>
+          <div class="card-fit-row">
+            <div><span class="fit-label">适合：</span>快速拼装生化、分子生物学与细胞结构场景</div>
+            <div><span class="fit-label upgrade">改造重点：</span>统一包豪斯几何线宽与三原色，不逐个单列打扰</div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage stage-bio" id="stage-b6">
+              <div class="stage-badge">4 ASSET DRAWERS · 29+9</div>
+              <div class="b6-inner">
+                <div class="b6-grid">
+                  <button type="button" class="b6-drawer is-active" data-b6-drawer="0">
+                    <svg width="46" height="46" viewBox="0 0 48 48" style="flex:none;">
+                      <circle cx="24" cy="24" r="19" fill="none" stroke="#1E4FA3" stroke-width="2" />
+                      <circle cx="20" cy="22" r="7" fill="#1E4FA3" stroke="#141311" stroke-width="1.3" />
+                      <ellipse cx="33" cy="30" rx="7" ry="4" fill="#C84628" stroke="#141311" stroke-width="1.2" transform="rotate(-24 33 30)" />
+                    </svg>
+                    <div>
+                      <div class="b6-drawer-title">① 细胞宏观 <span class="b6-drawer-count">8 件</span></div>
+                      <div class="b6-drawer-items">细胞核 · 线粒体 · 高尔基体 · 内质网</div>
+                    </div>
+                  </button>
+
+                  <button type="button" class="b6-drawer" data-b6-drawer="1">
+                    <svg width="46" height="46" viewBox="0 0 48 48" style="flex:none;">
+                      <line x1="4" y1="18" x2="44" y2="18" stroke="#141311" stroke-width="1.8" />
+                      <line x1="4" y1="30" x2="44" y2="30" stroke="#141311" stroke-width="1.8" />
+                      <rect x="17" y="10" width="14" height="28" fill="#1E4FA3" stroke="#141311" stroke-width="1.5" />
+                      <circle cx="24" cy="24" r="3.5" fill="#FAF5EB" />
+                    </svg>
+                    <div>
+                      <div class="b6-drawer-title">② 膜与转运 <span class="b6-drawer-count">6 件</span></div>
+                      <div class="b6-drawer-items">脂双层 · 离子通道 · 载体蛋白 · 囊泡</div>
+                    </div>
+                  </button>
+
+                  <button type="button" class="b6-drawer" data-b6-drawer="2">
+                    <svg width="46" height="46" viewBox="0 0 48 48" style="flex:none;">
+                      <path d="M 14 8 C 34 16, 14 32, 34 40" fill="none" stroke="#1E4FA3" stroke-width="2.4" stroke-linecap="round" />
+                      <path d="M 34 8 C 14 16, 34 32, 14 40" fill="none" stroke="#B04B12" stroke-width="2.4" stroke-linecap="round" />
+                      <line x1="16" y1="16" x2="32" y2="16" stroke="#141311" stroke-width="1.4" />
+                      <line x1="16" y1="32" x2="32" y2="32" stroke="#141311" stroke-width="1.4" />
+                    </svg>
+                    <div>
+                      <div class="b6-drawer-title">③ 核酸表达 <span class="b6-drawer-count">9 件</span></div>
+                      <div class="b6-drawer-items">DNA 双螺旋 · mRNA · 核糖体 · 聚合酶</div>
+                    </div>
+                  </button>
+
+                  <button type="button" class="b6-drawer" data-b6-drawer="3">
+                    <svg width="46" height="46" viewBox="0 0 48 48" style="flex:none;">
+                      <rect x="7" y="17" width="14" height="14" fill="#1F5D40" stroke="#141311" stroke-width="1.5" />
+                      <circle cx="29" cy="24" r="6" fill="#FAF5EB" stroke="#141311" stroke-width="1.5" />
+                      <circle cx="40" cy="24" r="5" fill="#C84628" stroke="#141311" stroke-width="1.5" />
+                    </svg>
+                    <div>
+                      <div class="b6-drawer-title">④ 蛋白与能量 <span class="b6-drawer-count">6 件</span></div>
+                      <div class="b6-drawer-items">ATP/ADP · 激酶 · 受体口袋 · 别构酶</div>
+                    </div>
+                  </button>
+                </div>
+                <div class="b6-status-strip" id="b6-status-strip">
+                  <span>抽屉 ① 细胞宏观：细胞核、核孔、线粒体、粗面内质网、高尔基体、溶酶体、中心体、细胞骨架</span>
+                </div>
+              </div>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-subcontrols">
+                <span style="font-size:11.5px; color:var(--shell-muted);">点击上方 4 个抽屉可逐一检阅零件明细</span>
+              </div>
+              <button type="button" class="replay-btn" data-replay="b6">↻ 重播</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sticky Bottom Summary & Copy Bar -->
+  <footer class="bottom-bar">
+    <div class="bottom-inner">
+      <div class="bottom-status">
+        <span class="pack-tally-chip" id="kept-tally-chip">Math 8/8 · Psych 8/8 · Bio 6/6</span>
+        <span class="dropped-hint" id="dropped-hint">全部保留中，可随时点卡片右上角调整取舍</span>
+      </div>
+      <div class="bottom-actions">
+        <a class="nav-link" href="core_components_preview.html">通用 14 组件库</a>
+        <a class="nav-link" href="index.html">放映厅首页</a>
+        <button type="button" class="btn-ghost" id="reset-keep-btn" style="display:none;">全部恢复保留</button>
+        <button type="button" class="btn-primary" id="copy-list-btn">一键复制三科专属包清单</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Real Local GSAP 3.15.1 (Zero External CDNs) -->
+  <script src="real-gsap/node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="real-gsap/node_modules/gsap/dist/CustomEase.min.js"></script>
+  <script src="real-gsap/node_modules/gsap/dist/SplitText.min.js"></script>
+  <script src="real-gsap/node_modules/gsap/dist/DrawSVGPlugin.min.js"></script>
+  <script src="real-gsap/node_modules/gsap/dist/MorphSVGPlugin.min.js"></script>
+  <script src="real-gsap/node_modules/gsap/dist/MotionPathPlugin.min.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      if (typeof gsap === "undefined") {
+        console.error("GSAP failed to load from local dist.");
+        return;
+      }
+
+      gsap.registerPlugin(CustomEase, SplitText, DrawSVGPlugin, MorphSVGPlugin, MotionPathPlugin);
+
+      CustomEase.create("hfEO", "M0,0 C0.16,1 0.3,1 1,1");
+      CustomEase.create("hfIn", "M0,0 C0.55,0 0.85,0.2 1,1");
+      CustomEase.create("bauSnap", "M0,0 C0.12,1.12 0.28,1 1,1");
+
+      // =========================================================
+      // 1. KEEP / DROP DECISION STATE + STICKY BOTTOM BAR
+      // =========================================================
+      const compCards = Array.from(document.querySelectorAll(".comp-card"));
+      const stateKeep = new Map();
+      compCards.forEach((card) => stateKeep.set(card.dataset.compId, true));
+
+      const tallyChipEl = document.getElementById("kept-tally-chip");
+      const droppedHintEl = document.getElementById("dropped-hint");
+      const resetKeepBtn = document.getElementById("reset-keep-btn");
+      const copyListBtn = document.getElementById("copy-list-btn");
+
+      function refreshDecisionUI() {
+        const counts = {
+          math: { kept: 0, total: 0 },
+          psych: { kept: 0, total: 0 },
+          bio: { kept: 0, total: 0 }
+        };
+        const droppedNames = [];
+
+        compCards.forEach((card) => {
+          const pack = card.dataset.pack;
+          const id = card.dataset.compId;
+          const isKept = stateKeep.get(id);
+          counts[pack].total += 1;
+          if (isKept) counts[pack].kept += 1;
+          else droppedNames.push(card.dataset.compName);
+
+          card.classList.toggle("is-dropped", !isKept);
+          const btn = card.querySelector("[data-toggle-keep]");
+          if (btn) {
+            btn.classList.toggle("is-dropped", !isKept);
+            btn.textContent = isKept ? "✅ 保留" : "❌ 砍掉";
+          }
+        });
+
+        tallyChipEl.textContent =
+          `Math ${counts.math.kept}/${counts.math.total} · ` +
+          `Psych ${counts.psych.kept}/${counts.psych.total} · ` +
+          `Bio ${counts.bio.kept}/${counts.bio.total}`;
+
+        if (droppedNames.length === 0) {
+          droppedHintEl.textContent = "全部保留中，可随时点卡片右上角调整取舍";
+          resetKeepBtn.style.display = "none";
+        } else {
+          droppedHintEl.textContent = `已砍掉 ${droppedNames.length} 项：${droppedNames.join("、")}`;
+          resetKeepBtn.style.display = "inline-flex";
+        }
+      }
+
+      document.querySelectorAll("[data-toggle-keep]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.toggleKeep;
+          stateKeep.set(id, !stateKeep.get(id));
+          refreshDecisionUI();
+        });
+      });
+
+      resetKeepBtn.addEventListener("click", () => {
+        stateKeep.forEach((_, k) => stateKeep.set(k, true));
+        refreshDecisionUI();
+      });
+
+      copyListBtn.addEventListener("click", async () => {
+        const packMeta = [
+          { key: "math", title: "Math · 数学与动力学" },
+          { key: "psych", title: "Psych · 心理与认知神经" },
+          { key: "bio", title: "Bio · 生化与细胞生物学" }
+        ];
+        const lines = [`【study-video-studio 三科专属包筛选结果 (${tallyChipEl.textContent})】`, ""];
+
+        packMeta.forEach((pm) => {
+          const cards = compCards.filter((c) => c.dataset.pack === pm.key);
+          const kept = cards.filter((c) => stateKeep.get(c.dataset.compId));
+          const dropped = cards.filter((c) => !stateKeep.get(c.dataset.compId));
+          lines.push(`■ ${pm.title} (${kept.length}/${cards.length})`);
+          kept.forEach((c) => lines.push(`  ✅ ${c.dataset.compName} (\`${c.dataset.compId}\`)`));
+          dropped.forEach((c) => lines.push(`  ❌ [砍掉] ${c.dataset.compName} (\`${c.dataset.compId}\`)`));
+          lines.push("");
+        });
+
+        const summary = lines.join("\n");
+        let copied = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(summary);
+            copied = true;
+          } catch (_) {
+            copied = false;
+          }
+        }
+        if (!copied) {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = summary;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            copied = document.execCommand("copy");
+            document.body.removeChild(ta);
+          } catch (_) {
+            copied = false;
+          }
+        }
+        copyListBtn.classList.add("is-copied");
+        copyListBtn.textContent = copied ? "✓ 已复制三科清单" : "✓ 清单已准备";
+        setTimeout(() => {
+          copyListBtn.classList.remove("is-copied");
+          copyListBtn.textContent = "一键复制三科专属包清单";
+        }, 2000);
+      });
+
+      // =========================================================
+      // 2. STAGE CONTROLLERS & CLEAN TIMELINE HYGIENE
+      // =========================================================
+      const controllers = {};
+      const activeTimelines = {};
+      const tabStages = {
+        math: ["m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8"],
+        psych: ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8"],
+        bio: ["b1", "b2", "b3", "b4", "b5", "b6"]
+      };
+      const playedInCurrentVisit = new Set();
+
+      function resetStage(id) {
+        if (activeTimelines[id]) {
+          activeTimelines[id].kill();
+          activeTimelines[id] = null;
+        }
+        const stageEl = document.getElementById("stage-" + id);
+        if (stageEl) {
+          gsap.killTweensOf(stageEl.querySelectorAll("*"));
+        }
+      }
+
+      function killAllInPack(pack) {
+        (tabStages[pack] || []).forEach((id) => resetStage(id));
+      }
+
+      // =========================================================
+      // 3. MATH PACK (M1 - M8)
+      // =========================================================
+
+      // --- M1: DarkBoardStage ---
+      (function setupM1() {
+        const glow = document.getElementById("m1-new-glow");
+        const hud = document.getElementById("m1-old-hud");
+        const formula = document.getElementById("m1-formula");
+        const note = document.getElementById("m1-note");
+        const btns = Array.from(document.querySelectorAll("[data-m1-mode]"));
+        let mode = "new";
+
+        function applyMode() {
+          const isOld = mode === "old";
+          hud.classList.toggle("is-visible", isOld);
+          glow.style.opacity = isOld ? "0.18" : "1";
+          note.textContent = isOld
+            ? "旧版套了四角 HUD 括号与投影盒，视觉噪音瞬间抢走公式注意力。"
+            : "版面没有一圈一圈的装饰边框后，公式呼吸感与阅读焦点立刻拉开差距。";
+        }
+
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            mode = btn.dataset.m1Mode;
+            btns.forEach((b) => b.classList.toggle("is-active", b.dataset.m1Mode === mode));
+            applyMode();
+            controllers.m1();
+          });
+        });
+
+        controllers.m1 = function playM1() {
+          resetStage("m1");
+          applyMode();
+          gsap.set([formula, note], { opacity: 0, y: 12 });
+          const tl = gsap.timeline();
+          tl.to(formula, { opacity: 1, y: 0, duration: 0.65, ease: "hfEO" }, 0.06)
+            .to(note, { opacity: 1, y: 0, duration: 0.55, ease: "hfEO" }, 0.24);
+          activeTimelines.m1 = tl;
+        };
+      })();
+
+      // --- M2: FormulaBlock + TexMorph ---
+      (function setupM2() {
+        const tXs1 = document.getElementById("m2-t-xs1");
+        const tEimp = document.getElementById("m2-t-eimp");
+        const tEq = document.getElementById("m2-t-eq");
+        const tAs = document.getElementById("m2-t-as");
+        const tLp = document.getElementById("m2-t-lp");
+        const tErr = document.getElementById("m2-t-err");
+        const tRp = document.getElementById("m2-t-rp");
+        const tMinus = document.getElementById("m2-t-minus");
+        const tLambda = document.getElementById("m2-t-lambda");
+        const tDotXf = document.getElementById("m2-t-dotxf");
+        const loop = document.getElementById("m2-lambda-loop");
+        const stateLabel = document.getElementById("m2-state-label");
+        const btns = Array.from(document.querySelectorAll("[data-m2-pose]"));
+        let pose = "morph";
+
+        function setPoseAImmediate() {
+          stateLabel.textContent = "状态 A：慢系统状态更新方程  x_s(t+1) = A_s·x_s + B_s·(r − x_s)";
+          gsap.set(tXs1, { x: 46, opacity: 1, scale: 1 });
+          gsap.set(tEimp, { x: 46, opacity: 0, scale: 0.88 });
+          gsap.set(tEq, { x: 146, opacity: 1 });
+          gsap.set(tAs, { x: 176, opacity: 1, scale: 1 });
+          gsap.set(tLp, { x: 320, opacity: 1 });
+          gsap.set(tErr, { x: 334, opacity: 1 });
+          gsap.set(tRp, { x: 406, opacity: 1 });
+          gsap.set([tMinus, tLambda, tDotXf], { opacity: 0, y: 8 });
+          gsap.set(loop, { drawSVG: "0%", opacity: 0 });
+        }
+
+        function setPoseBImmediate() {
+          stateLabel.textContent = "状态 B：隐式误差重排  e_imp = r − x_s − λ·x_f";
+          gsap.set(tXs1, { x: 46, opacity: 0, scale: 0.88 });
+          gsap.set(tEimp, { x: 102, opacity: 1, scale: 1 });
+          gsap.set(tEq, { x: 170, opacity: 1 });
+          gsap.set(tAs, { x: 176, opacity: 0, scale: 0.88 });
+          gsap.set([tLp, tRp], { opacity: 0 });
+          gsap.set(tErr, { x: 204, opacity: 1 });
+          gsap.set(tMinus, { x: 288, opacity: 1, y: 0 });
+          gsap.set(tLambda, { x: 316, opacity: 1, y: 0 });
+          gsap.set(tDotXf, { x: 336, opacity: 1, y: 0 });
+          gsap.set(loop, { drawSVG: "100%", opacity: 1 });
+        }
+
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            pose = btn.dataset.m2Pose;
+            btns.forEach((b) => b.classList.toggle("is-active", b.dataset.m2Pose === pose));
+            controllers.m2();
+          });
+        });
+
+        controllers.m2 = function playM2() {
+          resetStage("m2");
+          if (pose === "a") {
+            setPoseAImmediate();
+            return;
+          }
+          if (pose === "b") {
+            setPoseAImmediate();
+            const tlB = gsap.timeline();
+            tlB.to(tXs1, { opacity: 0, y: -12, duration: 0.45, ease: "hfIn" }, 0.05)
+              .fromTo(tEimp, { x: 88, opacity: 0, y: 12 }, { x: 102, opacity: 1, y: 0, duration: 0.6, ease: "hfEO" }, 0.18)
+              .to([tAs, tLp, tRp], { opacity: 0, scale: 0.85, duration: 0.45, ease: "hfIn" }, 0.08)
+              .to(tEq, { x: 170, duration: 0.72, ease: "hfEO" }, 0.16)
+              .to(tErr, { x: 204, duration: 0.82, ease: "hfEO" }, 0.18)
+              .fromTo(tMinus, { x: 298, opacity: 0, y: 10 }, { x: 288, opacity: 1, y: 0, duration: 0.5, ease: "hfEO" }, 0.45)
+              .fromTo(tLambda, { x: 316, opacity: 0, y: 10 }, { x: 316, opacity: 1, y: 0, duration: 0.5, ease: "hfEO" }, 0.52)
+              .fromTo(tDotXf, { x: 344, opacity: 0, y: 10 }, { x: 336, opacity: 1, y: 0, duration: 0.5, ease: "hfEO" }, 0.58)
+              .set(loop, { opacity: 1 }, 0.88)
+              .to(loop, { drawSVG: "100%", duration: 0.65, ease: "hfEO" }, 0.90)
+              .add(() => {
+                stateLabel.textContent = "状态 B：隐式误差重排  e_imp = r − x_s − λ·x_f";
+              }, 0.5);
+            activeTimelines.m2 = tlB;
+            return;
+          }
+
+          setPoseAImmediate();
+          const tl = gsap.timeline({ repeat: -1, repeatDelay: 1.1 });
+          tl.to({}, { duration: 0.7 })
+            .to(tXs1, { opacity: 0, y: -12, duration: 0.45, ease: "hfIn" }, 0.7)
+            .fromTo(tEimp, { x: 88, opacity: 0, y: 12 }, { x: 102, opacity: 1, y: 0, duration: 0.6, ease: "hfEO" }, 0.85)
+            .to([tAs, tLp, tRp], { opacity: 0, scale: 0.85, duration: 0.45, ease: "hfIn" }, 0.72)
+            .to(tEq, { x: 170, duration: 0.75, ease: "hfEO" }, 0.82)
+            .to(tErr, { x: 204, duration: 0.85, ease: "hfEO" }, 0.85)
+            .fromTo(tMinus, { x: 298, opacity: 0, y: 10 }, { x: 288, opacity: 1, y: 0, duration: 0.5, ease: "hfEO" }, 1.15)
+            .fromTo(tLambda, { x: 316, opacity: 0, y: 10 }, { x: 316, opacity: 1, y: 0, duration: 0.5, ease: "hfEO" }, 1.22)
+            .fromTo(tDotXf, { x: 344, opacity: 0, y: 10 }, { x: 336, opacity: 1, y: 0, duration: 0.5, ease: "hfEO" }, 1.28)
+            .add(() => { stateLabel.textContent = "状态 B：隐式误差重排  e_imp = r − x_s − λ·x_f"; }, 1.2)
+            .set(loop, { opacity: 1 }, 1.55)
+            .to(loop, { drawSVG: "100%", duration: 0.65, ease: "hfEO" }, 1.58)
+            .to({}, { duration: 1.3 })
+            .to(loop, { opacity: 0, duration: 0.35 })
+            .to([tMinus, tLambda, tDotXf], { opacity: 0, y: 8, duration: 0.35 }, "<")
+            .to(tEimp, { opacity: 0, y: 10, duration: 0.35 }, "<")
+            .to(tXs1, { x: 46, opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "hfEO" }, ">-0.1")
+            .to(tEq, { x: 146, duration: 0.65, ease: "hfEO" }, "<")
+            .to(tErr, { x: 334, duration: 0.75, ease: "hfEO" }, "<")
+            .to([tAs, tLp, tRp], { opacity: 1, scale: 1, duration: 0.55, ease: "hfEO" }, "<0.12")
+            .add(() => { stateLabel.textContent = "状态 A：慢系统状态更新方程  x_s(t+1) = A_s·x_s + B_s·(r − x_s)"; }, "<");
+          activeTimelines.m2 = tl;
+        };
+      })();
+
+      // --- M3: CoordinatePlane ---
+      (function setupM3() {
+        const gridGroup = document.getElementById("m3-grid-group");
+        const curveEl = document.getElementById("m3-curve");
+        const tangentEl = document.getElementById("m3-tangent");
+        const dotEl = document.getElementById("m3-dot");
+        const readoutEl = document.getElementById("m3-readout");
+        const slider = document.getElementById("m3-warp-slider");
+        const warpVal = document.getElementById("m3-warp-val");
+
+        const tracker = { u: 0.25 };
+        let alpha = parseFloat(slider.value);
+
+        // Warped coordinate transform: input math (mx in [-1..4.5], my in [-1..2.5]) -> SVG (px, py)
+        function warpPoint(mx, my, a) {
+          const sx = 120 + mx * 78 + a * 18 * Math.sin(my * 1.4);
+          const sy = 185 - my * 62 - a * 16 * Math.sin(mx * 0.9);
+          return [sx, sy];
+        }
+
+        function fMath(mx) {
+          return 0.45 * Math.sin(mx * 1.25) + 0.22 * mx * mx * 0.32 + 0.35;
+        }
+
+        function renderScene() {
+          // 1. Rebuild warped grid
+          const paths = [];
+          for (let gx = -1; gx <= 5; gx += 0.5) {
+            let d = "";
+            for (let gy = -1.2; gy <= 2.6; gy += 0.25) {
+              const [px, py] = warpPoint(gx, gy, alpha);
+              d += (d ? " L " : "M ") + px.toFixed(1) + " " + py.toFixed(1);
+            }
+            paths.push(`<path d="${d}" fill="none" stroke="rgba(56,189,248,${gx % 1 === 0 ? 0.20 : 0.09})" stroke-width="1" />`);
+          }
+          for (let gy = -1; gy <= 2.5; gy += 0.5) {
+            let d = "";
+            for (let gx = -1; gx <= 5; gx += 0.25) {
+              const [px, py] = warpPoint(gx, gy, alpha);
+              d += (d ? " L " : "M ") + px.toFixed(1) + " " + py.toFixed(1);
+            }
+            paths.push(`<path d="${d}" fill="none" stroke="rgba(56,189,248,${gy % 1 === 0 ? 0.20 : 0.09})" stroke-width="1" />`);
+          }
+          gridGroup.innerHTML = paths.join("");
+
+          // 2. Main curve
+          let curveD = "";
+          for (let i = 0; i <= 60; i++) {
+            const mx = -0.6 + (i / 60) * 4.8;
+            const [px, py] = warpPoint(mx, fMath(mx), alpha);
+            curveD += (i === 0 ? "M " : " L ") + px.toFixed(1) + " " + py.toFixed(1);
+          }
+          curveEl.setAttribute("d", curveD);
+
+          // 3. Tracker dot & finite-difference tangent in screen space
+          const mx = -0.3 + tracker.u * 4.2;
+          const eps = 0.02;
+          const [px, py] = warpPoint(mx, fMath(mx), alpha);
+          const [px2, py2] = warpPoint(mx + eps, fMath(mx + eps), alpha);
+          const dx = px2 - px;
+          const dy = py2 - py;
+          const len = Math.hypot(dx, dy) || 1;
+          const tx = px + (dx / len) * 66;
+          const ty = py + (dy / len) * 66;
+          const slope = -(dy / (dx || 0.001));
+
+          dotEl.setAttribute("cx", px.toFixed(1));
+          dotEl.setAttribute("cy", py.toFixed(1));
+          tangentEl.setAttribute("x1", (px - (dx / len) * 26).toFixed(1));
+          tangentEl.setAttribute("y1", (py - (dy / len) * 26).toFixed(1));
+          tangentEl.setAttribute("x2", tx.toFixed(1));
+          tangentEl.setAttribute("y2", ty.toFixed(1));
+
+          const sign = slope >= 0 ? "+" : "";
+          readoutEl.textContent = `x = ${mx.toFixed(2)}  |  斜率 = ${sign}${slope.toFixed(2)}`;
+        }
+
+        slider.addEventListener("input", () => {
+          alpha = parseFloat(slider.value);
+          warpVal.textContent = alpha.toFixed(2);
+          renderScene();
+        });
+
+        renderScene();
+
+        controllers.m3 = function playM3() {
+          resetStage("m3");
+          tracker.u = 0.08;
+          renderScene();
+          const tl = gsap.timeline({ repeat: -1, yoyo: true, repeatDelay: 0.35 });
+          tl.to(tracker, {
+            u: 0.92,
+            duration: 2.6,
+            ease: "sine.inOut",
+            onUpdate: renderScene
+          });
+          activeTimelines.m3 = tl;
+        };
+      })();
+
+      // --- M4: PhasePortrait ---
+      (function setupM4() {
+        const fieldGroup = document.getElementById("m4-field");
+        const spiralTrail = document.getElementById("m4-spiral-trail");
+        const particle = document.getElementById("m4-particle");
+
+        // Build crisp vector field arrows around attractor (330, 145) and saddle (122, 145)
+        const arrows = [];
+        for (let gx = 62; gx <= 498; gx += 44) {
+          for (let gy = 40; gy <= 254; gy += 36) {
+            const dxA = gx - 330;
+            const dyA = gy - 145;
+            const distA = Math.hypot(dxA, dyA);
+            if (distA < 22) continue;
+            // Damped spiral vector around attractor
+            let vx = -0.45 * dxA - 0.85 * dyA;
+            let vy = 0.85 * dxA - 0.45 * dyA;
+            // Saddle influence on left
+            if (gx < 185) {
+              vx = (gx - 122) * 0.9;
+              vy = -(gy - 145) * 0.85;
+            }
+            const mag = Math.hypot(vx, vy) || 1;
+            const len = 14;
+            const x2 = gx + (vx / mag) * len;
+            const y2 = gy + (vy / mag) * len;
+            arrows.push(`<line x1="${gx}" y1="${gy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(148,163,184,0.42)" stroke-width="1.2" marker-end="url(#m4-vec-head)" />`);
+          }
+        }
+        fieldGroup.innerHTML = arrows.join("");
+
+        controllers.m4 = function playM4() {
+          resetStage("m4");
+          const pathEl = document.getElementById("m4-spiral-path");
+          gsap.set(spiralTrail, { drawSVG: "0%" });
+          gsap.set(particle, { opacity: 1 });
+          const tl = gsap.timeline();
+          tl.to(spiralTrail, { drawSVG: "100%", duration: 2.5, ease: "sine.inOut" }, 0)
+            .to(particle, {
+              motionPath: { path: pathEl, align: pathEl, alignOrigin: [0.5, 0.5] },
+              duration: 2.5,
+              ease: "sine.inOut"
+            }, 0);
+          activeTimelines.m4 = tl;
+        };
+      })();
+
+      // --- M5: DistributionPlot ---
+      (function setupM5() {
+        const gaussEl = document.getElementById("m5-gauss-path");
+        const tEl = document.getElementById("m5-t-path");
+        const tailArea = document.getElementById("m5-tail-area");
+        const outlierGroup = document.getElementById("m5-outlier-group");
+        const btns = Array.from(document.querySelectorAll("[data-m5-tail]"));
+        let showTail = true;
+
+        function gaussPDF(x) {
+          return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
+        }
+        function tPDF(x, nu) {
+          // Scaled Student-t for clear tail comparison
+          return 0.379 * Math.pow(1 + (x * x) / nu, -(nu + 1) / 2);
+        }
+        function toPx(x, y) {
+          const px = 280 + x * 52;
+          const py = 224 - y * 395;
+          return [px, py];
+        }
+
+        // Build curves for x in [-4.4, 4.4]
+        let gD = "", tD = "", tailD = "";
+        for (let i = 0; i <= 110; i++) {
+          const x = -4.4 + (i / 110) * 8.8;
+          const [gx, gy] = toPx(x, gaussPDF(x));
+          const [tx, ty] = toPx(x, tPDF(x, 4.5));
+          gD += (i === 0 ? "M " : " L ") + gx.toFixed(1) + " " + gy.toFixed(1);
+          tD += (i === 0 ? "M " : " L ") + tx.toFixed(1) + " " + ty.toFixed(1);
+        }
+        // Build shaded tail area for x in [2.1, 4.4]
+        const [sx0, sy0] = toPx(2.1, 0);
+        tailD = `M ${sx0.toFixed(1)} ${sy0.toFixed(1)}`;
+        for (let i = 0; i <= 30; i++) {
+          const x = 2.1 + (i / 30) * 2.3;
+          const [tx, ty] = toPx(x, tPDF(x, 4.5));
+          tailD += ` L ${tx.toFixed(1)} ${ty.toFixed(1)}`;
+        }
+        const [sx1, sy1] = toPx(4.4, 0);
+        tailD += ` L ${sx1.toFixed(1)} ${sy1.toFixed(1)} Z`;
+
+        gaussEl.setAttribute("d", gD);
+        tEl.setAttribute("d", tD);
+        tailArea.setAttribute("d", tailD);
+
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            showTail = btn.dataset.m5Tail === "on";
+            btns.forEach((b) => b.classList.toggle("is-active", (b.dataset.m5Tail === "on") === showTail));
+            controllers.m5();
+          });
+        });
+
+        controllers.m5 = function playM5() {
+          resetStage("m5");
+          gsap.set([gaussEl, tEl], { drawSVG: "0%" });
+          gsap.set([tailArea, outlierGroup], { opacity: 0 });
+          const tl = gsap.timeline();
+          tl.to(gaussEl, { drawSVG: "100%", duration: 1.0, ease: "hfEO" }, 0)
+            .to(tEl, { drawSVG: "100%", duration: 1.05, ease: "hfEO" }, 0.15);
+          if (showTail) {
+            tl.to(tailArea, { opacity: 1, duration: 0.55, ease: "hfEO" }, 0.85)
+              .to(outlierGroup, { opacity: 1, duration: 0.45, ease: "hfEO" }, 0.95);
+          }
+          activeTimelines.m5 = tl;
+        };
+      })();
+
+      // --- M6: MatrixGrid ---
+      (function setupM6() {
+        const grid = document.getElementById("m6-grid");
+        const sweep = document.getElementById("m6-col-sweep");
+        const sideTitle = document.getElementById("m6-side-title");
+        const sideReadout = document.getElementById("m6-side-readout");
+        const btns = Array.from(document.querySelectorAll("[data-m6-col]"));
+
+        const data = [
+          [" 1.20", " 0.40", "-0.15", " 0.08"],
+          [" 0.00", " 2.40", " 0.65", "-0.22"],
+          [" 0.00", "-0.35", " 1.85", " 0.44"],
+          [" 0.00", " 0.12", " 0.00", " 0.95"]
+        ];
+        const colNotes = [
+          "第 1 列主元 = 1.20，下方全消为零",
+          "第 2 列主元 = 2.40（最大缩放轴）",
+          "第 3 列主元 = 1.85，正交耦合 0.65",
+          "第 4 列末项 = 0.95，近似单位保长"
+        ];
+
+        const cells = [];
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 4; c++) {
+            const el = document.createElement("div");
+            el.className = "m6-cell";
+            el.dataset.r = String(r);
+            el.dataset.c = String(c);
+            el.textContent = data[r][c];
+            grid.appendChild(el);
+            cells.push(el);
+          }
+        }
+
+        function focusCol(colIdx) {
+          btns.forEach((b) => b.classList.toggle("is-active", Number(b.dataset.m6Col) === colIdx));
+          gsap.to(sweep, { x: colIdx * 58, duration: 0.48, ease: "hfEO" });
+          cells.forEach((cell) => {
+            const c = Number(cell.dataset.c);
+            const r = Number(cell.dataset.r);
+            cell.classList.toggle("is-col-lit", c === colIdx);
+            cell.classList.toggle("is-pivot", c === colIdx && r === colIdx);
+          });
+          const vec = data.map((row) => row[colIdx].trim()).join(", ");
+          sideTitle.textContent = `COLUMN FOCUS · COL ${colIdx + 1}`;
+          sideReadout.innerHTML = `列向量：[ ${vec} ]ᵀ<br /><span style="font-size:11.5px; color:#F59E0B;">${colNotes[colIdx]}</span>`;
+        }
+
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            resetStage("m6");
+            focusCol(Number(btn.dataset.m6Col));
+          });
+        });
+
+        controllers.m6 = function playM6() {
+          resetStage("m6");
+          focusCol(0);
+          const tl = gsap.timeline();
+          tl.add(() => focusCol(0), 0.1)
+            .add(() => focusCol(1), 0.85)
+            .add(() => focusCol(2), 1.65)
+            .add(() => focusCol(1), 2.45);
+          activeTimelines.m6 = tl;
+        };
+      })();
+
+      // --- M7: EnergyLandscape ---
+      (function setupM7() {
+        const ball = document.getElementById("m7-ball");
+        const statusEl = document.getElementById("m7-status");
+        const btns = Array.from(document.querySelectorAll("[data-m7-mode]"));
+        let mode = "escape";
+
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            mode = btn.dataset.m7Mode;
+            btns.forEach((b) => b.classList.toggle("is-active", b.dataset.m7Mode === mode));
+            controllers.m7();
+          });
+        });
+
+        controllers.m7 = function playM7() {
+          resetStage("m7");
+          const pEscape = document.getElementById("m7-path-escape");
+          const pTrap = document.getElementById("m7-path-trap");
+          const tl = gsap.timeline();
+
+          if (mode === "escape") {
+            statusEl.textContent = "动能越过 ΔE → 滚入全局最低谷";
+            statusEl.setAttribute("fill", "#34D399");
+            tl.to(ball, {
+              motionPath: { path: pEscape, align: pEscape, alignOrigin: [0.5, 0.5] },
+              duration: 2.2,
+              ease: "power2.inOut"
+            });
+          } else {
+            statusEl.textContent = "动能不足以越垒 → 退回局部极小谷";
+            statusEl.setAttribute("fill", "#FB7185");
+            tl.to(ball, {
+              motionPath: { path: pTrap, align: pTrap, alignOrigin: [0.5, 0.5] },
+              duration: 1.75,
+              ease: "sine.inOut"
+            });
+          }
+          activeTimelines.m7 = tl;
+        };
+      })();
+
+      // --- M8: SignalSpectrum ---
+      (function setupM8() {
+        const waveEl = document.getElementById("m8-wave");
+        const barsGroup = document.getElementById("m8-bars");
+        const btns = Array.from(document.querySelectorAll("[data-m8-harm]"));
+        const activeHarms = new Set([2, 5]);
+        const phaseState = { p: 0 };
+
+        // 12 FFT frequency bins (1Hz..12Hz)
+        const barEls = [];
+        for (let f = 1; f <= 12; f++) {
+          const x = 58 + (f - 1) * 38;
+          const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          rect.setAttribute("x", String(x));
+          rect.setAttribute("y", "242");
+          rect.setAttribute("width", "18");
+          rect.setAttribute("height", "6");
+          rect.setAttribute("rx", "2");
+          rect.setAttribute("fill", "rgba(148,163,184,0.35)");
+          barsGroup.appendChild(rect);
+
+          const lbl = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          lbl.setAttribute("x", String(x + 9));
+          lbl.setAttribute("y", "263");
+          lbl.setAttribute("text-anchor", "middle");
+          lbl.setAttribute("fill", "#9AA5B8");
+          lbl.setAttribute("font-family", "JetBrains Mono, monospace");
+          lbl.setAttribute("font-size", "9.5");
+          lbl.textContent = f + "Hz";
+          barsGroup.appendChild(lbl);
+          barEls.push({ f, rect });
+        }
+
+        function updateBars() {
+          barEls.forEach(({ f, rect }) => {
+            const on = activeHarms.has(f);
+            const h = on ? (f === 2 ? 66 : f === 5 ? 46 : 34) : 6;
+            const y = 248 - h;
+            rect.setAttribute("fill", on ? (f === 2 ? "#38BDF8" : f === 5 ? "#F59E0B" : "#34D399") : "rgba(148,163,184,0.28)");
+            gsap.to(rect, { attr: { y, height: h }, duration: 0.45, ease: "hfEO" });
+          });
+        }
+
+        function drawWave() {
+          let d = "";
+          for (let i = 0; i <= 140; i++) {
+            const t = i / 140;
+            const px = 34 + t * 492;
+            let val = 0;
+            if (activeHarms.has(2)) val += 0.9 * Math.sin(2 * Math.PI * 2 * t - phaseState.p);
+            if (activeHarms.has(5)) val += 0.55 * Math.sin(2 * Math.PI * 5 * t - phaseState.p * 1.4);
+            if (activeHarms.has(9)) val += 0.35 * Math.sin(2 * Math.PI * 9 * t - phaseState.p * 1.8);
+            const py = 86 - val * 22;
+            d += (i === 0 ? "M " : " L ") + px.toFixed(1) + " " + py.toFixed(1);
+          }
+          waveEl.setAttribute("d", d);
+        }
+
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const h = Number(btn.dataset.m8Harm);
+            if (activeHarms.has(h) && activeHarms.size > 1) {
+              activeHarms.delete(h);
+              btn.classList.remove("is-active");
+            } else {
+              activeHarms.add(h);
+              btn.classList.add("is-active");
+            }
+            updateBars();
+            drawWave();
+          });
+        });
+
+        drawWave();
+
+        controllers.m8 = function playM8() {
+          resetStage("m8");
+          updateBars();
+          drawWave();
+          const tl = gsap.timeline({ repeat: -1 });
+          tl.to(phaseState, {
+            p: Math.PI * 2,
+            duration: 3.2,
+            ease: "none",
+            onUpdate: drawWave
+          });
+          activeTimelines.m8 = tl;
+        };
+      })();
+
+      // =========================================================
+      // 4. PSYCH PACK (P1 - P8)
+      // =========================================================
+
+      // --- P1: EditorialStage + EditorialBlock ---
+      (function setupP1() {
+        const cols = document.getElementById("p1-columns");
+        const col1 = document.getElementById("p1-col-1");
+        const col2 = document.getElementById("p1-col-2");
+        const note = document.getElementById("p1-mode-note");
+        const btns = Array.from(document.querySelectorAll("[data-p1-mode]"));
+        let mode = "new";
+
+        function applyMode() {
+          const isOld = mode === "old";
+          cols.classList.toggle("is-legacy", isOld);
+          note.textContent = isOld
+            ? "旧版：圆角白底投影盒包裹文字，像普通网页仪表盘"
+            : "当前：无框期刊排版（呼吸感充足、视线直接读内容）";
+        }
+
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            mode = btn.dataset.p1Mode;
+            btns.forEach((b) => b.classList.toggle("is-active", b.dataset.p1Mode === mode));
+            applyMode();
+            controllers.p1();
+          });
+        });
+
+        controllers.p1 = function playP1() {
+          resetStage("p1");
+          applyMode();
+          gsap.set([col1, col2], { opacity: 0, y: 12 });
+          const tl = gsap.timeline();
+          tl.to(col1, { opacity: 1, y: 0, duration: 0.55, ease: "hfEO" }, 0.05)
+            .to(col2, { opacity: 1, y: 0, duration: 0.55, ease: "hfEO" }, 0.22);
+          activeTimelines.p1 = tl;
+        };
+      })();
+
+      // --- P2: BrainSchematic + SignalBeam ---
+      (function setupP2() {
+        const v1Path = document.getElementById("p2-v1-path");
+        const bypassTrail = document.getElementById("p2-bypass-trail");
+        const pulse = document.getElementById("p2-pulse");
+        const lesionX = document.getElementById("p2-lesion-x");
+        const v1Label = document.getElementById("p2-v1-label");
+        const caption = document.getElementById("p2-caption");
+        const btns = Array.from(document.querySelectorAll("[data-p2-mode]"));
+        let mode = "lesion";
+
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            mode = btn.dataset.p2Mode;
+            btns.forEach((b) => b.classList.toggle("is-active", b.dataset.p2Mode === mode));
+            controllers.p2();
+          });
+        });
+
+        controllers.p2 = function playP2() {
+          resetStage("p2");
+          const bypassPath = document.getElementById("p2-bypass-path");
+          const isLesion = mode === "lesion";
+
+          lesionX.style.opacity = isLesion ? "1" : "0.18";
+          v1Label.textContent = isLesion ? "V1 损伤阻断" : "V1 主通路畅通";
+          v1Label.setAttribute("fill", isLesion ? "#B85042" : "#1E3A5F");
+          caption.textContent = isLesion
+            ? "通路状态：V1 受损后，视觉脉冲经 SC → Pulvinar → MT/V5 绕行至前额叶"
+            : "通路状态：正常视觉信号从 LGN 经 V1 投射至 MT/V5，无需绕行";
+
+          const targetPath = isLesion ? bypassPath : v1Path;
+          pulse.setAttribute("fill", isLesion ? "#4A7C59" : "#1E3A5F");
+          bypassTrail.style.opacity = isLesion ? "1" : "0";
+          gsap.set(bypassTrail, { drawSVG: "0%" });
+
+          const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.45 });
+          tl.to(pulse, {
+            motionPath: { path: targetPath, align: targetPath, alignOrigin: [0.5, 0.5] },
+            duration: 2.1,
+            ease: "sine.inOut"
+          }, 0);
+          if (isLesion) {
+            tl.fromTo(bypassTrail, { drawSVG: "0% 14%" }, { drawSVG: "88% 100%", duration: 2.1, ease: "sine.inOut" }, 0);
+          }
+          activeTimelines.p2 = tl;
+        };
+      })();
+
+      // --- P3: ParadigmTimeline ---
+      (function setupP3() {
+        const steps = Array.from(document.querySelectorAll("#stage-p3 .p3-step"));
+        const progLine = document.getElementById("p3-progress-line");
+        const activeNote = document.getElementById("p3-active-note");
+        const notes = [
+          "当前阶段：1 / 4 注视准备期（眼睛锁定中心十字）",
+          "当前阶段：2 / 4 视觉光标旋转 +45°（制造感官预测误差）",
+          "当前阶段：3 / 4 被试快速伸手反应（记录反应时与偏角）",
+          "当前阶段：4 / 4 无反馈洗脱期（检验纯隐式后效）"
+        ];
+
+        function highlightStep(idx) {
+          steps.forEach((g, i) => {
+            const box = g.querySelector("rect");
+            const active = i === idx;
+            box.setAttribute("stroke", active ? "#B85042" : "rgba(28,36,48,0.16)");
+            box.setAttribute("stroke-width", active ? "2.2" : "1.2");
+            gsap.to(g, { opacity: i <= idx ? 1 : 0.45, duration: 0.25 });
+          });
+          activeNote.textContent = notes[idx];
+        }
+
+        controllers.p3 = function playP3() {
+          resetStage("p3");
+          gsap.set(progLine, { drawSVG: "0%" });
+          highlightStep(0);
+          const tl = gsap.timeline();
+          tl.to(progLine, { drawSVG: "22%", duration: 0.55, ease: "hfEO" }, 0)
+            .add(() => highlightStep(1), 0.75)
+            .to(progLine, { drawSVG: "52%", duration: 0.65, ease: "hfEO" }, 0.75)
+            .add(() => highlightStep(2), 1.55)
+            .to(progLine, { drawSVG: "78%", duration: 0.65, ease: "hfEO" }, 1.55)
+            .add(() => highlightStep(3), 2.35)
+            .to(progLine, { drawSVG: "100%", duration: 0.65, ease: "hfEO" }, 2.35);
+          activeTimelines.p3 = tl;
+        };
+      })();
+
+      // --- P4: GroupStatPlot ---
+      (function setupP4() {
+        const bars = [
+          document.getElementById("p4-bar-1"),
+          document.getElementById("p4-bar-2"),
+          document.getElementById("p4-bar-3")
+        ];
+        const whiskers = document.getElementById("p4-whiskers");
+        const bracket = document.getElementById("p4-sig-bracket");
+        const sigText = document.getElementById("p4-sig-text");
+
+        controllers.p4 = function playP4() {
+          resetStage("p4");
+          gsap.set(bars, { scaleY: 0, transformOrigin: "50% 100%" });
+          gsap.set(whiskers, { opacity: 0 });
+          gsap.set(bracket, { drawSVG: "0%" });
+          gsap.set(sigText, { opacity: 0, y: 4 });
+
+          const tl = gsap.timeline();
+          tl.to(bars, { scaleY: 1, duration: 0.72, stagger: 0.14, ease: "hfEO" }, 0.05)
+            .to(whiskers, { opacity: 1, duration: 0.35, ease: "hfEO" }, 0.55)
+            .to(bracket, { drawSVG: "100%", duration: 0.6, ease: "hfEO" }, 0.75)
+            .to(sigText, { opacity: 1, y: 0, duration: 0.4, ease: "hfEO" }, 1.15);
+          activeTimelines.p4 = tl;
+        };
+      })();
+
+      // --- P5: SignalTrace ---
+      (function setupP5() {
+        const waves = [
+          document.getElementById("p5-wave-fz"),
+          document.getElementById("p5-wave-cz"),
+          document.getElementById("p5-wave-pz")
+        ];
+        const w1 = document.getElementById("p5-win-n170");
+        const w2 = document.getElementById("p5-win-p300");
+
+        controllers.p5 = function playP5() {
+          resetStage("p5");
+          gsap.set(waves, { drawSVG: "0%" });
+          gsap.set([w1, w2], { opacity: 0 });
+          const tl = gsap.timeline();
+          tl.to(waves, { drawSVG: "100%", duration: 1.5, stagger: 0.1, ease: "sine.inOut" }, 0)
+            .to(w1, { opacity: 1, duration: 0.45, ease: "hfEO" }, 0.55)
+            .to(w2, { opacity: 1, duration: 0.45, ease: "hfEO" }, 0.95);
+          activeTimelines.p5 = tl;
+        };
+      })();
+
+      // --- P6: RDMHeatmap ---
+      (function setupP6() {
+        const grid = document.getElementById("p6-grid");
+        const readout = document.getElementById("p6-readout");
+        const labels = ["人脸", "鸟类", "犬科", "铁锤", "扳手", "剪刀"];
+        const sim = [
+          [1.00, 0.81, 0.76, 0.21, 0.16, 0.18],
+          [0.81, 1.00, 0.78, 0.19, 0.14, 0.22],
+          [0.76, 0.78, 1.00, 0.23, 0.17, 0.19],
+          [0.21, 0.19, 0.23, 1.00, 0.84, 0.75],
+          [0.16, 0.14, 0.17, 0.84, 1.00, 0.79],
+          [0.18, 0.22, 0.19, 0.75, 0.79, 1.00]
+        ];
+
+        function colorFor(v) {
+          // Interpolate #EFECE5 (239,236,229) -> #1E3A5F (30,58,95)
+          const r = Math.round(239 + (30 - 239) * v);
+          const g = Math.round(236 + (58 - 236) * v);
+          const b = Math.round(229 + (95 - 229) * v);
+          return `rgb(${r}, ${g}, ${b})`;
+        }
+
+        const cells = [];
+        for (let i = 0; i < 6; i++) {
+          for (let j = 0; j < 6; j++) {
+            const val = sim[i][j];
+            const cell = document.createElement("div");
+            cell.className = "p6-cell";
+            cell.style.background = colorFor(val);
+            cell.addEventListener("mouseenter", () => {
+              const kind = (i < 3 && j < 3) || (i >= 3 && j >= 3) ? "类内高聚" : "类间低相似";
+              readout.innerHTML = `<strong>${labels[i]} × ${labels[j]}</strong><br />表征相似度 r = <strong>${val.toFixed(2)}</strong>（${kind}）`;
+            });
+            grid.appendChild(cell);
+            cells.push(cell);
+          }
+        }
+
+        controllers.p6 = function playP6() {
+          resetStage("p6");
+          gsap.set(cells, { opacity: 0, scale: 0.75 });
+          const tl = gsap.timeline();
+          tl.to(cells, {
+            opacity: 1,
+            scale: 1,
+            duration: 0.35,
+            stagger: { amount: 0.7, from: "start", grid: [6, 6] },
+            ease: "hfEO"
+          });
+          activeTimelines.p6 = tl;
+        };
+      })();
+
+      // --- P7: DDMAccumulator ---
+      (function setupP7() {
+        const walkFast = document.getElementById("p7-walk-fast");
+        const walkSlow = document.getElementById("p7-walk-slow");
+        const driftLine = document.getElementById("p7-drift-line");
+        const driftLabel = document.getElementById("p7-drift-label");
+        const hitBadge = document.getElementById("p7-hit-badge");
+        const hitDot = document.getElementById("p7-hit-dot");
+        const rtDrop = document.getElementById("p7-rt-drop");
+        const rtText = document.getElementById("p7-rt-text");
+        const btns = Array.from(document.querySelectorAll("[data-p7-speed]"));
+        let speedMode = "fast";
+
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            speedMode = btn.dataset.p7Speed;
+            btns.forEach((b) => b.classList.toggle("is-active", b.dataset.p7Speed === speedMode));
+            controllers.p7();
+          });
+        });
+
+        controllers.p7 = function playP7() {
+          resetStage("p7");
+          const isFast = speedMode === "fast";
+          walkFast.style.opacity = isFast ? "1" : "0";
+          walkSlow.style.opacity = isFast ? "0" : "1";
+
+          const activeWalk = isFast ? walkFast : walkSlow;
+          const hitX = isFast ? 348 : 494;
+          driftLine.setAttribute("x2", isFast ? "350" : "494");
+          driftLabel.textContent = isFast ? "平均漂移率 v = 0.80" : "平均漂移率 v = 0.25";
+          hitDot.setAttribute("cx", String(hitX));
+          rtDrop.setAttribute("x1", String(hitX));
+          rtDrop.setAttribute("x2", String(hitX));
+          rtText.setAttribute("x", String(isFast ? 358 : 374));
+          rtText.textContent = isFast ? "触发决策 · RT = 640 ms" : "缓慢触线 · RT = 1320 ms";
+
+          gsap.set(activeWalk, { drawSVG: "0%" });
+          gsap.set(hitBadge, { opacity: 0 });
+
+          const tl = gsap.timeline();
+          tl.to(activeWalk, { drawSVG: "100%", duration: isFast ? 1.55 : 2.35, ease: "linear" }, 0.08)
+            .to(hitBadge, { opacity: 1, duration: 0.35, ease: "hfEO" }, isFast ? 1.62 : 2.42);
+          activeTimelines.p7 = tl;
+        };
+      })();
+
+      // --- P8: CognitiveFlow Merge Comparison ---
+      (function setupP8() {
+        const badge = document.getElementById("p8-badge");
+        const header = document.getElementById("p8-header");
+        const verdict = document.getElementById("p8-verdict");
+        const pulseFwd = document.getElementById("p8-pulse-fwd");
+        const pulseFb = document.getElementById("p8-pulse-fb");
+        const btns = Array.from(document.querySelectorAll("[data-p8-mode]"));
+        let mode = "merged";
+
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            mode = btn.dataset.p8Mode;
+            btns.forEach((b) => b.classList.toggle("is-active", b.dataset.p8Mode === mode));
+            controllers.p8();
+          });
+        });
+
+        controllers.p8 = function playP8() {
+          resetStage("p8");
+          const isMerged = mode === "merged";
+          badge.textContent = isMerged ? "合并方案：通用 CausalGraph" : "独立组件：CognitiveFlow";
+          header.textContent = isMerged
+            ? "方案 A（推荐）：通用 CausalGraph + SignalBeam 自动换 Psych 皮肤"
+            : "方案 B：单独保留一份 CognitiveFlow 流程图组件";
+          verdict.textContent = isMerged
+            ? "结论：外观与脉冲能力 100% 重合，并入通用包即可（可点右上角❌砍掉）"
+            : "提示：若无特殊认知阶段符号需求，单独保留会与通用 CausalGraph 重复";
+          verdict.setAttribute("fill", isMerged ? "#4A7C59" : "#B06A12");
+
+          const p1 = document.getElementById("p8-path-1");
+          const p2 = document.getElementById("p8-path-2");
+          const fb = document.getElementById("p8-fb-path");
+
+          gsap.set(pulseFwd, { opacity: 1 });
+          gsap.set(pulseFb, { opacity: 0 });
+          const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.35 });
+          tl.to(pulseFwd, { motionPath: { path: p1, align: p1, alignOrigin: [0.5, 0.5] }, duration: 0.65, ease: "sine.inOut" }, 0)
+            .to(pulseFwd, { motionPath: { path: p2, align: p2, alignOrigin: [0.5, 0.5] }, duration: 0.65, ease: "sine.inOut" }, 0.72)
+            .set(pulseFb, { opacity: 1 }, 1.45)
+            .to(pulseFb, { motionPath: { path: fb, align: fb, alignOrigin: [0.5, 0.5] }, duration: 1.1, ease: "sine.inOut" }, 1.45)
+            .set(pulseFb, { opacity: 0 }, 2.55);
+          activeTimelines.p8 = tl;
+        };
+      })();
+
+      // =========================================================
+      // 5. BIO PACK (B1 - B6)
+      // =========================================================
+
+      // --- B1: BauhausStage ---
+      (function setupB1() {
+        const geos = [
+          document.getElementById("b1-geo-1"),
+          document.getElementById("b1-geo-2"),
+          document.getElementById("b1-geo-3"),
+          document.getElementById("b1-geo-4")
+        ];
+        controllers.b1 = function playB1() {
+          resetStage("b1");
+          gsap.set(geos, { scale: 0.5, opacity: 0, transformOrigin: "50% 50%" });
+          const tl = gsap.timeline();
+          tl.to(geos, {
+            scale: 1,
+            opacity: 1,
+            duration: 0.55,
+            stagger: 0.11,
+            ease: "bauSnap"
+          });
+          activeTimelines.b1 = tl;
+        };
+      })();
+
+      // --- B2: DockLock + SnapInsert ---
+      (function setupB2() {
+        const ligand = document.getElementById("b2-ligand");
+        const subunit = document.getElementById("b2-subunit");
+        const lockRing = document.getElementById("b2-lock-ring");
+
+        controllers.b2 = function playB2() {
+          resetStage("b2");
+          gsap.set(ligand, { x: -135, y: -48, opacity: 0 });
+          gsap.set(subunit, { x: 110, y: 24, opacity: 0.5 });
+          gsap.set(lockRing, { scale: 0.5, opacity: 0, transformOrigin: "50% 50%" });
+
+          const tl = gsap.timeline();
+          tl.to(ligand, { x: 0, y: -26, opacity: 1, duration: 0.65, ease: "hfEO" }, 0.05)
+            .to(ligand, { y: 0, duration: 0.35, ease: "bauSnap" }, 0.72)
+            .fromTo(lockRing, { scale: 0.6, opacity: 0.9 }, { scale: 1.9, opacity: 0, duration: 0.55, ease: "hfEO" }, 1.02)
+            .to(subunit, { x: 0, y: 0, opacity: 1, duration: 0.55, ease: "bauSnap" }, 1.12);
+          activeTimelines.b2 = tl;
+        };
+      })();
+
+      // --- B3: SlashCleave ---
+      (function setupB3() {
+        const adp = document.getElementById("b3-adp-group");
+        const pi = document.getElementById("b3-pi-group");
+        const bond = document.getElementById("b3-bond");
+        const slash = document.getElementById("b3-slash");
+        const slashGlow = document.getElementById("b3-slash-glow");
+        const resultLabel = document.getElementById("b3-result-label");
+
+        controllers.b3 = function playB3() {
+          resetStage("b3");
+          gsap.set([adp, pi], { x: 0, rotation: 0, transformOrigin: "50% 50%" });
+          gsap.set(bond, { opacity: 1 });
+          gsap.set([slash, slashGlow], { drawSVG: "0%", opacity: 1 });
+          gsap.set(resultLabel, { opacity: 0.35 });
+
+          const tl = gsap.timeline();
+          tl.to([slash, slashGlow], { drawSVG: "100%", duration: 0.28, ease: "power3.out" }, 0.45)
+            .to(bond, { opacity: 0, duration: 0.12 }, 0.62)
+            .to(adp, { x: -24, duration: 0.48, ease: "bauSnap" }, 0.64)
+            .to(pi, { x: 46, rotation: 18, duration: 0.52, ease: "bauSnap" }, 0.64)
+            .to([slash, slashGlow], { opacity: 0, duration: 0.35 }, 0.85)
+            .to(resultLabel, { opacity: 1, duration: 0.35 }, 0.82);
+          activeTimelines.b3 = tl;
+        };
+      })();
+
+      // --- B4: DuplicateSplit ---
+      (function setupB4() {
+        const parentUnit = document.getElementById("b4-parent-unit");
+        const leftUnit = document.getElementById("b4-left-unit");
+        const rightUnit = document.getElementById("b4-right-unit");
+        const leftNew = document.getElementById("b4-left-new");
+        const rightNew = document.getElementById("b4-right-new");
+        const leftLabel = document.getElementById("b4-left-label");
+        const rightLabel = document.getElementById("b4-right-label");
+
+        controllers.b4 = function playB4() {
+          resetStage("b4");
+          gsap.set(parentUnit, { opacity: 1, scale: 1, transformOrigin: "50% 50%" });
+          gsap.set([leftUnit, rightUnit], { x: 0, opacity: 0 });
+          gsap.set([leftLabel, rightLabel], { opacity: 0 });
+          gsap.set([leftNew, rightNew], { drawSVG: "0%" });
+
+          const tl = gsap.timeline();
+          tl.to(parentUnit, { scale: 1.07, duration: 0.30, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0.06)
+            .to(parentUnit, { opacity: 0, duration: 0.20, ease: "hfIn" }, 0.62)
+            .set([leftUnit, rightUnit], { opacity: 1 }, 0.72)
+            .to(leftUnit, { x: -112, duration: 0.82, ease: "hfEO" }, 0.74)
+            .to(rightUnit, { x: 112, duration: 0.82, ease: "hfEO" }, 0.74)
+            .to([leftNew, rightNew], { drawSVG: "100%", duration: 0.65, ease: "hfEO" }, 1.22)
+            .to([leftLabel, rightLabel], { opacity: 1, duration: 0.35, ease: "hfEO" }, 1.08);
+          activeTimelines.b4 = tl;
+        };
+      })();
+
+      // --- B5: ParticleStream + TransferArc ---
+      (function setupB5() {
+        const gateL = document.getElementById("b5-gate-l");
+        const gateR = document.getElementById("b5-gate-r");
+        const gateStatus = document.getElementById("b5-gate-status");
+        const ion1 = document.getElementById("b5-ion-1");
+        const ion2 = document.getElementById("b5-ion-2");
+        const ion3 = document.getElementById("b5-ion-3");
+        const piGroup = document.getElementById("b5-pi-group");
+        const btns = Array.from(document.querySelectorAll("[data-b5-gate]"));
+        let gateOpen = true;
+
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            gateOpen = btn.dataset.b5Gate === "open";
+            btns.forEach((b) => b.classList.toggle("is-active", (b.dataset.b5Gate === "open") === gateOpen));
+            controllers.b5();
+          });
+        });
+
+        controllers.b5 = function playB5() {
+          resetStage("b5");
+          const pIon1 = document.getElementById("b5-ion-p1");
+          const pIon2 = document.getElementById("b5-ion-p2");
+          const arcPath = document.getElementById("b5-arc-path");
+
+          const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.35 });
+
+          if (gateOpen) {
+            gateStatus.textContent = "通道开启：Na⁺ 顺梯度涌入";
+            gateStatus.setAttribute("fill", "#1F5D40");
+            gsap.set(gateL, { x: -12 });
+            gsap.set(gateR, { x: 12 });
+            gsap.set(ion1, { x: 134, y: 68, opacity: 1 });
+            gsap.set(ion2, { x: 146, y: 68, opacity: 0 });
+            gsap.set(ion3, { x: 134, y: 68, opacity: 0 });
+            tl.to(ion1, { motionPath: { path: pIon1, align: pIon1, alignOrigin: [0.5, 0.5] }, duration: 1.15, ease: "none" }, 0)
+              .set(ion2, { opacity: 1 }, 0.35)
+              .to(ion2, { motionPath: { path: pIon2, align: pIon2, alignOrigin: [0.5, 0.5] }, duration: 1.15, ease: "none" }, 0.35)
+              .set(ion3, { opacity: 1 }, 0.70)
+              .to(ion3, { motionPath: { path: pIon1, align: pIon1, alignOrigin: [0.5, 0.5] }, duration: 1.15, ease: "none" }, 0.70);
+          } else {
+            gateStatus.textContent = "通道关闭：离子被拦截在膜外";
+            gateStatus.setAttribute("fill", "#B8381E");
+            gsap.set([gateL, gateR], { x: 0 });
+            gsap.set(ion1, { x: 132, y: 86, opacity: 1 });
+            gsap.set(ion2, { x: 148, y: 78, opacity: 1 });
+            gsap.set(ion3, { x: 138, y: 68, opacity: 1 });
+            tl.to([ion1, ion2, ion3], { y: "+=14", duration: 0.4, yoyo: true, repeat: 2, stagger: 0.08, ease: "sine.inOut" }, 0);
+          }
+
+          gsap.set(piGroup, { x: 342, y: 158, opacity: 1 });
+          // TransferArc runs on right half regardless
+          tl.to(piGroup, {
+            motionPath: { path: arcPath, align: arcPath, alignOrigin: [0.5, 0.5] },
+            duration: 1.35,
+            ease: "sine.inOut"
+          }, 0.15);
+
+          activeTimelines.b5 = tl;
+        };
+      })();
+
+      // --- B6: 4 Asset Drawers ---
+      (function setupB6() {
+        const drawers = Array.from(document.querySelectorAll("[data-b6-drawer]"));
+        const strip = document.getElementById("b6-status-strip");
+        const details = [
+          "抽屉 ① 细胞宏观 (8件)：细胞核、核孔、线粒体、粗面内质网、高尔基体、溶酶体、中心体、微管骨架",
+          "抽屉 ② 膜与转运 (6件)：磷脂双分子层、电压门控通道、钠钾泵、载体蛋白、内吞囊泡、突触间隙",
+          "抽屉 ③ 核酸表达 (9件)：DNA 双螺旋、复制叉、mRNA 单链、核糖体大小亚基、tRNA、RNA 聚合酶、启动子",
+          "抽屉 ④ 蛋白与能量 (6件)：ATP/ADP、游离磷酸 Pi、激酶、配体分子、跨膜受体口袋、别构调节酶"
+        ];
+
+        function selectDrawer(idx) {
+          drawers.forEach((d, i) => d.classList.toggle("is-active", i === idx));
+          strip.textContent = details[idx];
+          const svg = drawers[idx].querySelector("svg");
+          if (svg) {
+            gsap.fromTo(svg, { scale: 0.84 }, { scale: 1, duration: 0.35, ease: "bauSnap" });
+          }
+        }
+
+        drawers.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            resetStage("b6");
+            selectDrawer(Number(btn.dataset.b6Drawer));
+          });
+        });
+
+        controllers.b6 = function playB6() {
+          resetStage("b6");
+          gsap.set(drawers, { opacity: 0, y: 10 });
+          const tl = gsap.timeline();
+          tl.to(drawers, { opacity: 1, y: 0, duration: 0.42, stagger: 0.09, ease: "hfEO" }, 0)
+            .add(() => selectDrawer(0), 0.1)
+            .add(() => selectDrawer(1), 0.9)
+            .add(() => selectDrawer(2), 1.7)
+            .add(() => selectDrawer(3), 2.5)
+            .add(() => selectDrawer(0), 3.3);
+          activeTimelines.b6 = tl;
+        };
+      })();
+
+      // =========================================================
+      // 6. TAB SWITCHING + REPLAY + INTERSECTION OBSERVER
+      // =========================================================
+      const tabBtns = Array.from(document.querySelectorAll("[data-tab]"));
+      const panels = Array.from(document.querySelectorAll("[data-tab-panel]"));
+      const packSummaryEl = document.getElementById("active-pack-summary");
+
+      const packSummaries = {
+        math: "当前检阅：<strong>Math 数学与动力学专属包 (8 件)</strong> · 3Blue1Brown 无框暗黑黑板 #0B0E14",
+        psych: "当前检阅：<strong>Psych 心理与认知神经专属包 (8 件)</strong> · Nature Reviews 暖白期刊 #FAF9F6",
+        bio: "当前检阅：<strong>Bio 生化与细胞生物学专属包 (舞台 + 5 动作 + 4 抽屉)</strong> · 奶油包豪斯 #F1E9DA"
+      };
+
+      let activeTab = "math";
+
+      function playVisibleStagesForTab(tab) {
+        const ids = tabStages[tab] || [];
+        // Play top pair immediately; observer handles lower rows on scroll
+        ids.slice(0, 2).forEach((id) => {
+          if (!playedInCurrentVisit.has(id) && controllers[id]) {
+            playedInCurrentVisit.add(id);
+            controllers[id]();
+          }
+        });
+        // Check if any lower stages are already in viewport
+        ids.slice(2).forEach((id) => {
+          const el = document.getElementById("stage-" + id);
+          if (!el) return;
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight && r.bottom > 0 && !playedInCurrentVisit.has(id) && controllers[id]) {
+            playedInCurrentVisit.add(id);
+            controllers[id]();
+          }
+        });
+      }
+
+      function switchTab(nextTab) {
+        if (nextTab === activeTab) return;
+        killAllInPack(activeTab);
+        activeTab = nextTab;
+
+        tabBtns.forEach((b) => {
+          const isCur = b.dataset.tab === activeTab;
+          b.classList.toggle("is-active", isCur);
+          b.setAttribute("aria-selected", isCur ? "true" : "false");
+        });
+
+        panels.forEach((p) => {
+          p.classList.toggle("is-active", p.dataset.tabPanel === activeTab);
+        });
+
+        packSummaryEl.innerHTML = packSummaries[activeTab];
+        playedInCurrentVisit.clear();
+        window.scrollTo({ top: 0, behavior: "auto" });
+
+        requestAnimationFrame(() => {
+          playVisibleStagesForTab(activeTab);
+        });
+      }
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll("[data-replay]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.replay;
+          if (controllers[id]) controllers[id]();
+        });
+      });
+
+      document.getElementById("replay-tab-btn").addEventListener("click", () => {
+        (tabStages[activeTab] || []).forEach((id) => {
+          playedInCurrentVisit.add(id);
+          if (controllers[id]) controllers[id]();
+        });
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const panel = entry.target.closest("[data-tab-panel]");
+          if (!panel || panel.dataset.tabPanel !== activeTab) return;
+          const id = entry.target.id.replace("stage-", "");
+          if (!playedInCurrentVisit.has(id) && controllers[id]) {
+            playedInCurrentVisit.add(id);
+            controllers[id]();
+          }
+        });
+      }, { threshold: 0.22 });
+
+      document.querySelectorAll(".stage[id^='stage-']").forEach((el) => observer.observe(el));
+
+      // Initial playback on load for active Math tab
+      requestAnimationFrame(() => {
+        playVisibleStagesForTab("math");
+      });
+    })();
+  </script>
+</body>
+</html>

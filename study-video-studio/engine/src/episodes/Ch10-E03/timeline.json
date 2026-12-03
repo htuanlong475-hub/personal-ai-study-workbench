@@ -1,0 +1,407 @@
+{
+  "episodeId": "Ch10-E03",
+  "title": "谁在真正催化肽键？核糖体的核酶本质与 RNA 世界",
+  "complexity": "L2",
+  "fps": 30,
+  "bpm": 120,
+  "timingMode": "local-gsv-ruanmei",
+  "voicePreset": "ruanmei",
+  "hasAudioTrack": true,
+  "totalBeats": 184,
+  "totalSec": 92.0,
+  "totalFrames": 2760,
+  "shots": [
+    {
+      "shotId": "S01",
+      "beats": 17,
+      "holdBeats": 1,
+      "carryOver": false,
+      "cam": "zoom-in",
+      "subtitleText": "绝大多数酶都是蛋白质，可是在合成蛋白质的核糖体车间里，真正动手催化肽键的究竟是谁？",
+      "ttsText": "绝大多数酶都是蛋白质，可是在合成蛋白质的核糖体车间里，真正动手催化肽键的究竟是谁？",
+      "emphasisWords": [
+        "蛋白质",
+        "核糖体",
+        "催化肽键"
+      ],
+      "cues": [
+        {
+          "id": "protein",
+          "atWord": "蛋白质",
+          "atRatio": 0.159
+        },
+        {
+          "id": "ribo",
+          "atWord": "核糖体",
+          "atRatio": 0.445
+        },
+        {
+          "id": "bond",
+          "atWord": "催化肽键",
+          "atRatio": 0.697
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-WHOOSH-01",
+          "atRatio": 0.0
+        },
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "bond",
+          "atRatio": 0.697
+        }
+      ]
+    },
+    {
+      "shotId": "S02",
+      "beats": 18,
+      "holdBeats": 1,
+      "carryOver": true,
+      "cam": "zoom-in",
+      "subtitleText": "科学家解析出 50S 大亚基 2.4 Å 的高分辨率晶体结构，把催化中心拍成了原子级高清现场。",
+      "ttsText": "科学家解析出50S大亚基2.4埃的高分辨率晶体结构，把催化中心拍成了原子级高清现场。",
+      "emphasisWords": [
+        "50S大亚基",
+        "2.4埃",
+        "催化中心"
+      ],
+      "cues": [
+        {
+          "id": "lsu50",
+          "atWord": "50S大亚基",
+          "atRatio": 0.15
+        },
+        {
+          "id": "res24",
+          "atWord": "2.4埃",
+          "atRatio": 0.296
+        },
+        {
+          "id": "core",
+          "atWord": "催化中心",
+          "atRatio": 0.597
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-FLOW-01",
+          "atCue": "lsu50",
+          "atRatio": 0.15
+        },
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "res24",
+          "atRatio": 0.296
+        }
+      ]
+    },
+    {
+      "shotId": "S03",
+      "beats": 22,
+      "holdBeats": 1,
+      "carryOver": true,
+      "cam": "static",
+      "subtitleText": "结果出人意料，离活性中心最近的核糖体蛋白 L3、L10e、L4 与 L2，全被拦在 18.4 到 23.5 Å 之外。",
+      "ttsText": "结果出人意料，离活性中心最近的核糖体蛋白L3、L10e、L4与L2，全被拦在18.4到23.5埃之外。",
+      "emphasisWords": [
+        "L3",
+        "L10e",
+        "L4",
+        "L2",
+        "18.4到23.5埃"
+      ],
+      "cues": [
+        {
+          "id": "l3",
+          "atWord": "L3",
+          "atRatio": 0.382
+        },
+        {
+          "id": "l10e",
+          "atWord": "L10e",
+          "atRatio": 0.444
+        },
+        {
+          "id": "l4",
+          "atWord": "L4",
+          "atRatio": 0.548
+        },
+        {
+          "id": "l2",
+          "atWord": "L2",
+          "atRatio": 0.611
+        },
+        {
+          "id": "zone",
+          "atWord": "18.4到23.5埃",
+          "atRatio": 0.736
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "l3",
+          "atRatio": 0.382
+        },
+        {
+          "id": "SFX-EXPAND-01",
+          "atCue": "zone",
+          "atRatio": 0.736
+        }
+      ]
+    },
+    {
+      "shotId": "S04",
+      "beats": 25,
+      "holdBeats": 1,
+      "carryOver": true,
+      "cam": "zoom-in",
+      "subtitleText": "活性中心周围完全没有蛋白质侧链参与，真正贴着反应位点催化肽键的，是 23S 核糖体 RNA（简称 rRNA）上的 A2451 等关键残基。",
+      "ttsText": "活性中心周围完全没有蛋白质侧链参与，真正贴着反应位点催化肽键的，是23S核糖体RNA上的A2451等关键残基。",
+      "emphasisWords": [
+        "没有蛋白质侧链",
+        "23S核糖体RNA",
+        "A2451"
+      ],
+      "cues": [
+        {
+          "id": "nopro",
+          "atWord": "没有蛋白质侧链",
+          "atRatio": 0.159
+        },
+        {
+          "id": "rrna23",
+          "atWord": "23S核糖体RNA",
+          "atRatio": 0.591
+        },
+        {
+          "id": "a2451",
+          "atWord": "A2451",
+          "atRatio": 0.794
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "rrna23",
+          "atRatio": 0.591
+        },
+        {
+          "id": "SFX-SNAP-01",
+          "atCue": "a2451",
+          "atRatio": 0.794
+        }
+      ]
+    },
+    {
+      "shotId": "S05",
+      "beats": 17,
+      "holdBeats": 1,
+      "carryOver": false,
+      "cam": "pan",
+      "subtitleText": "核糖体蛋白虽帮 rRNA 折叠维稳，却不直接触碰催化核心，因此核糖体本质上是一种核酶（ribozyme）。",
+      "ttsText": "核糖体蛋白虽帮rRNA折叠维稳，却不直接触碰催化核心，因此核糖体本质上是一种核酶。",
+      "emphasisWords": [
+        "折叠维稳",
+        "催化核心",
+        "核酶"
+      ],
+      "cues": [
+        {
+          "id": "fold",
+          "atWord": "折叠维稳",
+          "atRatio": 0.266
+        },
+        {
+          "id": "core",
+          "atWord": "催化核心",
+          "atRatio": 0.521
+        },
+        {
+          "id": "ribozyme",
+          "atWord": "核酶",
+          "atRatio": 0.915
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "fold",
+          "atRatio": 0.266
+        },
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "ribozyme",
+          "atRatio": 0.915
+        }
+      ]
+    },
+    {
+      "shotId": "S06",
+      "beats": 21,
+      "holdBeats": 1,
+      "carryOver": false,
+      "cam": "pan",
+      "subtitleText": "为何造蛋白的机器仍由 RNA 掌舵？RNA 世界假说认为，早期生命始于能自我复制又具催化活性的原始 RNA 体系。",
+      "ttsText": "为何造蛋白的机器仍由RNA掌舵？RNA世界假说认为，早期生命始于能自我复制又具催化活性的原始RNA体系。",
+      "emphasisWords": [
+        "RNA世界假说",
+        "自我复制",
+        "催化活性"
+      ],
+      "cues": [
+        {
+          "id": "world",
+          "atWord": "RNA世界假说",
+          "atRatio": 0.295
+        },
+        {
+          "id": "selfrep",
+          "atWord": "自我复制",
+          "atRatio": 0.623
+        },
+        {
+          "id": "catalysis",
+          "atWord": "催化活性",
+          "atRatio": 0.737
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-WHOOSH-01",
+          "atRatio": 0.0
+        },
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "selfrep",
+          "atRatio": 0.623
+        }
+      ]
+    },
+    {
+      "shotId": "S07",
+      "beats": 18,
+      "holdBeats": 1,
+      "carryOver": true,
+      "cam": "static",
+      "subtitleText": "随着演化推进，原始 RNA 发展出指导蛋白质合成的能力，与效率更高的蛋白质携手组成协同复制体系。",
+      "ttsText": "随着演化推进，原始RNA发展出指导蛋白质合成的能力，与效率更高的蛋白质携手组成协同复制体系。",
+      "emphasisWords": [
+        "指导蛋白质合成",
+        "协同复制体系"
+      ],
+      "cues": [
+        {
+          "id": "guide",
+          "atWord": "指导蛋白质合成",
+          "atRatio": 0.316
+        },
+        {
+          "id": "coop",
+          "atWord": "协同复制体系",
+          "atRatio": 0.827
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-FLOW-01",
+          "atCue": "guide",
+          "atRatio": 0.316
+        },
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "coop",
+          "atRatio": 0.827
+        }
+      ]
+    },
+    {
+      "shotId": "S08",
+      "beats": 22,
+      "holdBeats": 1,
+      "carryOver": true,
+      "cam": "static",
+      "subtitleText": "后来新出现的蛋白酶催化了更稳定的 DNA 复制与 RNA 转录，逐步确立起现代细胞 DNA 到 RNA 再到蛋白质的中心法则。",
+      "ttsText": "后来新出现的蛋白酶催化了更稳定的DNA复制与RNA转录，逐步确立起现代细胞DNA到RNA再到蛋白质的中心法则。",
+      "emphasisWords": [
+        "DNA复制",
+        "RNA转录",
+        "中心法则"
+      ],
+      "cues": [
+        {
+          "id": "dna",
+          "atWord": "DNA复制",
+          "atRatio": 0.278
+        },
+        {
+          "id": "trans",
+          "atWord": "RNA转录",
+          "atRatio": 0.381
+        },
+        {
+          "id": "dogma",
+          "atWord": "中心法则",
+          "atRatio": 0.872
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "dna",
+          "atRatio": 0.278
+        },
+        {
+          "id": "SFX-EXPAND-01",
+          "atCue": "dogma",
+          "atRatio": 0.872
+        }
+      ]
+    },
+    {
+      "shotId": "S09",
+      "beats": 24,
+      "holdBeats": 2,
+      "carryOver": false,
+      "cam": "zoom-out",
+      "subtitleText": "如今 DNA 接管了信息存储，蛋白质包揽了多数催化，唯有核糖体把肽键开关留给 rRNA，留下远古 RNA 世界的活化石。",
+      "ttsText": "如今DNA接管了信息存储，蛋白质包揽了多数催化，唯有核糖体把肽键开关留给rRNA，留下远古RNA世界的活化石。",
+      "emphasisWords": [
+        "DNA",
+        "蛋白质",
+        "rRNA",
+        "活化石"
+      ],
+      "cues": [
+        {
+          "id": "split",
+          "atWord": "信息存储",
+          "atRatio": 0.141
+        },
+        {
+          "id": "rrna",
+          "atWord": "rRNA",
+          "atRatio": 0.627
+        },
+        {
+          "id": "fossil",
+          "atWord": "活化石",
+          "atRatio": 0.894
+        }
+      ],
+      "sfx": [
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "rrna",
+          "atRatio": 0.627
+        },
+        {
+          "id": "SFX-CHIME-01",
+          "atCue": "fossil",
+          "atRatio": 0.894
+        }
+      ]
+    }
+  ]
+}

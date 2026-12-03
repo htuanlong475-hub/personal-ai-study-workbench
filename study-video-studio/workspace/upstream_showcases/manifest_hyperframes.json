@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-02T10:07:30+08:00",
+  "repo": {
+    "name": "heygen-com/hyperframes-launches",
+    "url": "https://github.com/heygen-com/hyperframes-launches",
+    "local_path": "d:\\agent\\study-video-studio\\workspace\\upstream_showcases\\hyperframes-launches",
+    "license": "Apache License 2.0 (excludes bundled media, brand assets/trademarks, and commercial fonts like TT Norms Pro / ABC Solar Display)",
+    "upstream_unmodified": true
+  },
+  "viewer": {
+    "relative_url": "hyperframes_player.html",
+    "usage": "hyperframes_player.html?src=<film.relative_url>",
+    "purpose": "Non-invasive wrapper viewer for authentic unmodified HyperFrames HTML films. Auto-detects native canvas size (1920x1080 / 1080x1080 / 720x720 / 720x1280), calls window.__timelines[...].play(0) on paused compositions, provides Play/Pause/Scrub/Mute controls, and enforces .clip[data-start][data-duration] visibility + <video>/<audio> track syncing without modifying upstream files."
+  },
+  "films": [
+    {
+      "id": "inspector-launch",
+      "title": "HyperFrames Inspector Launch (Living Halftone)",
+      "relative_url": "hyperframes-launches/inspector-launch/index.html",
+      "viewer_url": "hyperframes_player.html?src=hyperframes-launches/inspector-launch/index.html",
+      "resolution": "1920x1080",
+      "playback_mode": "window.__timelines",
+      "timeline_key": "inspector-launch-v1",
+      "duration_sec": 44.97,
+      "what_to_watch": "全局活体半色调点阵画布在每次转场前 0.1s 提前律动预告剪辑；右侧 Inspector 属性面板改色/改字号实时联动中心文字，配合三阶 Bezier 曲线绘制与零边界卡片化排版，全程像在同一个呼吸的舞台上编辑。",
+      "cloud_ai_reuse": "可在 Remotion 中抽象为：1) 全局 Canvas/SVG 连续半色调背景组件（按 shot 切换点前 3 帧偏移中心点）；2) Inspector 属性面板 + 选中高亮框组件展示参数变化；3) Cut-the-Curve 矢量匹配转场包裹器。",
+      "cloud_reuse_tier": "gold_demo_pattern",
+      "verified_in_chrome": true,
+      "notes": "Paused by default (window.__timelines['inspector-launch-v1']) with 29 .clip[data-start] tracks and bundled assets/soundtrack.mp3; open via hyperframes_player.html for clean clip visibility and playback controls. Loads gsap/CustomEase/lottie-web from jsDelivr CDN."
+    },
+    {
+      "id": "heygen-01-ui-sting",
+      "title": "HeyGen Apple Motion 01 — UI Sting",
+      "relative_url": "hyperframes-launches/heygen-apple-motion/01-ui-sting/index.html",
+      "viewer_url": "hyperframes_player.html?src=hyperframes-launches/heygen-apple-motion/01-ui-sting/index.html",
+      "resolution": "720x720",
+      "playback_mode": "window.__timelines",
+      "timeline_key": "main",
+      "duration_sec": 10.83,
+      "what_to_watch": "全片只用一对镜像指数曲线 EO/EI 并做切点矢量速度匹配；数字 1,704 仅对末位个位施加纵向 SVG 动态模糊（#vsmear），高位保持锐利可读；结尾“Made with”两词与 Logo 做反向阻尼弹簧对撞并裁切流光。",
+      "cloud_ai_reuse": "几乎所有核心技法都能直接纯函数移植到 Remotion：EO(t)=1-2^(-10t) / EI(t)=2^(10(t-1)) 加入 curves.ts，打造 <OdometerNumber>（仅末位挂载 feGaussianBlur stdDeviation='0 2.1'）与 <GlyphShimmer> 供生物/心理数值卡直接调用。",
+      "cloud_reuse_tier": "direct_component",
+      "verified_in_chrome": true,
+      "notes": "Paused by default (window.__timelines['main'], timeline duration 11.19s, 7 .clip elements). Uses locally bundled TT Norms Pro / ABC Solar Display woff2 fonts; loads gsap 3.14.2 from jsDelivr CDN. Open via hyperframes_player.html."
+    },
+    {
+      "id": "heygen-02-bouncy-ui",
+      "title": "HeyGen Apple Motion 02 — Bouncy UI (3-Channel Spring + Velocity Blur)",
+      "relative_url": "hyperframes-launches/heygen-apple-motion/02-bouncy-ui/index.html",
+      "viewer_url": "hyperframes_player.html?src=hyperframes-launches/heygen-apple-motion/02-bouncy-ui/index.html",
+      "resolution": "1080x1080",
+      "playback_mode": "window.__timelines",
+      "timeline_key": "heygen-bouncy-ui",
+      "duration_sec": 12.13,
+      "what_to_watch": "同一组件用位置(1.45Hz)/形变(1.88Hz)/旋转(2.50Hz)三频阻尼弹簧（zeta=1/3）驱动体积守恒挤压拉伸，并通过对时间 t 求导自动计算速度 |v|/200 注入动态模糊，丝滑且完全无果冻廉价感。",
+      "cloud_ai_reuse": "源码采用纯函数 paint(t)（无帧序状态累积），与 Remotion 的 u∈[0,1] 模型 100% 同构！可直接把 3 通道 spring() + 导数动态模糊公式封装为 Remotion hook/组件，作为云端 AI 卡片弹出与 3D 翻转的标准动效原语。",
+      "cloud_reuse_tier": "direct_component",
+      "verified_in_chrome": true,
+      "notes": "Paused by default (window.__timelines['heygen-bouncy-ui']), 0 .clip elements, 0 console/page errors, SIL OFL Inter font bundled locally, loads gsap 3.14.2 from jsDelivr CDN. Calling tl.play(0) or opening via hyperframes_player.html plays cleanly."
+    },
+    {
+      "id": "heygen-04-generate-reel",
+      "title": "HeyGen Apple Motion 04 — Generate Reel (Liquid Morph + Video Folder)",
+      "relative_url": "hyperframes-launches/heygen-apple-motion/04-generate-reel/index.html",
+      "viewer_url": "hyperframes_player.html?src=hyperframes-launches/heygen-apple-motion/04-generate-reel/index.html",
+      "resolution": "720x1280",
+      "playback_mode": "window.__timelines",
+      "timeline_key": "hg-generate-reel",
+      "duration_sec": 11.79,
+      "what_to_watch": "仅靠单个 DOM 节点完成从青色圆按钮→毛玻璃进度胶囊→多视频扇形文件夹的无缝形变，抓取手光标作为子元素与卡片机械锁死同步旋转甩出，节奏张弛极具 Apple 发布会质感。",
+      "cloud_ai_reuse": "可提炼为云端 AI 的“单容器形态连续演变”模板：在 Remotion 中用 interpolate(u) 同步驱动单容器宽高/圆角/backdropFilter，并把高亮选区标尺与进度电池条做成可复用的步骤演示块。",
+      "cloud_reuse_tier": "gold_demo_pattern",
+      "verified_in_chrome": true,
+      "notes": "Paused by default (window.__timelines['hg-generate-reel']), 0 errors, embeds 3 real local .mp4 clips inside folder cards (.clip[data-start='7.2']). Open via hyperframes_player.html so .mp4 card clips sync and play on cue."
+    },
+    {
+      "id": "k3-promo",
+      "title": "Kimi K3 Launch Promo (HUD + 3D Helix Pins)",
+      "relative_url": "hyperframes-launches/k3-promo/index.html",
+      "viewer_url": "hyperframes_player.html?src=hyperframes-launches/k3-promo/index.html",
+      "resolution": "1920x1080",
+      "playback_mode": "window.__timelines",
+      "timeline_key": "main",
+      "duration_sec": 16.47,
+      "what_to_watch": "零外部脚本依赖的 16.5 秒硬核暗黑编排：发丝级刻度尺与十字准星 HUD、斜向条纹饰条、逐字字距收拢（per-glyph tracking settle）、底部 3D 螺旋针阵列波动与末端发光 K3 解密定版，克制又昂贵。",
+      "cloud_ai_reuse": "极度契合 study-video-studio 的 math（暗黑 3b1b 风）包！可直接借用其“发丝细线 + 刻度尺饰件 + 逐字字距收拢 + 无重阴影边框标签”视觉语法替换现有厚重圆角大框，纳入 Gold Demo 模板。",
+      "cloud_reuse_tier": "gold_demo_pattern",
+      "verified_in_chrome": true,
+      "notes": "Paused by default (window.__timelines['main'], 12 <section class='clip'> layers). Bundles assets/gsap.min.js locally — 0 external requests, 0 console/page errors! Open via hyperframes_player.html to step .clip sections cleanly."
+    },
+    {
+      "id": "texture-launch-video",
+      "title": "Texture Launch Video (Shadertoy DoF + Domain-Warp Dissolve)",
+      "relative_url": "hyperframes-launches/texture-launch-video/index.html",
+      "viewer_url": "hyperframes_player.html?src=hyperframes-launches/texture-launch-video/index.html",
+      "resolution": "1920x1080",
+      "playback_mode": "autoplay",
+      "timeline_key": "texture-launch-rip",
+      "duration_sec": 21.96,
+      "what_to_watch": "暖纸底大字“feel”材质遮罩排印与实时 Shadertoy 景深视频毛玻璃卡片形成极强材质反差，随后用 WebGL Domain-Warp 流体溶解转场衔接穿窗放大字体与终端打字定版。",
+      "cloud_ai_reuse": "材质衬底+字体纹理遮罩与无框大字跳切可在 Remotion 直接复刻；WebGL Domain-Warp 溶解与 Shadertoy 景深背景属于高开销局部 Shader，建议归档为本地预渲染转场素材或在非并发场景下使用。",
+      "cloud_reuse_tier": "local_shader_only",
+      "verified_in_chrome": true,
+      "notes": "Autoplays natively when opened directly (!window.__hyperframes -> tl.play(0)) using bundled assets/gsap.min.js and assets/vfx/shadertoy-frostbyte-dof.mp4. Minor upstream caveat: repo omitted canva-trend-references/*.png so the 0.8s collage beat logs 404s for those placeholders while all typography, glass shader, domain-warp WebGL, and terminal beats render cleanly with 0 JS errors."
+    }
+  ],
+  "bonus_references": [
+    {
+      "id": "heygen-spotify-rebrand",
+      "title": "HeyGen Apple Motion Example — Spotify Wrapped Dark Rebrand",
+      "relative_url": "hyperframes-launches/heygen-apple-motion/examples/spotify/index.html",
+      "viewer_url": "hyperframes_player.html?src=hyperframes-launches/heygen-apple-motion/examples/spotify/index.html",
+      "resolution": "720x720",
+      "playback_mode": "window.__timelines",
+      "timeline_key": "main",
+      "duration_sec": 10.83,
+      "what_to_watch": "与 01-ui-sting 完全相同的运动骨架，仅替换暗黑底色、#1DB954 品牌绿与开源字体即可无缝换肤，直观印证“单一缓动+矢量衔接”的跨主题通用性。",
+      "cloud_ai_reuse": "验证我们的 bio/math/psych 三主题可以共享一套动效原语层，仅靠主题 Token 切换呈现完全不同的质感。",
+      "cloud_reuse_tier": "direct_component",
+      "verified_in_chrome": true,
+      "notes": "Paused by default (window.__timelines['main']), 0 console/page errors, uses open-license Inter/Figtree fonts."
+    },
+    {
+      "id": "halftone-motion-examples",
+      "title": "Inspector Halftone Motion System (Interactive Study Grid)",
+      "relative_url": "hyperframes-launches/inspector-launch/background-studies/halftone-motion-examples.html",
+      "viewer_url": "hyperframes-launches/inspector-launch/background-studies/halftone-motion-examples.html",
+      "resolution": "responsive",
+      "playback_mode": "autoplay",
+      "timeline_key": null,
+      "duration_sec": null,
+      "what_to_watch": "原生自运行的 12 宫格动态半色调研究画廊，在暖米纸面 #f0e4cf 上用 Fraunces 衬线体+等宽眉标并排对比 Slow Domain Warp、Soft Cut-The-Curve 等转场语法。",
+      "cloud_ai_reuse": "不仅其排版（米白纸面+发丝分隔线+Fraunces大标题）就是 psych 编辑部包的学习样板，画廊内每块半色调 Canvas 节奏也可直接用于课程片头背景。",
+      "cloud_reuse_tier": "gold_demo_pattern",
+      "verified_in_chrome": true,
+      "notes": "Standalone self-animating HTML gallery (0 errors, no wrapper needed, opens directly in browser)."
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "version": "3.0.0",
+  "engine": "V11_Motion_V3",
+  "bpm": 120,
+  "beatSec": 0.5,
+  "totalCount": 28,
+  "motions": [
+    {
+      "id": "MOT-FADE-IN",
+      "component": "FadeIn",
+      "category": "entrance",
+      "recommendedBeats": [0.5, 0.75],
+      "defaultEasing": "snapOut",
+      "canWrapChildren": true,
+      "useWhen": "标注文字、辅助背景网格、图例标签或微弱光晕的轻量显隐过渡。",
+      "notFor": "核心主视觉入场或需要强因果冲击力的关键动作（避免拖沓）。"
+    },
+    {
+      "id": "MOT-SLIDE-IN",
+      "component": "SlideIn",
+      "category": "entrance",
+      "recommendedBeats": [0.5, 0.8],
+      "defaultEasing": "snapOut",
+      "canWrapChildren": true,
+      "useWhen": "概念模块、标题条、对比分栏或输入要素沿单一方向快节奏滑入到位。",
+      "notFor": "需要沿曲线轨迹巡航（请用 FollowPath）或咬合接触反馈的对接动作。"
+    },
+    {
+      "id": "MOT-SCALE-IN",
+      "component": "ScaleIn",
+      "category": "entrance",
+      "recommendedBeats": [0.5, 0.8],
+      "defaultEasing": "mechLock",
+      "canWrapChildren": true,
+      "useWhen": "关键节点、数据标点、高亮徽章或独立部件在原地定点机械弹入。",
+      "notFor": "大面积背景画布或长条状横幅结构（会产生廉价缩放感，改用 MaskReveal）。"
+    },
+    {
+      "id": "MOT-MASK-REVEAL",
+      "component": "MaskReveal",
+      "category": "reveal",
+      "recommendedBeats": [0.6, 1.0],
+      "defaultEasing": "snapOut",
+      "canWrapChildren": true,
+      "useWhen": "横幅图表、剖面图、序列长条或流程箭头的方向性擦除展开。",
+      "notFor": "需要保留外壳对比的透视剥壳场景（请用 XRayPeel）。"
+    },
+    {
+      "id": "MOT-EXPAND-REVEAL",
+      "component": "ExpandReveal",
+      "category": "reveal",
+      "recommendedBeats": [0.5, 0.9],
+      "defaultEasing": "snapOut",
+      "canWrapChildren": true,
+      "useWhen": "以核心原点为中心向外辐射揭示局部结构、影响域或波前范围。",
+      "notFor": "线性序列延伸（请用 MaskReveal 或 DrawPath）。"
+    },
+    {
+      "id": "MOT-SNAP-INSERT",
+      "component": "SnapInsert",
+      "category": "transform",
+      "pack": "bio",
+      "recommendedBeats": [0.5, 0.85],
+      "defaultEasing": "mechLock",
+      "canWrapChildren": true,
+      "useWhen": "亚基装配、密码子-反密码子对位、酶活性位点卡槽插入等短距刚性装配。",
+      "notFor": "需要接触面弧光高亮与方向性微压缩的配体结合（优先用 DockLock）。"
+    },
+    {
+      "id": "MOT-SPIN",
+      "component": "Spin",
+      "category": "transform",
+      "recommendedBeats": [0.5, 1.0],
+      "defaultEasing": "snapOut",
+      "canWrapChildren": true,
+      "useWhen": "机械转子步进、几何构象铰链翻转、指针或棘轮角度切换。",
+      "notFor": "无物理轴心的整体漂浮移动（应结合 FollowPath 的 autoRotate）。"
+    },
+    {
+      "id": "MOT-DRAW-PATH",
+      "component": "DrawPath",
+      "category": "path",
+      "recommendedBeats": [0.6, 1.0],
+      "defaultEasing": "snapOut",
+      "canWrapChildren": false,
+      "useWhen": "逻辑连线、标注引线、函数曲线、坐标轨迹等矢量笔触绘制。",
+      "notFor": "已有完整实体的位移（请用 FollowPath）。"
+    },
+    {
+      "id": "MOT-TRACE-FLOW",
+      "component": "TraceFlow",
+      "category": "path",
+      "recommendedBeats": [0.8, 1.5],
+      "defaultEasing": "linear",
+      "canWrapChildren": false,
+      "useWhen": "信息传递、电流信号、神经冲动或数据流沿固定路径的持续脉冲推进。",
+      "notFor": "单次离散实体迁移或单道光学脉冲（请用 FollowPath 或 SignalBeam）。"
+    },
+    {
+      "id": "MOT-STAGGER-GROUP",
+      "component": "StaggerGroup",
+      "category": "choreography",
+      "recommendedBeats": [0.7, 1.2],
+      "defaultEasing": "snapOut",
+      "canWrapChildren": true,
+      "useWhen": "列表要点、多组件阵列、时间轴节点或矩阵单元从起点/中心/两端波浪入场。",
+      "notFor": "存在严格前后因果依赖的多阶段连招（请用 cascade() 切片编排）。"
+    },
+    {
+      "id": "MOT-SPLIT-PAIR",
+      "component": "SplitPair",
+      "category": "choreography",
+      "recommendedBeats": [0.5, 0.9],
+      "defaultEasing": "anticipateSnap",
+      "canWrapChildren": false,
+      "useWhen": "左右双栏对称展开、双门控开合、成对结构分离或二元机制对比。",
+      "notFor": "需要明确斜切刀光与断口弹开的断裂动作（请用 SlashCleave）。"
+    },
+    {
+      "id": "MOT-FOLLOW-PATH",
+      "component": "FollowPath",
+      "category": "path",
+      "recommendedBeats": [0.6, 1.0],
+      "defaultEasing": "whip",
+      "canWrapChildren": true,
+      "useWhen": "目标实体沿预设贝塞尔曲线轨道巡航、定向转运及带尾迹穿梭。",
+      "notFor": "极短距离原地对位（请用 SlideIn 或 ScaleIn）。"
+    },
+    {
+      "id": "MOT-DOCK-LOCK",
+      "component": "DockLock",
+      "category": "interact",
+      "pack": "bio",
+      "recommendedBeats": [0.5, 0.85],
+      "defaultEasing": "mechLock",
+      "canWrapChildren": true,
+      "useWhen": "配体-受体结合、SRP-受体停靠、SNARE 复合物拉链锁止等需要接触受压与咬合高亮的分子对接。",
+      "notFor": "非接触式的远距离视觉引导（请先用 TetherBeam，再接 DockLock）。"
+    },
+    {
+      "id": "MOT-IMPACT-RIPPLE",
+      "component": "ImpactRipple",
+      "category": "interact",
+      "recommendedBeats": [0.45, 0.75],
+      "defaultEasing": "snapOut",
+      "canWrapChildren": false,
+      "useWhen": "状态锁定到位、关键事件触发、碰撞接触或能量释放瞬间的几何波纹反馈。",
+      "notFor": "长时间驻留的静态高亮圈（请用 FocusLens）。"
+    },
+    {
+      "id": "MOT-TETHER-BEAM",
+      "component": "TetherBeam",
+      "category": "interact",
+      "recommendedBeats": [0.5, 0.85],
+      "defaultEasing": "snapOut",
+      "canWrapChildren": false,
+      "useWhen": "两节点间的远距瞄准锁定、因果牵引或定向连接建立。",
+      "notFor": "纯文字旁注引线（请用 CalloutLine）。"
+    },
+    {
+      "id": "MOT-PARTICLE-STREAM",
+      "component": "ParticleStream",
+      "category": "field",
+      "pack": "bio",
+      "recommendedBeats": [0.75, 1.2],
+      "defaultEasing": "easeOutQuad",
+      "canWrapChildren": false,
+      "useWhen": "跨膜通道开闸后的离子涌流、核孔复合体物质穿孔、质子梯度回流驱动合酶。",
+      "notFor": "单个主角分子的精确轨迹控制（请用 FollowPath）。"
+    },
+    {
+      "id": "MOT-SLASH-CLEAVE",
+      "component": "SlashCleave",
+      "category": "interact",
+      "pack": "bio",
+      "recommendedBeats": [0.5, 0.85],
+      "defaultEasing": "snapOut",
+      "canWrapChildren": false,
+      "useWhen": "ATP→ADP+Pi 断键、信号肽酶切、Cas9/限制酶切割核酸、蛋白酶体裂解底物。",
+      "notFor": "可逆非共价二聚体温柔开合（请用 SplitPair）。"
+    },
+    {
+      "id": "MOT-XRAY-PEEL",
+      "component": "XRayPeel",
+      "category": "camera",
+      "recommendedBeats": [0.7, 1.1],
+      "defaultEasing": "whip",
+      "canWrapChildren": false,
+      "useWhen": "表层外壳剥开露出内部结构、黑箱剖视内部机理、前后双层视图扫描对比。",
+      "notFor": "普通单层图形的从无到有显现（请用 MaskReveal）。"
+    },
+    {
+      "id": "MOT-FOCUS-LENS",
+      "component": "FocusLens",
+      "category": "camera",
+      "recommendedBeats": [0.5, 0.85],
+      "defaultEasing": "snapOut",
+      "canWrapChildren": true,
+      "useWhen": "全景视图中快速锁定关键局部、压暗周边并引出局部精密放大观察。",
+      "notFor": "不需要压暗背景的多点并行分散展示。"
+    },
+    {
+      "id": "MOT-DUPLICATE",
+      "component": "DuplicateSplit",
+      "category": "interact",
+      "pack": "bio",
+      "recommendedBeats": [0.7, 1.0],
+      "defaultEasing": "mechLock",
+      "canWrapChildren": true,
+      "useWhen": "半保留复制、基因拷贝扩增、细胞分裂或功能复本分身复制时的脉冲蓄能与双子分离锁定。",
+      "notFor": "需要斜切刀光断开原有共价连接（请用 SlashCleave）或对称门控开合（请用 SplitPair）。"
+    },
+    {
+      "id": "MOT-TRANSFER",
+      "component": "TransferArc",
+      "category": "interact",
+      "pack": "bio",
+      "recommendedBeats": [0.6, 0.9],
+      "defaultEasing": "snapOut",
+      "canWrapChildren": true,
+      "useWhen": "甲基/乙酰/磷酸基团转移、电子或货物囊泡跨越空隙的抛物线弧光递交与落点锁定提示。",
+      "notFor": "沿复杂多段 S 形长曲线轨道巡航（请用 FollowPath）或紧贴界面的机械对接（请用 DockLock）。"
+    },
+    {
+      "id": "MOT-SPLIT-MASK-TEXT",
+      "component": "SplitMaskText",
+      "category": "text",
+      "recommendedBeats": [0.5, 0.85],
+      "defaultEasing": "easeEO",
+      "canWrapChildren": false,
+      "useWhen": "大标题、核心论断或分句金句的刊物级垂直裁切遮罩入场。",
+      "notFor": "连续跳变的数字指标（请用 NumberTicker）。"
+    },
+    {
+      "id": "MOT-NUMBER-TICKER",
+      "component": "NumberTicker",
+      "category": "text",
+      "recommendedBeats": [0.6, 1.2],
+      "defaultEasing": "easeEO",
+      "canWrapChildren": false,
+      "useWhen": "百分比、参数阈值、实验统计值与度量读数的等宽数字平滑滚变。",
+      "notFor": "普通非数值文本标题（请用 SplitMaskText）。"
+    },
+    {
+      "id": "MOT-ROUGH-ANNOTATION",
+      "component": "RoughAnnotation",
+      "category": "annot",
+      "recommendedBeats": [0.45, 0.8],
+      "defaultEasing": "easeEO",
+      "canWrapChildren": true,
+      "useWhen": "在讲义关键词、公式局部或关键结论上叠加手绘荧光笔、圈选、下划线或括号强调。",
+      "notFor": "精确机械几何标尺或长路径连接（请用 DrawPath 或 CalloutLine）。"
+    },
+    {
+      "id": "MOT-CAMERA-RIG",
+      "component": "CameraRig",
+      "category": "camera",
+      "recommendedBeats": [0.8, 2.0],
+      "defaultEasing": "easeEO",
+      "canWrapChildren": true,
+      "useWhen": "整镜或主画布的连续平滑推拉摇移，聚焦到归一化焦点坐标 (focusX, focusY)。",
+      "notFor": "镜头与镜头之间的高速切镜转场（请用 CameraCut）。"
+    },
+    {
+      "id": "MOT-CAMERA-CUT",
+      "component": "CameraCut",
+      "category": "camera",
+      "recommendedBeats": [0.35, 0.6],
+      "defaultEasing": "easeEO",
+      "canWrapChildren": true,
+      "useWhen": "镜首入场与镜尾退场的速度匹配滑切（easeEO 入 + easeEI 出），消除定格僵硬感。",
+      "notFor": "镜内局部细节的缓慢推近（请用 CameraRig）。"
+    },
+    {
+      "id": "MOT-MORPH-PATH",
+      "component": "MorphPath",
+      "category": "path",
+      "recommendedBeats": [0.6, 1.2],
+      "defaultEasing": "linear",
+      "canWrapChildren": false,
+      "useWhen": "分布曲线形态演变、函数波形变形、几何轮廓从状态 A 平滑过渡到状态 B。",
+      "notFor": "静态轨迹的笔触描边生长（请用 DrawPath）。"
+    },
+    {
+      "id": "MOT-SIGNAL-BEAM",
+      "component": "SignalBeam",
+      "category": "path",
+      "recommendedBeats": [0.7, 1.5],
+      "defaultEasing": "linear",
+      "canWrapChildren": false,
+      "useWhen": "沿神经网络通路、电路或因果路径发送克制高级的单一光学脉冲与细线轨道。",
+      "notFor": "多粒子群集涌流（请用 TraceFlow）。"
+    }
+  ]
+}

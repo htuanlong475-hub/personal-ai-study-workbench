@@ -1,0 +1,170 @@
+{
+  "episodeId": "Ch01-E08",
+  "title": "为什么总成绩 40 岁才降？拆开“代偿掩蔽”真相",
+  "complexity": "L2",
+  "fps": 30,
+  "bpm": 120,
+  "timingMode": "local-gsv-ruanmei",
+  "hasAudioTrack": true,
+  "voicePreset": "ruanmei",
+  "totalBeats": 105,
+  "totalSec": 52.5,
+  "totalFrames": 1575,
+  "shots": [
+    {
+      "shotId": "S01",
+      "beats": 12,
+      "holdBeats": 1,
+      "subtitleText": "只看九到九十六岁的总成绩曲线，大脑好像到四十岁才开始慢慢变钝。",
+      "ttsText": "只看九到九十六岁的总成绩曲线，大脑好像到四十岁才开始慢慢变钝。",
+      "emphasisWords": [
+        "总成绩曲线",
+        "四十岁"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "总成绩曲线",
+          "atRatio": 0.289
+        },
+        {
+          "id": "c2",
+          "atWord": "四十岁",
+          "atRatio": 0.606
+        }
+      ]
+    },
+    {
+      "shotId": "S02",
+      "beats": 12,
+      "holdBeats": 1,
+      "subtitleText": "但把双系统拆开后就会发现，显式策略其实从二十岁起就在悄悄下滑。",
+      "ttsText": "但把双系统拆开后就会发现，显式策略其实从二十岁起就在悄悄下滑。",
+      "emphasisWords": [
+        "显式策略",
+        "二十岁起"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "显式策略",
+          "atRatio": 0.376
+        },
+        {
+          "id": "c2",
+          "atWord": "二十岁起",
+          "atRatio": 0.624
+        }
+      ]
+    },
+    {
+      "shotId": "S03",
+      "beats": 16,
+      "holdBeats": 1,
+      "subtitleText": "之所以表面看不出来，是因为二十到四十九岁上涨的隐式适应盖住了早衰，这叫代偿掩蔽。",
+      "ttsText": "之所以表面看不出来，是因为二十到四十九岁上涨的隐式适应盖住了早衰，这叫代偿掩蔽。",
+      "emphasisWords": [
+        "代偿掩蔽",
+        "盖住了早衰"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "代偿掩蔽",
+          "atRatio": 0.833
+        },
+        {
+          "id": "c2",
+          "atWord": "盖住了早衰",
+          "atRatio": 0.646
+        }
+      ]
+    },
+    {
+      "shotId": "S04",
+      "beats": 15,
+      "holdBeats": 1,
+      "subtitleText": "直到四十五岁以后隐式适应涨到平台期，早衰彻底藏不住，总分才显露下滑。",
+      "ttsText": "直到四十五岁以后隐式适应涨到平台期，早衰彻底藏不住，总分才显露下滑。",
+      "emphasisWords": [
+        "平台期",
+        "显露下滑"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "平台期",
+          "atRatio": 0.41
+        },
+        {
+          "id": "c2",
+          "atWord": "显露下滑",
+          "atRatio": 0.813
+        }
+      ]
+    },
+    {
+      "shotId": "S05",
+      "beats": 15,
+      "holdBeats": 1,
+      "subtitleText": "反应时还告诉我们，年长者并不是不想策略，而是同等思考时间的产出效率变低了。",
+      "ttsText": "反应时还告诉我们，年长者并不是不想策略，而是同等思考时间的产出效率变低了。",
+      "emphasisWords": [
+        "产出效率变低"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "产出效率变低",
+          "atRatio": 0.767
+        }
+      ]
+    },
+    {
+      "shotId": "S06",
+      "beats": 16,
+      "holdBeats": 1,
+      "subtitleText": "看结论前先排两颗雷：拆分鼠标与触控板重算，且牢记横断面不等于个体变老。",
+      "ttsText": "看结论前先排两颗雷，拆分鼠标与触控板重算，且牢记横断面不等于个体变老。",
+      "emphasisWords": [
+        "鼠标与触控板",
+        "横断面"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "鼠标与触控板",
+          "atRatio": 0.316
+        },
+        {
+          "id": "c2",
+          "atWord": "横断面",
+          "atRatio": 0.671
+        }
+      ]
+    },
+    {
+      "shotId": "S07",
+      "beats": 19,
+      "holdBeats": 2,
+      "subtitleText": "汇报研究严守数据、统计、解释、因果四层证据链，绝不把模型相关说成实锤因果。",
+      "ttsText": "汇报研究严守数据、统计、解释、因果四层证据链，绝不把模型相关说成实锤因果。",
+      "emphasisWords": [
+        "四层证据链",
+        "模型相关"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "四层证据链",
+          "atRatio": 0.468
+        },
+        {
+          "id": "c2",
+          "atWord": "模型相关",
+          "atRatio": 0.684
+        }
+      ]
+    }
+  ]
+}

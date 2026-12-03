@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GSAP 3.15.1 Real-Engine Plugin Showcase (SplitText · DrawSVG · MorphSVG · CustomEase)</title>
+<style>
+  :root {
+    --bg: #0B0E14;
+    --bg-radial: #131B2E;
+    --ink: #F1F5F9;
+    --muted: #94A3B8;
+    --hairline: rgba(148, 163, 184, 0.20);
+    --accent: #38BDF8;
+    --amber: #FBBF24;
+    --coral: #FB7185;
+    --emerald: #34D399;
+    --violet: #A78BFA;
+    --chrome-bg: #F6F4EF;
+    --chrome-ink: #171614;
+    --chrome-muted: #5E5A53;
+    --chrome-line: #DFDBD2;
+  }
+
+  [data-theme="psych"] {
+    --bg: #FAF9F6;
+    --bg-radial: #F2EEE5;
+    --ink: #1C2430;
+    --muted: #5A6577;
+    --hairline: rgba(28, 36, 48, 0.14);
+    --accent: #1E3A5F;
+    --amber: #C68B2C;
+    --coral: #C85A3A;
+    --emerald: #2F7668;
+    --violet: #6B5B8E;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--chrome-bg);
+    color: var(--chrome-ink);
+    font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    padding: 20px 28px 28px;
+    line-height: 1.5;
+  }
+
+  .shell {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .masthead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--chrome-line);
+    margin-bottom: 14px;
+  }
+
+  .masthead h1 {
+    font-family: Georgia, "Noto Serif SC", serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .engine-badge {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 12px;
+    color: var(--chrome-muted);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .dot-live {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #16A34A;
+    margin-right: 4px;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0 14px;
+    border-bottom: 1px solid var(--chrome-line);
+    margin-bottom: 16px;
+  }
+
+  button {
+    font-family: inherit;
+    font-size: 12px;
+    padding: 5px 11px;
+    border: 1px solid var(--chrome-line);
+    background: #FFFFFF;
+    color: var(--chrome-ink);
+    cursor: pointer;
+    border-radius: 3px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  button:hover { border-color: #8E887E; }
+  button.active {
+    background: var(--chrome-ink);
+    color: #FFFFFF;
+    border-color: var(--chrome-ink);
+  }
+
+  .scrubber-wrap {
+    flex: 1 1 220px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 220px;
+  }
+
+  input[type="range"] {
+    flex: 1;
+    accent-color: #171614;
+    cursor: pointer;
+  }
+
+  .mono-readout {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 12px;
+    color: var(--chrome-muted);
+    min-width: 112px;
+    text-align: right;
+  }
+
+  /* 16:9 Frameless Cinema Stage */
+  .stage-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: radial-gradient(ellipse at 50% 42%, var(--bg-radial) 0%, var(--bg) 78%);
+    color: var(--ink);
+    overflow: hidden;
+    border: 1px solid var(--chrome-line);
+    padding: 4.2% 5%;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 20px;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  .stage-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: 18px;
+    gap: 24px;
+  }
+
+  .kicker {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .split-headline {
+    font-family: Georgia, "Noto Serif SC", serif;
+    font-size: clamp(22px, 2.5vw, 34px);
+    font-weight: 600;
+    line-height: 1.24;
+    max-width: 680px;
+    color: var(--ink);
+  }
+
+  .split-sub {
+    font-size: clamp(12px, 1.15vw, 15px);
+    color: var(--muted);
+    max-width: 340px;
+    text-align: right;
+    line-height: 1.55;
+  }
+
+  /* Open 3-column frameless laboratory grid (NO boxes, NO drop shadows!) */
+  .lab-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1.15fr 0.9fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .specimen {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--hairline);
+    padding-top: 12px;
+    position: relative;
+  }
+
+  .spec-label {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .spec-label b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .spec-svg {
+    width: 100%;
+    flex: 1;
+    overflow: visible;
+  }
+
+  /* Distribute 5x5 matrix (frameless typographic points) */
+  .matrix-wrap {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    align-items: center;
+    justify-items: center;
+    padding: 12px 6px;
+  }
+
+  .m-node {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 9px;
+    color: var(--ink);
+  }
+
+  .m-node.center {
+    border-color: var(--amber);
+    background: var(--amber);
+    color: #0B0E14;
+    font-weight: 700;
+  }
+
+  .stage-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--hairline);
+    padding-top: 10px;
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .api-note {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    font-size: 12px;
+    color: var(--chrome-muted);
+  }
+
+  .api-note code {
+    font-family: "Cascadia Code", Consolas, monospace;
+    color: var(--chrome-ink);
+    font-size: 11px;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="masthead">
+    <h1>GSAP 3.15.1 真引擎插件实跑样板 · 无手写近似</h1>
+    <div class="engine-badge" id="plugin-status">
+      <span><i class="dot-live"></i>加载中...</span>
+    </div>
+  </header>
+
+  <div class="controls">
+    <button id="btn-play" class="active">暂停 Pause</button>
+    <button id="btn-restart">重播 Restart</button>
+    <button id="btn-slow">0.25x 慢放</button>
+    <div class="scrubber-wrap">
+      <input id="scrubber" type="range" min="0" max="1" step="0.001" value="0" />
+      <span class="mono-readout" id="readout">u=0.000 · 0.00s</span>
+    </div>
+    <button data-jump="0.08">01 SplitText</button>
+    <button data-jump="0.34">02 DrawSVG</button>
+    <button data-jump="0.62">03 MorphSVG</button>
+    <button data-jump="0.88">04 Distribute</button>
+    <button id="btn-theme">切换暖白期刊 Psych</button>
+  </div>
+
+  <main class="stage-frame" id="stage">
+    <!-- Scene 1: Real SplitText.create with mask:"lines" + CustomEase -->
+    <div class="stage-top">
+      <div>
+        <div class="kicker">01 · SplitText.create({ mask: "lines" }) + CustomEase("editorialExpo")</div>
+        <div class="split-headline" id="split-headline">
+          告别整块滑入的 AI 塑料感：<br />让每一行文字从光学基线切出
+        </div>
+      </div>
+      <div class="split-sub" id="split-sub">
+        真实调用 <code>SplitText.min.js</code>（3.15.1 TypeScript 重写版）自动生成 <code>overflow: clip</code> 遮罩层与 <code>--line</code> 索引。
+      </div>
+    </div>
+
+    <!-- Open 3-Column Laboratory Stage -->
+    <div class="lab-grid">
+      <!-- Scene 2: Real DrawSVGPlugin -->
+      <section class="specimen">
+        <div class="spec-label">
+          <b>02 · DrawSVGPlugin</b>
+          <span>50% 50%→0% 100% &amp; 游走光束</span>
+        </div>
+        <svg class="spec-svg" viewBox="0 0 360 220" aria-label="DrawSVGPlugin real demo">
+          <!-- Axes drawn outward from center 50% 50% -->
+          <line id="draw-axis-x" x1="20" y1="175" x2="340" y2="175" stroke="var(--hairline)" stroke-width="1.5" />
+          <line id="draw-axis-y" x1="54" y1="20" x2="54" y2="195" stroke="var(--hairline)" stroke-width="1.5" />
+          <!-- Curve base -->
+          <path id="draw-curve-base" d="M 54 170 C 110 168, 130 48, 195 48 C 260 48, 280 155, 336 168"
+                fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" />
+          <!-- Traveling pulse highlight via DrawSVG "0% 18%" -> "82% 100%" -->
+          <path id="draw-curve-pulse" d="M 54 170 C 110 168, 130 48, 195 48 C 260 48, 280 155, 336 168"
+                fill="none" stroke="var(--amber)" stroke-width="4.5" stroke-linecap="round" />
+          <!-- Circle drawn from top -->
+          <circle id="draw-focus-ring" cx="195" cy="48" r="16" fill="none" stroke="var(--coral)" stroke-width="2" />
+          <text x="64" y="28" fill="var(--muted)" font-size="11" font-family="Cascadia Code, Consolas, monospace">
+            drawSVG: "50% 50%" → "0% 100%"
+          </text>
+          <text x="64" y="204" fill="var(--amber)" font-size="11" font-family="Cascadia Code, Consolas, monospace">
+            pulse: "0% 18%" → "82% 100%"
+          </text>
+        </svg>
+      </section>
+
+      <!-- Scene 3: Real MorphSVGPlugin (type:"rotational") -->
+      <section class="specimen">
+        <div class="spec-label">
+          <b>03 · MorphSVGPlugin</b>
+          <span>type: "rotational" 分布形变</span>
+        </div>
+        <svg class="spec-svg" viewBox="0 0 360 220" aria-label="MorphSVGPlugin real demo">
+          <line x1="20" y1="175" x2="340" y2="175" stroke="var(--hairline)" stroke-width="1.5" />
+          <!-- Base symmetric Gaussian bell morphs into skewed Student-t / bimodal curve -->
+          <path id="morph-dist"
+                d="M 35 175 C 95 175, 135 42, 180 42 C 225 42, 265 175, 325 175 Z"
+                fill="var(--emerald)" fill-opacity="0.16"
+                stroke="var(--emerald)" stroke-width="2.5" stroke-linejoin="round" />
+          <!-- Hidden target paths used directly by MorphSVGPlugin -->
+          <path id="morph-target-skew" style="display:none"
+                d="M 35 175 C 75 175, 92 34, 128 34 C 175 34, 215 135, 325 175 Z" />
+          <path id="morph-target-bimodal" style="display:none"
+                d="M 35 175 C 72 175, 95 48, 128 48 C 160 48, 165 136, 195 136 C 225 136, 232 62, 266 62 C 296 62, 304 175, 325 175 Z" />
+
+          <!-- Secondary geometric marker morph: diamond -> circle -> star -->
+          <path id="morph-glyph"
+                d="M 180 86 L 198 104 L 180 122 L 162 104 Z"
+                fill="none" stroke="var(--amber)" stroke-width="2" />
+          <path id="morph-glyph-star" style="display:none"
+                d="M 180 82 L 186 98 L 204 98 L 190 108 L 195 124 L 180 114 L 165 124 L 170 108 L 156 98 L 174 98 Z" />
+
+          <text x="24" y="28" fill="var(--muted)" font-size="11" font-family="Cascadia Code, Consolas, monospace">
+            Gaussian → Skewed → Bimodal
+          </text>
+          <text x="24" y="204" fill="var(--emerald)" font-size="11" font-family="Cascadia Code, Consolas, monospace">
+            MorphSVGPlugin.equalizeSegmentQuantity()
+          </text>
+        </svg>
+      </section>
+
+      <!-- Scene 4: Real gsap.utils.distribute({ from:"center", grid:[5,5] }) -->
+      <section class="specimen">
+        <div class="spec-label">
+          <b>04 · distribute([5,5])</b>
+          <span>中心放射交错</span>
+        </div>
+        <div class="matrix-wrap" id="matrix-grid"></div>
+      </section>
+    </div>
+
+    <footer class="stage-footer">
+      <span>study-video-studio · 归一化进度驱动 tl.progress(u, true) ⇄ useElasticTimeline</span>
+      <span id="stage-phase">Beat: Initializing GSAP 3.15.1</span>
+    </footer>
+  </main>
+
+  <div class="api-note">
+    <div><code>SplitText.create(..., { mask: "lines" })</code><br />原生行裁切遮罩，零 AI 整块浮入</div>
+    <div><code>DrawSVGPlugin ("50% 50%"→"0% 100%")</code><br />中心展开轴线 + 游走脉冲信号窗口</div>
+    <div><code>MorphSVGPlugin (type: "rotational")</code><br />自动段数对齐与极坐标防塌陷形变</div>
+    <div><code>CustomEase + "-=0.35"</code><br />真实 Bezier 查找表 + 负偏移叠插节奏</div>
+  </div>
+</div>
+
+<!-- REAL LOCAL GSAP 3.15.1 UMD BUNDLES (Zero CDN, 100% Authentic) -->
+<script src="./node_modules/gsap/dist/gsap.min.js"></script>
+<script src="./node_modules/gsap/dist/CustomEase.min.js"></script>
+<script src="./node_modules/gsap/dist/SplitText.min.js"></script>
+<script src="./node_modules/gsap/dist/DrawSVGPlugin.min.js"></script>
+<script src="./node_modules/gsap/dist/MorphSVGPlugin.min.js"></script>
+
+<script>
+(function () {
+  "use strict";
+
+  gsap.registerPlugin(CustomEase, SplitText, DrawSVGPlugin, MorphSVGPlugin);
+
+  // Build 5x5 frameless matrix nodes
+  var matrixEl = document.getElementById("matrix-grid");
+  var nodes = [];
+  for (var i = 0; i < 25; i++) {
+    var d = document.createElement("div");
+    d.className = "m-node" + (i === 12 ? " center" : "");
+    d.textContent = i === 12 ? "μ" : String(i + 1);
+    matrixEl.appendChild(d);
+    nodes.push(d);
+  }
+
+  // Verify real plugin registration
+  var loadedPlugins = {
+    gsapVersion: gsap.version,
+    splitTextVersion: SplitText.version,
+    hasCustomEase: typeof CustomEase.create === "function",
+    hasDrawSVG: typeof DrawSVGPlugin !== "undefined",
+    hasMorphSVG: typeof MorphSVGPlugin !== "undefined" && typeof MorphSVGPlugin.convertToPath === "function"
+  };
+
+  document.getElementById("plugin-status").innerHTML =
+    '<span><i class="dot-live"></i>GSAP v' + loadedPlugins.gsapVersion +
+    ' · SplitText v' + loadedPlugins.splitTextVersion +
+    ' · DrawSVG · MorphSVG · CustomEase</span>';
+
+  // Real CustomEase bezier lookup table
+  CustomEase.create("editorialExpo", "M0,0 C0.16,1 0.3,1 1,1");
+  CustomEase.create("crispSnap", "M0,0 C0.2,0.9 0.35,1.04 1,1");
+
+  var tl = null;
+  var splitHead = null;
+  var splitSub = null;
+  var playing = true;
+  var slowMo = false;
+  var scrubber = document.getElementById("scrubber");
+  var readout = document.getElementById("readout");
+  var phaseEl = document.getElementById("stage-phase");
+  var btnPlay = document.getElementById("btn-play");
+  var btnSlow = document.getElementById("btn-slow");
+
+  function updateHUD() {
+    if (!tl) return;
+    var u = tl.progress();
+    var t = tl.time();
+    scrubber.value = u.toFixed(3);
+    readout.textContent = "u=" + u.toFixed(3) + " · " + t.toFixed(2) + "s";
+    var phase = "01 SplitText (mask: lines)";
+    if (u >= 0.76) phase = "04 distribute([5,5], from: center)";
+    else if (u >= 0.50) phase = "03 MorphSVGPlugin (rotational)";
+    else if (u >= 0.24) phase = "02 DrawSVGPlugin (50% 50% + pulse)";
+    phaseEl.textContent = "Active: " + phase;
+  }
+
+  function buildTimeline() {
+    if (splitHead) splitHead.revert();
+    if (splitSub) splitSub.revert();
+    if (tl) tl.kill();
+
+    // Real SplitText 3.15.1 with native overflow:clip line masks & --line CSS variable
+    splitHead = SplitText.create("#split-headline", {
+      type: "lines,words",
+      mask: "lines",
+      propIndex: true
+    });
+    splitSub = SplitText.create("#split-sub", {
+      type: "lines",
+      mask: "lines"
+    });
+
+    tl = gsap.timeline({
+      repeat: -1,
+      repeatDelay: 0.9,
+      onUpdate: updateHUD
+    });
+
+    // Beat 1: Masked SplitText slit reveal with CustomEase
+    tl.from(splitHead.lines, {
+      yPercent: 112,
+      duration: 0.85,
+      stagger: 0.10,
+      ease: "editorialExpo"
+    }, 0)
+    .from(splitSub.lines, {
+      yPercent: 108,
+      opacity: 0,
+      duration: 0.70,
+      stagger: 0.08,
+      ease: "editorialExpo"
+    }, "-=0.55")
+
+    // Beat 2: Real DrawSVGPlugin center-outward axes + curve + traveling pulse
+    .fromTo("#draw-axis-x, #draw-axis-y", {
+      drawSVG: "50% 50%"
+    }, {
+      drawSVG: "0% 100%",
+      duration: 0.65,
+      stagger: 0.08,
+      ease: "editorialExpo"
+    }, "-=0.35")
+    .fromTo("#draw-curve-base", {
+      drawSVG: "0% 0%"
+    }, {
+      drawSVG: "0% 100%",
+      duration: 0.95,
+      ease: "editorialExpo"
+    }, "-=0.35")
+    .fromTo("#draw-focus-ring", {
+      drawSVG: "0% 0%",
+      scale: 0.7,
+      transformOrigin: "50% 50%"
+    }, {
+      drawSVG: "0% 100%",
+      scale: 1,
+      duration: 0.55,
+      ease: "crispSnap"
+    }, "-=0.45")
+    .fromTo("#draw-curve-pulse", {
+      drawSVG: "0% 18%",
+      opacity: 1
+    }, {
+      drawSVG: "82% 100%",
+      duration: 1.05,
+      ease: "power2.inOut"
+    }, "-=0.35")
+    .to("#draw-curve-pulse", { opacity: 0.15, duration: 0.25 }, "-=0.15")
+
+    // Beat 3: Real MorphSVGPlugin rotational morphing
+    .to("#morph-dist", {
+      morphSVG: { shape: "#morph-target-skew", type: "rotational", shapeIndex: "auto" },
+      duration: 0.9,
+      ease: "editorialExpo"
+    }, "-=0.25")
+    .to("#morph-glyph", {
+      morphSVG: { shape: "#morph-glyph-star", type: "rotational" },
+      duration: 0.8,
+      ease: "crispSnap"
+    }, "<0.1")
+    .to("#morph-dist", {
+      morphSVG: { shape: "#morph-target-bimodal", type: "rotational", shapeIndex: "auto" },
+      duration: 0.95,
+      ease: "editorialExpo"
+    }, "+=0.15")
+
+    // Beat 4: Real gsap.utils.distribute({ from:"center", grid:[5,5] })
+    .from(nodes, {
+      scale: 0.15,
+      opacity: 0,
+      duration: 0.55,
+      ease: "crispSnap",
+      stagger: {
+        amount: 0.55,
+        from: "center",
+        grid: [5, 5],
+        ease: "power2.inOut"
+      }
+    }, "-=0.55")
+    .to(nodes, {
+      borderColor: "var(--emerald)",
+      duration: 0.35,
+      stagger: {
+        amount: 0.35,
+        from: "center",
+        grid: [5, 5]
+      }
+    }, "+=0.15");
+
+    window.__GSAP_REAL_VERIFIED = {
+      ok: true,
+      plugins: loadedPlugins,
+      duration: tl.duration(),
+      splitLinesCount: splitHead.lines.length,
+      setProgress: function (u) {
+        playing = false;
+        tl.pause();
+        tl.progress(Math.max(0, Math.min(1, u)), false);
+        updateHUD();
+        btnPlay.textContent = "播放 Play";
+        btnPlay.classList.remove("active");
+      }
+    };
+  }
+
+  // Wait for fonts before SplitText measurement (per GSAP 3.15 best practice)
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
+    buildTimeline();
+  });
+
+  btnPlay.addEventListener("click", function () {
+    if (!tl) return;
+    playing = !playing;
+    if (playing) {
+      tl.play();
+      btnPlay.textContent = "暂停 Pause";
+      btnPlay.classList.add("active");
+    } else {
+      tl.pause();
+      btnPlay.textContent = "播放 Play";
+      btnPlay.classList.remove("active");
+    }
+  });
+
+  document.getElementById("btn-restart").addEventListener("click", function () {
+    if (!tl) return;
+    playing = true;
+    tl.restart();
+    btnPlay.textContent = "暂停 Pause";
+    btnPlay.classList.add("active");
+  });
+
+  btnSlow.addEventListener("click", function () {
+    if (!tl) return;
+    slowMo = !slowMo;
+    tl.timeScale(slowMo ? 0.25 : 1);
+    btnSlow.classList.toggle("active", slowMo);
+  });
+
+  scrubber.addEventListener("input", function (e) {
+    if (!tl) return;
+    playing = false;
+    tl.pause();
+    tl.progress(parseFloat(e.target.value), false);
+    updateHUD();
+    btnPlay.textContent = "播放 Play";
+    btnPlay.classList.remove("active");
+  });
+
+  document.querySelectorAll("[data-jump]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (!tl) return;
+      var u = parseFloat(btn.getAttribute("data-jump"));
+      playing = false;
+      tl.pause();
+      tl.progress(u, false);
+      updateHUD();
+      btnPlay.textContent = "播放 Play";
+      btnPlay.classList.remove("active");
+    });
+  });
+
+  var btnTheme = document.getElementById("btn-theme");
+  btnTheme.addEventListener("click", function () {
+    var stage = document.getElementById("stage");
+    var isPsych = stage.getAttribute("data-theme") === "psych";
+    if (isPsych) {
+      stage.removeAttribute("data-theme");
+      btnTheme.textContent = "切换暖白期刊 Psych";
+    } else {
+      stage.setAttribute("data-theme", "psych");
+      btnTheme.textContent = "切换暗黑 3b1b Math";
+    }
+  });
+})();
+</script>
+</body>
+</html>

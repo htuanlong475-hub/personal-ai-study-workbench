@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>原厂真片放映厅 · Authentic Upstream Screening Room</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      --bg-app: #0d0f12;
+      --bg-sidebar: #13161b;
+      --bg-panel: #171b21;
+      --bg-elevated: #1e232b;
+      --bg-stage: #07080a;
+      --hairline: rgba(255, 255, 255, 0.085);
+      --hairline-strong: rgba(255, 255, 255, 0.16);
+      --ink: #ece9e2;
+      --ink-secondary: #b7b2a8;
+      --ink-muted: #7f7b73;
+      --amber: #d8a657;
+      --amber-soft: rgba(216, 166, 87, 0.13);
+      --amber-border: rgba(216, 166, 87, 0.34);
+      --slate: #74a9d8;
+      --slate-soft: rgba(116, 169, 216, 0.12);
+      --sage: #6fb58d;
+      --sage-soft: rgba(111, 181, 141, 0.12);
+      --rust: #d47164;
+      --rust-soft: rgba(212, 113, 100, 0.13);
+      --serif: "Georgia", "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+      --sans: "Inter", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 6px;
+      --bottom-bar-h: 56px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--bg-app);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    a { color: var(--slate); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.13); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      padding-bottom: var(--bottom-bar-h);
+    }
+
+    /* Top Masthead & Category Tabs */
+    .masthead {
+      flex: none;
+      background: var(--bg-sidebar);
+      border-bottom: 1px solid var(--hairline);
+      padding: 10px 18px 0;
+    }
+
+    .masthead-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .masthead-rule {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rule-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border: 1px solid var(--amber-border);
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.02em;
+    }
+
+    .tab-strip {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tab-strip::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 7px 12px 8px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active {
+      color: var(--amber);
+      border-bottom-color: var(--amber);
+      font-weight: 600;
+    }
+    .tab-count {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      opacity: 0.72;
+      margin-left: 3px;
+    }
+
+    /* Main Workspace Split */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 332px minmax(0, 1fr);
+    }
+
+    /* Left Catalog Sidebar */
+    .sidebar {
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .sidebar-controls {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .search-box {
+      width: 100%;
+      background: var(--bg-app);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      padding: 6px 10px;
+      font-size: 12px;
+      color: var(--ink);
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--amber-border); }
+    .search-box::placeholder { color: var(--ink-muted); }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .chip-btn {
+      appearance: none;
+      background: var(--bg-panel);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      padding: 3px 7px;
+      font-size: 11px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+    .chip-btn:hover { border-color: var(--hairline-strong); color: var(--ink); }
+    .chip-btn.active {
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .catalog-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 0 18px;
+    }
+
+    .group-header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: rgba(19, 22, 27, 0.95);
+      backdrop-filter: blur(6px);
+      padding: 7px 14px 5px;
+      border-bottom: 1px solid var(--hairline);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .catalog-item {
+      width: 100%;
+      text-align: left;
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-left: 2px solid transparent;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 9px 12px 9px 11px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .catalog-item:hover { background: rgba(255, 255, 255, 0.03); }
+    .catalog-item.active {
+      background: rgba(216, 166, 87, 0.08);
+      border-left-color: var(--amber);
+    }
+
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .kind-tag {
+      flex: none;
+      margin-top: 2px;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 3px;
+      border: 1px solid var(--hairline);
+      color: var(--ink-secondary);
+      background: var(--bg-app);
+      letter-spacing: 0.03em;
+    }
+    .kind-tag.hf { color: var(--amber); border-color: var(--amber-border); background: var(--amber-soft); }
+    .kind-tag.mp4 { color: var(--slate); border-color: rgba(116, 169, 216, 0.35); background: var(--slate-soft); }
+    .kind-tag.gif { color: var(--sage); border-color: rgba(111, 181, 141, 0.35); background: var(--sage-soft); }
+    .kind-tag.html { color: var(--amber); border-color: var(--amber-border); background: var(--amber-soft); }
+    .kind-tag.live { color: var(--ink-secondary); border-color: var(--hairline-strong); }
+
+    .item-title {
+      flex: 1;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .item-star {
+      flex: none;
+      color: var(--amber);
+      font-size: 12px;
+      line-height: 1.3;
+    }
+
+    .item-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-left: 1px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+
+    .item-packs {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .mini-pack {
+      padding: 0 4px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--ink-secondary);
+      font-size: 9.5px;
+    }
+
+    /* Right Cinema Stage Area */
+    .stage-pane {
+      min-width: 0;
+      min-height: 0;
+      overflow-y: auto;
+      background: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage-header {
+      padding: 12px 22px;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--bg-panel);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stage-title-group {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .stage-kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .stage-title {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .stage-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: var(--radius);
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .btn:hover { background: #262c36; border-color: rgba(255, 255, 255, 0.28); text-decoration: none; }
+
+    .btn-primary {
+      background: var(--amber);
+      color: #14110b;
+      border-color: transparent;
+      font-weight: 600;
+    }
+    .btn-primary:hover { background: #e3b56c; }
+
+    .btn-star.starred {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .btn-sm {
+      padding: 4px 8px;
+      font-size: 11.5px;
+    }
+
+    /* Subview bar for Vibe Motion 14-GIF Wall */
+    .subview-bar {
+      padding: 8px 22px;
+      border-bottom: 1px solid var(--hairline);
+      background: #12151a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg-app);
+    }
+    .segmented button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .segmented button.active {
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    /* Cinema Theater Box */
+    .theater-wrap {
+      padding: 16px 22px 14px;
+      background: var(--bg-stage);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .theater-frame {
+      position: relative;
+      width: 100%;
+      background: #040507;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .theater-iframe {
+      display: block;
+      width: 100%;
+      height: clamp(460px, 60vh, 720px);
+      border: 0;
+      background: #000;
+    }
+
+    .theater-video {
+      display: block;
+      width: 100%;
+      max-height: clamp(420px, 58vh, 660px);
+      background: #000;
+      outline: none;
+    }
+
+    .theater-gif-wrap {
+      width: 100%;
+      min-height: 360px;
+      max-height: clamp(420px, 58vh, 660px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: #060709;
+    }
+
+    .theater-gif {
+      max-width: 100%;
+      max-height: clamp(380px, 54vh, 620px);
+      object-fit: contain;
+      border-radius: 3px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    .theater-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 9px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    /* Official Live Launch Card */
+    .launch-card {
+      width: 100%;
+      padding: 24px 28px;
+      background: linear-gradient(180deg, #11141a 0%, #0b0d11 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .launch-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .launch-url-box {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--slate);
+      word-break: break-all;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--hairline);
+      padding: 7px 11px;
+      border-radius: 4px;
+    }
+
+    .launch-media-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .launch-note {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .extra-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Vibe Motion 14-GIF Contact Wall */
+    .gif-wall {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .gif-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .gif-card:hover {
+      border-color: var(--amber-border);
+      transform: translateY(-1px);
+    }
+    .gif-card.active { border-color: var(--amber); }
+
+    .gif-card-media {
+      height: 160px;
+      background: #050608;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .gif-card-media img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .gif-card-body {
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .gif-card-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .gif-card-meta {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Cloud-AI Reuse Strip */
+    .reuse-strip {
+      padding: 16px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .reuse-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      border: 1px solid var(--hairline);
+      background: var(--bg-panel);
+      color: var(--ink-secondary);
+    }
+    .badge.tier-core { color: var(--sage); border-color: rgba(111, 181, 141, 0.38); background: var(--sage-soft); }
+    .badge.tier-gold { color: var(--amber); border-color: var(--amber-border); background: var(--amber-soft); }
+    .badge.tier-sidecar { color: var(--slate); border-color: rgba(116, 169, 216, 0.38); background: var(--slate-soft); }
+    .badge.tier-dev { color: var(--rust); border-color: rgba(212, 113, 100, 0.38); background: var(--rust-soft); }
+    .badge.pack { font-family: var(--mono); font-size: 11px; }
+
+    .reuse-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .reuse-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+    }
+
+    .reuse-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--amber);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .reuse-label.cloud { color: var(--slate); }
+
+    .reuse-text {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .license-bar {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--ink-muted);
+      border-radius: var(--radius);
+      padding: 9px 13px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+    .license-bar.warn { border-left-color: var(--rust); }
+
+    /* Favorite Note Card */
+    .pick-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      padding: 12px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .pick-box.starred { border-color: var(--amber-border); background: rgba(216, 166, 87, 0.05); }
+
+    .pick-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pick-input {
+      flex: 1;
+      min-width: 240px;
+      background: var(--bg-app);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      padding: 6px 10px;
+      font-size: 12.5px;
+      color: var(--ink);
+      outline: none;
+    }
+    .pick-input:focus { border-color: var(--amber-border); }
+
+    .quick-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    /* Sticky Bottom Export Bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--bottom-bar-h);
+      background: #111419;
+      border-top: 1px solid var(--hairline-strong);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      z-index: 40;
+    }
+
+    .bottom-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .pick-counter {
+      flex: none;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .picked-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+    .picked-pills::-webkit-scrollbar { display: none; }
+
+    .picked-pill {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      font-size: 11px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      max-width: 210px;
+    }
+    .picked-pill span.pill-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .picked-pill button.pill-x {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      font-size: 12px;
+      line-height: 1;
+      padding: 0 2px;
+    }
+    .picked-pill button.pill-x:hover { color: var(--rust); }
+
+    .bottom-actions {
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Modal Drawer for Brief Export */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 5, 8, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: min(820px, 100%);
+      max-height: 86vh;
+      background: var(--bg-sidebar);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .brief-textarea {
+      width: 100%;
+      min-height: 340px;
+      background: var(--bg-app);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--ink);
+      resize: vertical;
+      outline: none;
+    }
+
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .copy-status {
+      font-size: 12px;
+      color: var(--sage);
+      font-family: var(--mono);
+    }
+
+    .empty-state {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 980px) {
+      html, body { overflow: auto; }
+      .app-shell { height: auto; min-height: 100vh; }
+      .workspace { grid-template-columns: 1fr; }
+      .sidebar { max-height: 320px; border-right: 0; border-bottom: 1px solid var(--hairline); }
+      .reuse-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead">
+      <div class="masthead-top">
+        <div class="brand">
+          <h1 class="brand-title">原厂真片放映厅</h1>
+          <span class="brand-sub" id="globalSummary">LOADING MANIFESTS…</span>
+        </div>
+        <div class="masthead-rule">
+          <span class="rule-pill">100% UPSTREAM ORIGINALS · ZERO MOCKUPS</span>
+          <span style="color: var(--ink-muted); font-family: var(--mono); font-size: 11px;">↑/↓ 切换 · S 收藏</span>
+        </div>
+      </div>
+      <nav class="tab-strip" id="tabStrip" aria-label="原厂库分类"></nav>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-controls">
+          <input id="searchInput" class="search-box" type="search" placeholder="搜索标题 / 技法 / 组件 / 仓库…" />
+          <div class="filter-row" id="quickFilterRow">
+            <button class="chip-btn active" data-filter="all">全部</button>
+            <button class="chip-btn" data-filter="local">仅本地实播</button>
+            <button class="chip-btn" data-filter="core">📦 Core可组件化</button>
+            <button class="chip-btn" data-filter="math">Math</button>
+            <button class="chip-btn" data-filter="psych">Psych</button>
+            <button class="chip-btn" data-filter="bio">Bio</button>
+            <button class="chip-btn" data-filter="starred">♥ 已挑中</button>
+          </div>
+        </div>
+        <div class="catalog-scroll" id="catalogList"></div>
+      </aside>
+
+      <section class="stage-pane" id="stagePane">
+        <div class="empty-state">正在加载 3 份原厂清单…</div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="bottom-bar">
+    <div class="bottom-left">
+      <span class="pick-counter" id="pickCounter">♥ 已挑中 0 个原片</span>
+      <div class="picked-pills" id="pickedPills"></div>
+    </div>
+    <div class="bottom-actions">
+      <button id="clearPicksBtn" class="btn btn-sm" type="button">清空</button>
+      <button id="exportBriefBtn" class="btn btn-primary btn-sm" type="button">📋 生成风格拆解简报</button>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="briefModal" role="dialog" aria-modal="true" aria-labelledby="briefModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title" id="briefModalTitle">原厂真片风格拆解简报（可直接贴给 AI）</h2>
+        <button id="closeModalBtn" class="btn btn-sm" type="button">关闭 (Esc)</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 12.5px; color: var(--ink-secondary);">
+          以下简报汇总了你在放映厅亲眼挑中的原厂真片、你的备注要求，以及每个原件对应的云端包/学科包复用路径：
+        </p>
+        <textarea id="briefTextarea" class="brief-textarea" spellcheck="false"></textarea>
+      </div>
+      <div class="modal-foot">
+        <span class="copy-status" id="copyStatus"></span>
+        <div style="display: flex; gap: 8px;">
+          <button id="downloadBriefBtn" class="btn btn-sm" type="button">⬇ 导出 .md</button>
+          <button id="copyBriefBtn" class="btn btn-primary btn-sm" type="button">📋 一键复制简报</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "upstream_screening_room_picks_v1";
+
+      const TABS = [
+        { id: "all", label: "全部原片" },
+        { id: "heygen", label: "HeyGen 发布片 (6+2)" },
+        { id: "manim", label: "Manim 官方真片 (10)" },
+        { id: "gsap", label: "GSAP 3.15 真引擎" },
+        { id: "vibe", label: "Vibe Motion 原件 (16+4)" },
+        { id: "magicui", label: "Magic UI 官方 (4片+12页)" },
+        { id: "engines", label: "Remotion·MC·Theatre 官网" }
+      ];
+
+      const GROUP_ORDER = [
+        "HeyGen 核心发布片 (6)",
+        "HeyGen 补充参考与质感画廊 (2)",
+        "Manim 官方真实渲染 MP4 (10)",
+        "GSAP 3.15.1 真引擎本地联演 (1)",
+        "GSAP 官方展示与文档 (4)",
+        "Vibe Motion 可交互本地 HTML (2)",
+        "Vibe Motion 官方渲染 GIF (14)",
+        "Vibe Motion 官方在线预览与规范 (4)",
+        "Magic UI 官方实录 MP4 (4)",
+        "Magic UI 官方交互文档实时页 (12)",
+        "Remotion 官方与扩展包 (7)",
+        "Motion Canvas 实时引擎 (3)",
+        "Theatre.js 曲线精修 (3)",
+        "ManimGL 官方仓库与文档 (1)"
+      ];
+
+      const TIER_META = {
+        direct_component: {
+          label: "📦 通用精华包 Core · 可直接组件化进云端",
+          short: "📦 Core 通用包",
+          cls: "tier-core"
+        },
+        gold_demo_pattern: {
+          label: "✨ 黄金编导范式 / Demo 锚点",
+          short: "✨ 黄金范式",
+          cls: "tier-gold"
+        },
+        local_prerender_sidecar: {
+          label: "🎬 本机预渲侧挂 Sidecar (<OffthreadVideo>)",
+          short: "🎬 本机预渲",
+          cls: "tier-sidecar"
+        },
+        local_shader_only: {
+          label: "🎬 本机高开销 Shader · 建议预渲侧挂",
+          short: "🎬 本机 Shader",
+          cls: "tier-sidecar"
+        },
+        dev_polish_only: {
+          label: "🔧 仅本机精修 / 反面避坑对照（勿进云端包）",
+          short: "🔧 仅本机/避坑",
+          cls: "tier-dev"
+        }
+      };
+
+      const QUICK_NOTE_TAGS = [
+        "想要它的切镜节奏",
+        "想要它的字体和留白",
+        "想要它的无边框黑板排版",
+        "想要它的弹性/阻尼曲线",
+        "想要它的荧光笔/手绘圈注",
+        "想要它的纸纹/光学质感"
+      ];
+
+      const state = {
+        items: [],
+        byId: Object.create(null),
+        activeTab: "all",
+        quickFilter: "all",
+        searchQuery: "",
+        activeId: null,
+        vibeSubview: "stage", // "stage" | "wall"
+        mp4Unmuted: false,
+        picks: loadPicks()
+      };
+
+      function loadPicks() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === "object" ? parsed : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function savePicks() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.picks));
+        } catch (err) {
+          // Ignore storage quota errors
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function linkifyText(str) {
+        const text = String(str == null ? "" : str);
+        const urlRe = /(https?:\/\/[^\s<>()）)，。、；;]+)/g;
+        let out = "";
+        let lastIdx = 0;
+        let match;
+        while ((match = urlRe.exec(text)) !== null) {
+          out += escapeHtml(text.slice(lastIdx, match.index));
+          const url = match[1];
+          out += `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(url)} ↗</a>`;
+          lastIdx = urlRe.lastIndex;
+        }
+        out += escapeHtml(text.slice(lastIdx));
+        return out;
+      }
+
+      function extractUrls(str) {
+        if (!str) return [];
+        const matches = String(str).match(/https?:\/\/[^\s()）)，。、；;]+/g) || [];
+        return Array.from(new Set(matches));
+      }
+
+      function inferPacks(item) {
+        if (Array.isArray(item.recommended_for_packs)) {
+          return item.recommended_for_packs.slice();
+        }
+        const hay = `${item.title || ""} ${item.what_to_watch || ""} ${item.cloud_ai_reuse || ""}`.toLowerCase();
+        const packs = [];
+        if (hay.includes("math") || hay.includes("公式") || hay.includes("3b1b") || hay.includes("几何")) {
+          packs.push("math");
+        }
+        if (hay.includes("psych") || hay.includes("心理") || hay.includes("编辑部") || hay.includes("神经")) {
+          packs.push("psych");
+        }
+        if (hay.includes("bio") || hay.includes("生物")) {
+          packs.push("bio");
+        }
+        if (packs.length === 0 && (item.cloud_reuse_tier === "direct_component" || item.cloud_reuse_tier === "gold_demo_pattern")) {
+          return ["math", "psych", "bio"];
+        }
+        return packs;
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes || typeof bytes !== "number") return "";
+        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+      }
+
+      function isGifUrl(url) {
+        return typeof url === "string" && /\.gif(\?|$)/i.test(url);
+      }
+
+      function isMp4Url(url) {
+        return typeof url === "string" && /\.mp4(\?|$)/i.test(url);
+      }
+
+      function normalizeAll(hf, vm, eng) {
+        const list = [];
+        const vmRepoMap = Object.create(null);
+        (vm.repos || []).forEach((r) => { vmRepoMap[r.repo] = r; });
+        const engRepoMap = Object.create(null);
+        (eng.repos || []).forEach((r) => { engRepoMap[r.repo] = r; });
+
+        (hf.films || []).forEach((f) => {
+          list.push({
+            id: f.id,
+            title: f.title,
+            repo: hf.repo.name,
+            repoUrl: hf.repo.url,
+            tab: "heygen",
+            group: "HeyGen 核心发布片 (6)",
+            kind: "hyperframes",
+            kindBadge: "HF·HTML",
+            kindBadgeCls: "hf",
+            isLocal: true,
+            relative_url: f.relative_url,
+            viewer_url: f.viewer_url,
+            official_url: hf.repo.url,
+            dimensions: f.resolution || "",
+            duration_sec: f.duration_sec,
+            playback_mode: f.playback_mode,
+            timeline_key: f.timeline_key,
+            what_to_watch: f.what_to_watch,
+            cloud_ai_reuse: f.cloud_ai_reuse,
+            cloud_reuse_tier: f.cloud_reuse_tier,
+            packs: inferPacks(f),
+            license_note: hf.repo.license,
+            notes: f.notes || ""
+          });
+        });
+
+        (hf.bonus_references || []).forEach((f) => {
+          list.push({
+            id: f.id,
+            title: f.title,
+            repo: hf.repo.name,
+            repoUrl: hf.repo.url,
+            tab: "heygen",
+            group: "HeyGen 补充参考与质感画廊 (2)",
+            kind: "hyperframes",
+            kindBadge: f.playback_mode === "autoplay" ? "HTML" : "HF·HTML",
+            kindBadgeCls: "hf",
+            isLocal: true,
+            relative_url: f.relative_url,
+            viewer_url: f.viewer_url,
+            official_url: hf.repo.url,
+            dimensions: f.resolution || "",
+            duration_sec: f.duration_sec,
+            playback_mode: f.playback_mode,
+            timeline_key: f.timeline_key,
+            what_to_watch: f.what_to_watch,
+            cloud_ai_reuse: f.cloud_ai_reuse,
+            cloud_reuse_tier: f.cloud_reuse_tier,
+            packs: inferPacks(f),
+            license_note: hf.repo.license,
+            notes: f.notes || ""
+          });
+        });
+
+        (vm.items || []).forEach((it) => {
+          const isMagic = it.repo === "magicuidesign/magicui";
+          const repoMeta = vmRepoMap[it.repo] || {};
+          let group = "";
+          let kind = it.kind;
+          let kindBadge = "LIVE";
+          let kindBadgeCls = "live";
+          let isLocal = false;
+
+          if (isMagic) {
+            if (it.kind === "local_media") {
+              group = "Magic UI 官方实录 MP4 (4)";
+              kind = "local_mp4";
+              kindBadge = "MP4";
+              kindBadgeCls = "mp4";
+              isLocal = true;
+            } else {
+              group = "Magic UI 官方交互文档实时页 (12)";
+              kind = "official_live_url";
+              kindBadge = it.local_clip_url ? "LIVE+MP4" : "LIVE";
+              kindBadgeCls = it.local_clip_url ? "mp4" : "live";
+              isLocal = Boolean(it.local_clip_url);
+            }
+          } else {
+            if (it.kind === "local_html") {
+              group = "Vibe Motion 可交互本地 HTML (2)";
+              kind = "local_html";
+              kindBadge = "HTML";
+              kindBadgeCls = "html";
+              isLocal = true;
+            } else if (it.kind === "local_media") {
+              group = "Vibe Motion 官方渲染 GIF (14)";
+              kind = "local_gif";
+              kindBadge = "GIF";
+              kindBadgeCls = "gif";
+              isLocal = true;
+            } else {
+              group = "Vibe Motion 官方在线预览与规范 (4)";
+              kind = "official_live_url";
+              kindBadge = isGifUrl(it.official_url) ? "EXT·GIF" : "DOCS";
+              kindBadgeCls = isGifUrl(it.official_url) ? "gif" : "live";
+              isLocal = false;
+            }
+          }
+
+          list.push({
+            id: it.id,
+            title: it.title,
+            repo: it.repo,
+            repoUrl: repoMeta.url || "",
+            skill: it.skill || "",
+            tab: isMagic ? "magicui" : "vibe",
+            group: group,
+            kind: kind,
+            kindBadge: kindBadge,
+            kindBadgeCls: kindBadgeCls,
+            isLocal: isLocal,
+            relative_url: it.relative_url || "",
+            viewer_url: it.relative_url || it.official_url || "",
+            official_url: it.official_url || "",
+            local_clip_url: it.local_clip_url || "",
+            dimensions: it.dimensions || "",
+            file_size_bytes: it.file_size_bytes || 0,
+            what_to_watch: it.what_to_watch || "",
+            cloud_ai_reuse: it.cloud_ai_reuse || "",
+            cloud_reuse_tier: it.cloud_reuse_tier || "direct_component",
+            packs: inferPacks(it),
+            license_note: it.license_warning || repoMeta.license_warning || "",
+            notes: repoMeta.license_warning && it.license_warning ? repoMeta.license_warning : ""
+          });
+        });
+
+        (eng.items || []).forEach((it) => {
+          const repoMeta = engRepoMap[it.repo] || {};
+          let tab = "engines";
+          let group = "";
+          let kind = it.kind;
+          let kindBadge = "LIVE";
+          let kindBadgeCls = "live";
+          let isLocal = false;
+
+          if (it.repo === "greensock/GSAP") {
+            tab = "gsap";
+            if (it.kind === "local_real_gsap_html") {
+              group = "GSAP 3.15.1 真引擎本地联演 (1)";
+              kind = "local_html";
+              kindBadge = "GSAP·HTML";
+              kindBadgeCls = "html";
+              isLocal = true;
+            } else {
+              group = "GSAP 官方展示与文档 (4)";
+              kindBadge = "LIVE";
+              kindBadgeCls = "live";
+            }
+          } else if (it.repo === "3b1b/manim" && it.kind === "local_mp4") {
+            tab = "manim";
+            group = "Manim 官方真实渲染 MP4 (10)";
+            kind = "local_mp4";
+            kindBadge = "MP4";
+            kindBadgeCls = "mp4";
+            isLocal = true;
+          } else if (it.repo === "3b1b/manim") {
+            tab = "engines";
+            group = "ManimGL 官方仓库与文档 (1)";
+            kindBadge = "REPO";
+          } else if (it.repo === "remotion-dev/remotion" || it.repo === "remotion-dev/skills") {
+            tab = "engines";
+            group = "Remotion 官方与扩展包 (7)";
+            kindBadge = "DOCS";
+          } else if (it.repo === "motion-canvas/motion-canvas") {
+            tab = "engines";
+            group = "Motion Canvas 实时引擎 (3)";
+            kindBadge = "LIVE";
+          } else if (it.repo === "theatre-js/theatre") {
+            tab = "engines";
+            group = "Theatre.js 曲线精修 (3)";
+            kindBadge = isGifUrl(it.official_url) ? "EXT·GIF" : "DOCS";
+            kindBadgeCls = isGifUrl(it.official_url) ? "gif" : "live";
+          }
+
+          list.push({
+            id: it.id,
+            title: it.title,
+            repo: it.repo,
+            repoUrl: repoMeta.url || "",
+            tab: tab,
+            group: group,
+            kind: kind,
+            kindBadge: kindBadge,
+            kindBadgeCls: kindBadgeCls,
+            isLocal: isLocal,
+            relative_url: it.relative_url || "",
+            viewer_url: it.relative_url || it.official_url || "",
+            official_url: it.official_url || "",
+            dimensions: it.dimensions || "",
+            duration_sec: it.duration_sec || null,
+            what_to_watch: it.what_to_watch || "",
+            cloud_ai_reuse: it.cloud_ai_reuse || "",
+            cloud_reuse_tier: it.cloud_reuse_tier || "gold_demo_pattern",
+            packs: inferPacks(it),
+            license_note: repoMeta.license || "",
+            notes: repoMeta.version ? `版本：${repoMeta.version}` : ""
+          });
+        });
+
+        return list;
+      }
+
+      function getFilteredItems() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return state.items.filter((it) => {
+          if (state.activeTab !== "all" && it.tab !== state.activeTab) return false;
+          if (state.quickFilter === "local" && !it.isLocal) return false;
+          if (state.quickFilter === "core" && it.cloud_reuse_tier !== "direct_component") return false;
+          if (state.quickFilter === "math" && !it.packs.includes("math")) return false;
+          if (state.quickFilter === "psych" && !it.packs.includes("psych")) return false;
+          if (state.quickFilter === "bio" && !it.packs.includes("bio")) return false;
+          if (state.quickFilter === "starred" && !state.picks[it.id]) return false;
+
+          if (q) {
+            const hay = [
+              it.title, it.id, it.repo, it.skill || "",
+              it.what_to_watch, it.cloud_ai_reuse, it.dimensions
+            ].join(" ").toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderTabs() {
+        const strip = document.getElementById("tabStrip");
+        const counts = { all: state.items.length };
+        state.items.forEach((it) => {
+          counts[it.tab] = (counts[it.tab] || 0) + 1;
+        });
+
+        strip.innerHTML = TABS.map((t) => {
+          const active = state.activeTab === t.id ? "active" : "";
+          const count = counts[t.id] || 0;
+          return `<button class="tab-btn ${active}" data-tab="${t.id}" type="button">${escapeHtml(t.label)}<span class="tab-count">(${count})</span></button>`;
+        }).join("");
+      }
+
+      function renderCatalog() {
+        const container = document.getElementById("catalogList");
+        const filtered = getFilteredItems();
+
+        if (filtered.length === 0) {
+          container.innerHTML = '<div class="empty-state">当前筛选条件下没有匹配的原厂作品。<br>可切换顶部库分类或清空搜索词。</div>';
+          return;
+        }
+
+        const groups = Object.create(null);
+        filtered.forEach((it) => {
+          if (!groups[it.group]) groups[it.group] = [];
+          groups[it.group].push(it);
+        });
+
+        const orderedGroups = GROUP_ORDER.filter((g) => groups[g]).concat(
+          Object.keys(groups).filter((g) => !GROUP_ORDER.includes(g))
+        );
+
+        let html = "";
+        orderedGroups.forEach((gName) => {
+          const arr = groups[gName];
+          html += `<div class="group-header"><span>${escapeHtml(gName)}</span><span>${arr.length}</span></div>`;
+          arr.forEach((it) => {
+            const active = state.activeId === it.id ? "active" : "";
+            const starred = Boolean(state.picks[it.id]);
+            const metaParts = [];
+            if (it.dimensions) metaParts.push(it.dimensions);
+            if (it.duration_sec) metaParts.push(it.duration_sec + "s");
+            if (!it.dimensions && !it.duration_sec) metaParts.push(it.repo);
+            const packsHtml = it.packs.slice(0, 3).map((p) => `<span class="mini-pack">${escapeHtml(p)}</span>`).join("");
+            html += `
+              <button class="catalog-item ${active}" data-id="${escapeHtml(it.id)}" type="button">
+                <div class="item-top">
+                  <span class="kind-tag ${escapeHtml(it.kindBadgeCls)}">${escapeHtml(it.kindBadge)}</span>
+                  <span class="item-title">${escapeHtml(it.title)}</span>
+                  ${starred ? '<span class="item-star" title="已挑中">♥</span>' : ""}
+                </div>
+                <div class="item-meta">
+                  <span>${escapeHtml(metaParts.join(" · "))}</span>
+                  <span class="item-packs">${packsHtml}</span>
+                </div>
+              </button>
+            `;
+          });
+        });
+
+        container.innerHTML = html;
+      }
+
+      function cleanupActiveMedia() {
+        const pane = document.getElementById("stagePane");
+        if (!pane) return;
+        pane.querySelectorAll("video").forEach((v) => {
+          try {
+            v.pause();
+            v.removeAttribute("src");
+            v.load();
+          } catch (e) {}
+        });
+        pane.querySelectorAll("iframe").forEach((fr) => {
+          try {
+            fr.src = "about:blank";
+          } catch (e) {}
+        });
+      }
+
+      function renderVibeGifWall() {
+        const wallItems = state.items.filter((it) => it.tab === "vibe" && it.kind === "local_gif");
+        const cardsHtml = wallItems.map((it) => {
+          const active = state.activeId === it.id ? "active" : "";
+          const starred = Boolean(state.picks[it.id]);
+          const sizeStr = it.file_size_bytes ? formatBytes(it.file_size_bytes) : "";
+          return `
+            <div class="gif-card ${active}" data-wall-id="${escapeHtml(it.id)}">
+              <div class="gif-card-media">
+                <img src="${escapeHtml(it.relative_url)}" alt="${escapeHtml(it.title)}" loading="lazy" />
+              </div>
+              <div class="gif-card-body">
+                <div class="gif-card-title">${escapeHtml(it.title)}</div>
+                <div class="gif-card-meta">
+                  <span>${escapeHtml(it.dimensions)}${sizeStr ? " · " + sizeStr : ""}</span>
+                  <span>${starred ? '<span style="color:var(--amber)">♥ 已挑中</span>' : "点击放大 →"}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="theater-wrap">
+            <div class="gif-wall">${cardsHtml}</div>
+            <div class="theater-caption">
+              <span>Vibe Motion 官方原版 GIF89a 实录墙（共 ${wallItems.length} 项）· 点击任意卡片立即切回大银幕放大查看并阅读复用方案</span>
+              <span>提示：VerticalTicker.gif 原文件 26.7 MB，已启用按需懒加载</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderTheaterBody(item) {
+        if (item.tab === "vibe" && state.vibeSubview === "wall") {
+          return renderVibeGifWall();
+        }
+
+        if (item.kind === "hyperframes") {
+          const frameSrc = item.viewer_url || item.relative_url;
+          const isWrapper = frameSrc.startsWith("hyperframes_player.html");
+          return `
+            <div class="theater-wrap">
+              <div class="theater-frame">
+                <iframe id="stageIframe" class="theater-iframe" src="${escapeHtml(frameSrc)}" title="${escapeHtml(item.title)}" allow="autoplay; fullscreen"></iframe>
+              </div>
+              <div class="theater-caption">
+                <span>${isWrapper ? "已通过 hyperframes_player.html 真实原片播放器挂载（含底部 Play/Pause/Scrub/Mute 控件）" : "独立自运行原厂 HTML 画廊（直接嵌入真实网页）"}</span>
+                <span>路径：${escapeHtml(item.relative_url)}</span>
+              </div>
+            </div>
+          `;
+        }
+
+        if (item.kind === "local_html") {
+          return `
+            <div class="theater-wrap">
+              <div class="theater-frame">
+                <iframe id="stageIframe" class="theater-iframe" src="${escapeHtml(item.relative_url)}" title="${escapeHtml(item.title)}" allow="autoplay; fullscreen"></iframe>
+              </div>
+              <div class="theater-caption">
+                <span>100% 本地真实运行原厂引擎 HTML（可直接在舞台内交互测试）</span>
+                <span>路径：${escapeHtml(item.relative_url)}</span>
+              </div>
+            </div>
+          `;
+        }
+
+        if (item.kind === "local_mp4") {
+          const mutedAttr = state.mp4Unmuted ? "" : "muted";
+          const sizeStr = item.file_size_bytes ? " · " + formatBytes(item.file_size_bytes) : "";
+          return `
+            <div class="theater-wrap">
+              <div class="theater-frame">
+                <video id="stageVideo" class="theater-video" src="${escapeHtml(item.relative_url)}" controls autoplay loop ${mutedAttr} playsinline></video>
+              </div>
+              <div class="theater-caption">
+                <span>原生 &lt;video&gt; 真实 MP4 播放（支持 Range 拖动进度条 · ${escapeHtml(item.dimensions || "MP4")}${item.duration_sec ? " · " + item.duration_sec + "s" : ""}${sizeStr}）</span>
+                <span>路径：${escapeHtml(item.relative_url)}</span>
+              </div>
+            </div>
+          `;
+        }
+
+        if (item.kind === "local_gif") {
+          const sizeStr = item.file_size_bytes ? " · " + formatBytes(item.file_size_bytes) : "";
+          return `
+            <div class="theater-wrap">
+              <div class="theater-frame">
+                <div class="theater-gif-wrap">
+                  <img class="theater-gif" src="${escapeHtml(item.relative_url)}" alt="${escapeHtml(item.title)}" />
+                </div>
+              </div>
+              <div class="theater-caption">
+                <span>原厂仓库内置 GIF89a 实录预览（${escapeHtml(item.dimensions || "")}${sizeStr}）</span>
+                <span>路径：${escapeHtml(item.relative_url)}</span>
+              </div>
+            </div>
+          `;
+        }
+
+        // official_live_url
+        const extraUrls = extractUrls(item.what_to_watch).filter((u) => u !== item.official_url);
+        const hasLocalMp4 = Boolean(item.local_clip_url) && isMp4Url(item.local_clip_url);
+        const isExtGif = isGifUrl(item.official_url);
+        const mutedAttr = state.mp4Unmuted ? "" : "muted";
+
+        let mediaHtml = "";
+        if (hasLocalMp4) {
+          mediaHtml = `
+            <div class="theater-frame" style="margin-top: 4px;">
+              <video id="stageVideo" class="theater-video" src="${escapeHtml(item.local_clip_url)}" controls autoplay loop ${mutedAttr} playsinline></video>
+            </div>
+            <div class="theater-caption">
+              <span>附带官方实录 MP4 本地真片（可先本地观看，再点上方“打开官网交互页”体验交互版）</span>
+              <span>本地实录：${escapeHtml(item.local_clip_url)}</span>
+            </div>
+          `;
+        } else if (isExtGif) {
+          mediaHtml = `
+            <div class="theater-frame" style="margin-top: 4px;">
+              <div class="theater-gif-wrap">
+                <img class="theater-gif" src="${escapeHtml(item.official_url)}" alt="${escapeHtml(item.title)}"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <div style="display:none; padding: 24px; text-align:center; color: var(--ink-secondary); font-size: 12.5px;">
+                  外部图床 GIF 加载受当前网络环境限制，请点击右上角 <strong>↗ 打开官网/外链</strong> 在新标签页查看。
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        const extraLinksHtml = extraUrls.length ? `
+          <div class="extra-links">
+            <span style="font-size:11.5px; color:var(--ink-muted);">文中关联官方直达：</span>
+            ${extraUrls.map((u) => `<a class="btn btn-sm" href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">${escapeHtml(u.replace(/^https?:\/\//, "").slice(0, 44))} ↗</a>`).join("")}
+          </div>
+        ` : "";
+
+        return `
+          <div class="theater-wrap">
+            <div class="launch-card">
+              <div class="launch-card-top">
+                <div style="flex:1; min-width:240px;">
+                  <div style="font-family:var(--mono); font-size:11px; color:var(--amber); margin-bottom:6px;">
+                    OFFICIAL LIVE SHOWCASE / INTERACTIVE DOCS（受 X-Frame-Options 保护，需新标签页打开真实官网）
+                  </div>
+                  <div class="launch-url-box">${escapeHtml(item.official_url)}</div>
+                </div>
+                <a class="btn btn-primary" href="${escapeHtml(item.official_url)}" target="_blank" rel="noopener noreferrer">
+                  ↗ 打开官网实时交互页
+                </a>
+              </div>
+              ${extraLinksHtml}
+              ${mediaHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderStage() {
+        cleanupActiveMedia();
+        const pane = document.getElementById("stagePane");
+        const item = state.byId[state.activeId];
+
+        if (!item) {
+          pane.innerHTML = '<div class="empty-state">请从左侧列表选择任意原厂作品开始观摩。</div>';
+          return;
+        }
+
+        const pick = state.picks[item.id] || null;
+        const isStarred = Boolean(pick);
+        const tierInfo = TIER_META[item.cloud_reuse_tier] || TIER_META.direct_component;
+
+        // Action buttons
+        const actionBtns = [];
+        if (item.kind === "hyperframes" || item.kind === "local_html" || item.kind === "local_mp4" || item.local_clip_url) {
+          actionBtns.push('<button id="replayBtn" class="btn btn-sm" type="button">↺ 重播</button>');
+        }
+        if (item.kind === "local_mp4" || item.local_clip_url) {
+          actionBtns.push(`<button id="muteToggleBtn" class="btn btn-sm" type="button">${state.mp4Unmuted ? "🔊 声音已开启" : "🔇 取消静音"}</button>`);
+          actionBtns.push('<button id="fullscreenVideoBtn" class="btn btn-sm" type="button">⛶ 全屏</button>');
+        }
+        if (item.kind === "hyperframes") {
+          actionBtns.push(`<a class="btn btn-sm" href="${escapeHtml(item.viewer_url)}" target="_blank" rel="noopener noreferrer">↗ 在新标签页全屏播放原片</a>`);
+          if (item.viewer_url !== item.relative_url) {
+            actionBtns.push(`<a class="btn btn-sm" href="${escapeHtml(item.relative_url)}" target="_blank" rel="noopener noreferrer">Raw HTML ↗</a>`);
+          }
+        } else if (item.isLocal && item.relative_url) {
+          actionBtns.push(`<a class="btn btn-sm" href="${escapeHtml(item.relative_url)}" target="_blank" rel="noopener noreferrer">↗ 在新标签页全屏打开</a>`);
+          if (item.official_url && item.official_url !== item.relative_url) {
+            actionBtns.push(`<a class="btn btn-sm" href="${escapeHtml(item.official_url)}" target="_blank" rel="noopener noreferrer">官方源 ↗</a>`);
+          }
+        } else if (item.official_url) {
+          actionBtns.push(`<a class="btn btn-sm" href="${escapeHtml(item.official_url)}" target="_blank" rel="noopener noreferrer">↗ 在新标签页打开官网</a>`);
+        }
+
+        actionBtns.push(
+          `<button id="stageStarBtn" class="btn btn-sm btn-star ${isStarred ? "starred" : ""}" type="button">${isStarred ? "♥ 已挑中这个感觉" : "♡ 挑中这个感觉"}</button>`
+        );
+
+        const subviewBar = item.tab === "vibe" ? `
+          <div class="subview-bar">
+            <span style="font-size:11.5px; color:var(--ink-secondary);">Vibe Motion 视图切换（可对比浏览全部 14 张官方渲染 GIF）</span>
+            <div class="segmented">
+              <button type="button" data-subview="stage" class="${state.vibeSubview === "stage" ? "active" : ""}">🎬 单片大银幕</button>
+              <button type="button" data-subview="wall" class="${state.vibeSubview === "wall" ? "active" : ""}">🖼️ 14 张 GIF 墙总览</button>
+            </div>
+          </div>
+        ` : "";
+
+        const packBadges = item.packs.map((p) => {
+          const mapName = { math: "🎨 Math 专属包", psych: "🎨 Psych 专属包", bio: "🎨 Bio 专属包" }[p] || p;
+          return `<span class="badge pack">${escapeHtml(mapName)}</span>`;
+        }).join("");
+
+        const licenseBlocks = [];
+        if (item.license_note) {
+          const isWarn = /无 LICENSE|AGPL|避坑|禁止|停止维护/i.test(item.license_note);
+          licenseBlocks.push(`<div class="license-bar ${isWarn ? "warn" : ""}"><strong>协议与避坑提示：</strong>${escapeHtml(item.license_note)}</div>`);
+        }
+        if (item.notes) {
+          licenseBlocks.push(`<div class="license-bar"><strong>技术说明：</strong>${escapeHtml(item.notes)}</div>`);
+        }
+
+        const quickTagButtons = QUICK_NOTE_TAGS.map((tag) =>
+          `<button class="chip-btn" type="button" data-quick-tag="${escapeHtml(tag)}">+ ${escapeHtml(tag)}</button>`
+        ).join("");
+
+        pane.innerHTML = `
+          <div class="stage-header">
+            <div class="stage-title-group">
+              <div class="stage-kicker">
+                <span class="kind-tag ${escapeHtml(item.kindBadgeCls)}">${escapeHtml(item.kindBadge)}</span>
+                <span>${escapeHtml(item.repo)}</span>
+                ${item.dimensions ? `<span>· ${escapeHtml(item.dimensions)}</span>` : ""}
+                ${item.duration_sec ? `<span>· ${item.duration_sec}s</span>` : ""}
+                ${item.playback_mode ? `<span>· ${escapeHtml(item.playback_mode)}</span>` : ""}
+              </div>
+              <h2 class="stage-title">${escapeHtml(item.title)}</h2>
+            </div>
+            <div class="stage-actions">
+              ${actionBtns.join("")}
+            </div>
+          </div>
+          ${subviewBar}
+          ${renderTheaterBody(item)}
+          <div class="reuse-strip">
+            <div class="reuse-badges">
+              <span class="badge ${escapeHtml(tierInfo.cls)}">${escapeHtml(tierInfo.label)}</span>
+              ${packBadges}
+            </div>
+            <div class="reuse-grid">
+              <div class="reuse-box">
+                <div class="reuse-label">👀 看什么高级感</div>
+                <div class="reuse-text">${linkifyText(item.what_to_watch)}</div>
+              </div>
+              <div class="reuse-box">
+                <div class="reuse-label cloud">☁️ 云端 AI 怎么借用</div>
+                <div class="reuse-text">${linkifyText(item.cloud_ai_reuse)}</div>
+              </div>
+            </div>
+            ${licenseBlocks.join("")}
+            <div class="pick-box ${isStarred ? "starred" : ""}">
+              <div class="pick-row">
+                <button id="reuseStarBtn" class="btn btn-sm btn-star ${isStarred ? "starred" : ""}" type="button">
+                  ${isStarred ? "♥ 已挑中" : "♡ 挑中这个感觉"}
+                </button>
+                <input id="pickNoteInput" class="pick-input" type="text"
+                  value="${escapeHtml(pick ? pick.note || "" : "")}"
+                  placeholder="可选 1 行备注：例如“想要它的切镜节奏” / “想要它的字体和留白”（输入即自动勾选收藏）" />
+              </div>
+              <div class="quick-tags">
+                <span>快捷备注：</span>
+                ${quickTagButtons}
+              </div>
+            </div>
+          </div>
+        `;
+
+        pane.scrollTop = 0;
+        bindStageEvents(item);
+      }
+
+      function bindStageEvents(item) {
+        const replayBtn = document.getElementById("replayBtn");
+        if (replayBtn) {
+          replayBtn.addEventListener("click", () => {
+            const vid = document.getElementById("stageVideo");
+            if (vid) {
+              vid.currentTime = 0;
+              vid.play().catch(() => {});
+              return;
+            }
+            const fr = document.getElementById("stageIframe");
+            if (fr) {
+              const target = item.kind === "hyperframes" ? (item.viewer_url || item.relative_url) : item.relative_url;
+              fr.src = "about:blank";
+              setTimeout(() => { fr.src = target; }, 30);
+            }
+          });
+        }
+
+        const muteBtn = document.getElementById("muteToggleBtn");
+        if (muteBtn) {
+          muteBtn.addEventListener("click", () => {
+            state.mp4Unmuted = !state.mp4Unmuted;
+            const vid = document.getElementById("stageVideo");
+            if (vid) {
+              vid.muted = !state.mp4Unmuted;
+              if (state.mp4Unmuted && vid.paused) vid.play().catch(() => {});
+            }
+            muteBtn.textContent = state.mp4Unmuted ? "🔊 声音已开启" : "🔇 取消静音";
+          });
+        }
+
+        const fsBtn = document.getElementById("fullscreenVideoBtn");
+        if (fsBtn) {
+          fsBtn.addEventListener("click", () => {
+            const vid = document.getElementById("stageVideo");
+            if (vid && vid.requestFullscreen) {
+              vid.requestFullscreen().catch(() => {});
+            }
+          });
+        }
+
+        document.querySelectorAll("[data-subview]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.vibeSubview = btn.getAttribute("data-subview");
+            renderStage();
+          });
+        });
+
+        document.querySelectorAll("[data-wall-id]").forEach((card) => {
+          card.addEventListener("click", () => {
+            const id = card.getAttribute("data-wall-id");
+            state.vibeSubview = "stage";
+            selectItem(id);
+          });
+        });
+
+        const toggleStar = () => {
+          if (state.picks[item.id]) {
+            delete state.picks[item.id];
+          } else {
+            const noteEl = document.getElementById("pickNoteInput");
+            state.picks[item.id] = {
+              note: noteEl ? noteEl.value.trim() : "",
+              ts: Date.now()
+            };
+          }
+          savePicks();
+          renderCatalog();
+          renderBottomBar();
+          renderStage();
+        };
+
+        const s1 = document.getElementById("stageStarBtn");
+        const s2 = document.getElementById("reuseStarBtn");
+        if (s1) s1.addEventListener("click", toggleStar);
+        if (s2) s2.addEventListener("click", toggleStar);
+
+        const noteInput = document.getElementById("pickNoteInput");
+        if (noteInput) {
+          noteInput.addEventListener("input", () => {
+            const val = noteInput.value;
+            if (val.trim() && !state.picks[item.id]) {
+              state.picks[item.id] = { note: val, ts: Date.now() };
+              const box = noteInput.closest(".pick-box");
+              if (box) box.classList.add("starred");
+              if (s1) { s1.classList.add("starred"); s1.textContent = "♥ 已挑中这个感觉"; }
+              if (s2) { s2.classList.add("starred"); s2.textContent = "♥ 已挑中"; }
+              renderCatalog();
+            } else if (state.picks[item.id]) {
+              state.picks[item.id].note = val;
+            }
+            savePicks();
+            renderBottomBar();
+          });
+        }
+
+        document.querySelectorAll("[data-quick-tag]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tag = btn.getAttribute("data-quick-tag");
+            const input = document.getElementById("pickNoteInput");
+            const cur = input ? input.value.trim() : "";
+            const next = cur ? (cur.includes(tag) ? cur : `${cur}；${tag}`) : tag;
+            if (input) input.value = next;
+            state.picks[item.id] = { note: next, ts: Date.now() };
+            savePicks();
+            renderCatalog();
+            renderBottomBar();
+            renderStage();
+          });
+        });
+      }
+
+      function renderBottomBar() {
+        const pickedIds = Object.keys(state.picks).filter((id) => Boolean(state.byId[id]));
+        document.getElementById("pickCounter").textContent = `♥ 已挑中 ${pickedIds.length} 个原片`;
+        const pillsWrap = document.getElementById("pickedPills");
+        if (pickedIds.length === 0) {
+          pillsWrap.innerHTML = '<span style="font-size:11.5px; color:var(--ink-muted);">看中哪个原片的高级感，点“♡ 挑中这个感觉”收集起来，底部一键生成拆解简报</span>';
+          return;
+        }
+        pillsWrap.innerHTML = pickedIds.map((id) => {
+          const it = state.byId[id];
+          const note = state.picks[id].note ? `（${state.picks[id].note}）` : "";
+          return `
+            <div class="picked-pill" data-jump-id="${escapeHtml(id)}" title="${escapeHtml(it.title + note)}">
+              <span class="pill-text">${escapeHtml(it.title)}</span>
+              <button class="pill-x" type="button" data-unpick-id="${escapeHtml(id)}" title="移除">×</button>
+            </div>
+          `;
+        }).join("");
+
+        pillsWrap.querySelectorAll("[data-jump-id]").forEach((el) => {
+          el.addEventListener("click", (e) => {
+            if (e.target && e.target.hasAttribute("data-unpick-id")) return;
+            const id = el.getAttribute("data-jump-id");
+            state.activeTab = "all";
+            state.quickFilter = "all";
+            state.vibeSubview = "stage";
+            renderTabs();
+            syncFilterChips();
+            selectItem(id);
+          });
+        });
+
+        pillsWrap.querySelectorAll("[data-unpick-id]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute("data-unpick-id");
+            delete state.picks[id];
+            savePicks();
+            renderCatalog();
+            renderBottomBar();
+            if (state.activeId === id) renderStage();
+          });
+        });
+      }
+
+      function buildBriefText() {
+        const pickedIds = Object.keys(state.picks).filter((id) => Boolean(state.byId[id]));
+        if (pickedIds.length === 0) {
+          return "目前还没有挑中任何原片。\n请先浏览各分类原片并点击“♡ 挑中这个感觉”（可选填备注，如“想要它的切镜节奏”“想要它的字体和留白”），再回来点击“生成风格拆解简报”。";
+        }
+        const lines = [
+          `我看完原厂真片，挑中了以下 ${pickedIds.length} 个风格，请拆进 Study Video Studio 通用精华包 / 学科专属包：`,
+          ""
+        ];
+        pickedIds.forEach((id, idx) => {
+          const it = state.byId[id];
+          const pick = state.picks[id];
+          const tierInfo = TIER_META[it.cloud_reuse_tier] || TIER_META.direct_component;
+          const packStr = it.packs.length ? it.packs.join(" / ") : "通用/评估待定";
+          const noteStr = pick.note && pick.note.trim() ? pick.note.trim() : "整体视觉气质与动效高级感";
+          lines.push(`${idx + 1}. [${it.repo}] ${it.title}  (id: ${it.id})`);
+          lines.push(`   - 我的要求/关注点：${noteStr}`);
+          lines.push(`   - 复用层级与目标包：${tierInfo.short} | 建议学科包：${packStr}`);
+          lines.push(`   - 原片定位：${it.relative_url || it.official_url}`);
+          lines.push(`   - 落地拆解参考：${it.cloud_ai_reuse}`);
+          if (it.license_note && /无 LICENSE|AGPL|避坑|禁止|停止维护/i.test(it.license_note)) {
+            lines.push(`   - 合规/避坑：${it.license_note}`);
+          }
+          lines.push("");
+        });
+        lines.push("请帮我：");
+        lines.push("1. 区分哪些可直接纯函数组件化进入通用包 Core（零外部运行时依赖进云端 .zip），哪些属于本机 Sidecar 预渲染或编导规范；");
+        lines.push("2. 对可进通用包/学科包的原语给出具体的组件改造方案与验收清单。");
+        return lines.join("\n");
+      }
+
+      function selectItem(id) {
+        if (!state.byId[id]) return;
+        state.activeId = id;
+        if (window.location.hash !== "#item=" + encodeURIComponent(id)) {
+          try {
+            history.replaceState(null, "", "#item=" + encodeURIComponent(id));
+          } catch (e) {}
+        }
+        renderCatalog();
+        renderStage();
+        const activeBtn = document.querySelector(`.catalog-item[data-id="${CSS.escape(id)}"]`);
+        if (activeBtn) activeBtn.scrollIntoView({ block: "nearest" });
+      }
+
+      function syncFilterChips() {
+        document.querySelectorAll("#quickFilterRow .chip-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-filter") === state.quickFilter);
+        });
+      }
+
+      function bindGlobalEvents() {
+        document.getElementById("tabStrip").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-tab]");
+          if (!btn) return;
+          state.activeTab = btn.getAttribute("data-tab");
+          if (state.activeTab !== "vibe") state.vibeSubview = "stage";
+          renderTabs();
+          const filtered = getFilteredItems();
+          if (filtered.length > 0 && !filtered.some((x) => x.id === state.activeId)) {
+            state.activeId = filtered[0].id;
+          }
+          renderCatalog();
+          renderStage();
+        });
+
+        document.getElementById("quickFilterRow").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-filter]");
+          if (!btn) return;
+          state.quickFilter = btn.getAttribute("data-filter");
+          syncFilterChips();
+          const filtered = getFilteredItems();
+          if (filtered.length > 0 && !filtered.some((x) => x.id === state.activeId)) {
+            state.activeId = filtered[0].id;
+          }
+          renderCatalog();
+          renderStage();
+        });
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+          state.searchQuery = e.target.value;
+          renderCatalog();
+        });
+
+        document.getElementById("catalogList").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-id]");
+          if (!btn) return;
+          if (state.activeTab === "vibe") state.vibeSubview = "stage";
+          selectItem(btn.getAttribute("data-id"));
+        });
+
+        document.getElementById("clearPicksBtn").addEventListener("click", () => {
+          if (Object.keys(state.picks).length === 0) return;
+          state.picks = {};
+          savePicks();
+          renderCatalog();
+          renderBottomBar();
+          renderStage();
+        });
+
+        const modal = document.getElementById("briefModal");
+        const briefTextarea = document.getElementById("briefTextarea");
+        const copyStatus = document.getElementById("copyStatus");
+
+        document.getElementById("exportBriefBtn").addEventListener("click", () => {
+          briefTextarea.value = buildBriefText();
+          copyStatus.textContent = "";
+          modal.classList.add("open");
+          briefTextarea.focus();
+        });
+
+        document.getElementById("closeModalBtn").addEventListener("click", () => {
+          modal.classList.remove("open");
+        });
+
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) modal.classList.remove("open");
+        });
+
+        document.getElementById("copyBriefBtn").addEventListener("click", async () => {
+          const text = briefTextarea.value;
+          let ok = false;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            try {
+              await navigator.clipboard.writeText(text);
+              ok = true;
+            } catch (e) {}
+          }
+          if (!ok) {
+            briefTextarea.select();
+            try {
+              ok = document.execCommand("copy");
+            } catch (e) {}
+          }
+          copyStatus.textContent = ok ? "✓ 已复制到剪贴板，可直接粘贴给 AI" : "请按 Ctrl+C 手动复制文本框内容";
+        });
+
+        document.getElementById("downloadBriefBtn").addEventListener("click", () => {
+          const blob = new Blob([briefTextarea.value], { type: "text/markdown;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "upstream_style_picks_brief.md";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          copyStatus.textContent = "✓ 已导出 upstream_style_picks_brief.md";
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && modal.classList.contains("open")) {
+            modal.classList.remove("open");
+            return;
+          }
+          const tag = (document.activeElement && document.activeElement.tagName) || "";
+          if (tag === "INPUT" || tag === "TEXTAREA" || modal.classList.contains("open")) return;
+
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault();
+            const filtered = getFilteredItems();
+            if (!filtered.length) return;
+            const curIdx = filtered.findIndex((x) => x.id === state.activeId);
+            const nextIdx = e.key === "ArrowDown"
+              ? (curIdx < 0 ? 0 : Math.min(filtered.length - 1, curIdx + 1))
+              : (curIdx <= 0 ? 0 : curIdx - 1);
+            selectItem(filtered[nextIdx].id);
+          } else if (e.key.toLowerCase() === "s" && state.activeId) {
+            const btn = document.getElementById("stageStarBtn");
+            if (btn) btn.click();
+          }
+        });
+      }
+
+      async function init() {
+        bindGlobalEvents();
+        try {
+          const [hf, vm, eng] = await Promise.all([
+            fetch("manifest_hyperframes.json", { cache: "no-store" }).then((r) => {
+              if (!r.ok) throw new Error("manifest_hyperframes.json HTTP " + r.status);
+              return r.json();
+            }),
+            fetch("manifest_vibe_magic.json", { cache: "no-store" }).then((r) => {
+              if (!r.ok) throw new Error("manifest_vibe_magic.json HTTP " + r.status);
+              return r.json();
+            }),
+            fetch("manifest_engines.json", { cache: "no-store" }).then((r) => {
+              if (!r.ok) throw new Error("manifest_engines.json HTTP " + r.status);
+              return r.json();
+            })
+          ]);
+
+          state.items = normalizeAll(hf, vm, eng);
+          state.items.forEach((it) => { state.byId[it.id] = it; });
+
+          const localCount = state.items.filter((x) => x.isLocal).length;
+          document.getElementById("globalSummary").textContent =
+            `8 UPSTREAM REPOS · ${state.items.length} ORIGINALS (${localCount} LOCAL PLAYABLE)`;
+
+          renderTabs();
+          renderBottomBar();
+
+          const hashMatch = window.location.hash.match(/^#item=(.+)$/);
+          const initialId = hashMatch ? decodeURIComponent(hashMatch[1]) : null;
+          if (initialId && state.byId[initialId]) {
+            state.activeId = initialId;
+          } else if (state.items.length > 0) {
+            state.activeId = state.items[0].id;
+          }
+
+          renderCatalog();
+          renderStage();
+        } catch (err) {
+          document.getElementById("globalSummary").textContent = "LOAD FAILED";
+          document.getElementById("stagePane").innerHTML = `
+            <div class="empty-state" style="color: var(--rust);">
+              加载原厂清单失败：${escapeHtml(err && err.message ? err.message : String(err))}<br><br>
+              请确认你是通过 <code>start_showcase.py</code>（<code>http://127.0.0.1:8765/</code>）而非 <code>file://</code> 打开本页面。
+            </div>
+          `;
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

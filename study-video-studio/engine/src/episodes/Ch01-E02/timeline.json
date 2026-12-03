@@ -1,0 +1,199 @@
+{
+  "episodeId": "Ch01-E02",
+  "title": "120 题五阶段：两把逼出隐藏记忆的解剖刀",
+  "complexity": "L2",
+  "fps": 30,
+  "bpm": 120,
+  "timingMode": "local-gsv-ruanmei",
+  "hasAudioTrack": true,
+  "voicePreset": "ruanmei",
+  "totalBeats": 103,
+  "totalSec": 51.5,
+  "totalFrames": 1545,
+  "shots": [
+    {
+      "shotId": "S01",
+      "beats": 13,
+      "holdBeats": 1,
+      "subtitleText": "如果只让参与者顺着一个方向一直练，不同理论微调参数都能把曲线画得很像。",
+      "ttsText": "如果只让参与者顺着一个方向一直练，不同理论微调参数都能把曲线画得很像。",
+      "emphasisWords": [
+        "顺着一个方向",
+        "画得很像"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "顺着一个方向",
+          "atRatio": 0.195
+        },
+        {
+          "id": "c2",
+          "atWord": "画得很像",
+          "atRatio": 0.841
+        }
+      ]
+    },
+    {
+      "shotId": "S02",
+      "beats": 11,
+      "holdBeats": 1,
+      "subtitleText": "为此实验把一百二十次伸手试次（简称 TN）切成首尾相连的五段压力测试。",
+      "ttsText": "为此实验把一百二十次伸手试次切成首尾相连的五段压力测试。",
+      "emphasisWords": [
+        "一百二十次",
+        "五段"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "一百二十次",
+          "atRatio": 0.175
+        },
+        {
+          "id": "c2",
+          "atWord": "五段",
+          "atRatio": 0.736
+        }
+      ]
+    },
+    {
+      "shotId": "S03",
+      "beats": 14,
+      "holdBeats": 1,
+      "subtitleText": "前三十题是零度基线热身，接着五十四题把光标突然偏转四十五度逼出适应。",
+      "ttsText": "前三十题是零度基线热身，接着五十四题把光标突然偏转四十五度逼出适应。",
+      "emphasisWords": [
+        "基线热身",
+        "偏转四十五度"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "基线热身",
+          "atRatio": 0.225
+        },
+        {
+          "id": "c2",
+          "atWord": "偏转四十五度",
+          "atRatio": 0.659
+        }
+      ]
+    },
+    {
+      "shotId": "S04",
+      "beats": 11,
+      "holdBeats": 1,
+      "subtitleText": "第八十五题起进入第一次无反馈（简称 No-FB），关掉光标盲伸六题。",
+      "ttsText": "第八十五题起进入第一次无反馈，关掉光标盲伸六题。",
+      "emphasisWords": [
+        "无反馈",
+        "盲伸六题"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "无反馈",
+          "atRatio": 0.441
+        },
+        {
+          "id": "c2",
+          "atWord": "盲伸六题",
+          "atRatio": 0.745
+        }
+      ]
+    },
+    {
+      "shotId": "S05",
+      "beats": 12,
+      "holdBeats": 1,
+      "subtitleText": "失去实时视觉提示后依然留下的偏斜，就是观察内部记忆的适应后效。",
+      "ttsText": "失去实时视觉提示后依然留下的偏斜，就是观察内部记忆的适应后效。",
+      "emphasisWords": [
+        "适应后效",
+        "偏斜"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "适应后效",
+          "atRatio": 0.794
+        },
+        {
+          "id": "c2",
+          "atWord": "偏斜",
+          "atRatio": 0.434
+        }
+      ]
+    },
+    {
+      "shotId": "S06",
+      "beats": 15,
+      "holdBeats": 1,
+      "subtitleText": "随后第九十一题猛甩到负四十五度，让旧习惯与新误差迎面撞车拉开差距。",
+      "ttsText": "随后第九十一题猛甩到负四十五度，让旧习惯与新误差迎面撞车拉开差距。",
+      "emphasisWords": [
+        "负四十五度",
+        "拉开差距"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "负四十五度",
+          "atRatio": 0.284
+        },
+        {
+          "id": "c2",
+          "atWord": "拉开差距",
+          "atRatio": 0.8
+        }
+      ]
+    },
+    {
+      "shotId": "S07",
+      "beats": 12,
+      "holdBeats": 1,
+      "subtitleText": "最后六题再次关掉光标，检验反向拉扯之后底层记忆到底还剩多少。",
+      "ttsText": "最后六题再次关掉光标，检验反向拉扯之后底层记忆到底还剩多少。",
+      "emphasisWords": [
+        "再次关掉",
+        "还剩多少"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "再次关掉",
+          "atRatio": 0.139
+        },
+        {
+          "id": "c2",
+          "atWord": "还剩多少",
+          "atRatio": 0.815
+        }
+      ]
+    },
+    {
+      "shotId": "S08",
+      "beats": 15,
+      "holdBeats": 2,
+      "subtitleText": "读曲线要先标五段边界再看起伏，还要留心实验从一编号而代码从零起算。",
+      "ttsText": "读曲线要先标五段边界再看起伏，还要留心实验从一编号而代码从零起算。",
+      "emphasisWords": [
+        "五段边界",
+        "从零起算"
+      ],
+      "cues": [
+        {
+          "id": "c1",
+          "atWord": "五段边界",
+          "atRatio": 0.185
+        },
+        {
+          "id": "c2",
+          "atWord": "从零起算",
+          "atRatio": 0.829
+        }
+      ]
+    }
+  ]
+}
