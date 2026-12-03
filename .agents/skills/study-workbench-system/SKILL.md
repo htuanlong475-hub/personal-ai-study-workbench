@@ -14,15 +14,12 @@ description: Personal AI Study Workbench（学习工作台 v3）全栈系统全�
 ## 一、系统全局架构（五大子系统闭环）
 
 ```text
-  [1. 内容生产与采集]                    [2. 标准化入库脚本]               [3. Obsidian 学习控制台]
-  ├─ V11 云端编导总包 (V5.1)             ├─ import_v11_course.mjs          d:\agent\study-vault\
-  │   + 本机 gsv-tts 配音重渲            │   + format_v11_kb.mjs           ├─ 00_Dashboard/学习总览.md (原生驾驶舱)
-  ├─ motion-showreel 代码动效片          ├─ import_showreel_course.mjs     ├─ 01_Courses/<course>/ (视频/纯文本单源)
-  ├─ B站 / YouTube / 本地 MP4            ├─ import_external_video.mjs      ├─ .workbench/ (live-context/playback/activity)
-  │   + bili_fetch.py / transcribe.py    │                                 └─ .obsidian/plugins/study-workbench-bridge/
-  ├─ video-triage 视频速读分诊           ├─ 直接落盘 _inbox/ 或 01_Courses/    ├─ 原生驾驶舱 (study-dashboard)
-  └─ 权威文档/讲义提炼纯文本课           └─ 按 _templates/text-lesson.md       ├─ 双模播放器 + 📖纯文本模式 (study-video)
-                                                                               └─ 右侧内嵌流式 AI Agent (StudyCompanionView)
+  [1. 统一原始资料导入]                [2. 云端/本地智能分诊加工]          [3. 统一接包与 Obsidian 控制台]
+  pipeline/intake.py                   AGENTS.md 四路总路由 + specs/        pipeline/receive.mjs + 驾驶舱 📥导入
+  ├─ PDF(扫描检测/OCR)/PPTX/DOCX/EPUB  ├─ 01_video_triage (15s速读)       ├─ _inbox/ (速读笔记)
+  ├─ 网页 URL (trafilatura/lxml)       ├─ 02_external_video (3秒直连)     ├─ 01_Courses/<course>/ (无损合并+质检)
+  └─ B站/YouTube/抖音/MP4 (+Whisper帧) ├─ 03_text_and_concepts (≤5500字)  ├─ 02_Concepts/ (原子概念卡+00索引)
+                                       └─ 04_video_studio (3科动画工厂)   └─ .obsidian/plugins/study-workbench-bridge/
 ```
 
 ---
@@ -52,14 +49,17 @@ description: Personal AI Study Workbench（学习工作台 v3）全栈系统全�
 | **本机 GPT-SoVITS 配音重渲** | Skill: `d:\agent\.agents\skills\gsv-tts\SKILL.md` | 本机 CPU 23 角色语音合成；收到云端交付后支持先 `render_contact_sheet.py` 目视审帧，再跑 `local_gsv_finalize.py --render-mode rerender` 生成 100% 声画咬合终片 MP4。 |
 | **代码动效讲解片** | Skill: `d:\agent\.agents\skills\motion-showreel\SKILL.md` | 用 Remotion/代码生成动效、界面/操作教程片（如 `cos-blender`），通过 `import_showreel_course.mjs` 入库。 |
 
-### 子系统 2：外部视频采集与 AI 速读分诊
+### 子系统 2：统一原始资料导入与成品回流管线（`pipeline/` · v4.0）
 
-| 工具 / Skill | 权威路径 | 用途与常用命令 |
+| 工具 / 规范 | 权威路径 | 用途与常用命令 |
 |---|---|---|
-| **外部视频导入器** | `d:\agent\study-vault\_scripts\import_external_video.mjs` | 导入 B 站合集 / YouTube / 本地 MP4；加 `--online` 为 **3 秒免下载直连**，不加为本地下载，加 `--transcribe` 调用本机 Whisper 生成时间轴。 |
-| **B 站登录态拉取器** | `d:\agent\study-vault\_scripts\bili_fetch.py` | 自动读取 `D:\agent\tools\bili-cookies.txt`（已验证登录态），支持 `media --skip-existing`（PyAV 无损封装，绕开沙盒 ffmpeg 崩溃）与 `subs` 官方字幕拉取。 |
-| **本机离线转写** | `D:\agent\tools\transcribe.py` | `faster-whisper` 本地转 `.srt`，也可由 Obsidian 本地播放器工具栏 `🎙️ 生成字幕` 按钮一键异步调用。 |
-| **AI 视频速读分诊** | Skill: `d:\agent\.agents\skills\video-triage\SKILL.md` | 交叉核验 Whisper 字幕与关键帧，15 秒给出值不值得看结论，并按 Obsidian `study-reading` 纯文本规范输出精读稿（默认存 `d:\agent\video-notes\`，可同步入 `study-vault/_inbox/` 或 `01_Courses/`）。 |
+| **云端 AI 单一总指挥入口** | `d:\agent\AGENTS.md` + `d:\agent\pipeline\specs\01..04.md` | 发 GitHub 地址 + `source.md` 给云端 AI；先读 1 页 30 秒四路分诊，按需深读 1 份精简规范，最终输出 `===WB_FILE: ...===` 或 `.zip` 成品包。 |
+| **全格式原始资料导入器** | `d:\agent\pipeline\intake.py`（+ `adapters/`） | 自动识别 PDF(含扫描检测与可选 `marker` OCR)/PPTX/DOCX/EPUB/MD + Web URL + B站/YouTube/抖音/MP4（PyAV 封装 + `faster-whisper` 字幕 + 关键帧），输出干净 `source.md` 与 `intake_manifest.json`。 |
+| **统一回流接包落盘器** | `d:\agent\pipeline\receive.mjs`（+ 驾驶舱 `📥 导入` 弹窗） | 接收 `.zip` / 目录 / `--stdin` 多文件块或单篇 YAML 笔记，**无损合并保留已学 `status`/`blindspots`/手写笔记**，自动跑 `validate_text_course.mjs` 与重建 `02_Concepts/00_概念索引.md`。 |
+| **原子概念卡转换器** | `d:\agent\pipeline\adapters\concept_cards.py` | 兼容将旧版 `.cards.md` 或 JSON 概念卡洗入 `study-vault/02_Concepts/` 并刷新 `00_概念索引.md`。 |
+| **一体化调度 Skill** | `d:\agent\.agents\skills\study-ingest\SKILL.md` | 一句话串联 `intake.py` → `AGENTS.md` → `receive.mjs` → GitHub 同步全闭环。 |
+| **外部视频导入与 B 站拉取** | `study-vault\_scripts\import_external_video.mjs` & `bili_fetch.py` | `--online` 为 3 秒免下载直连；自动按环境变量/相对路径查找 Cookies 与 Python，无硬编码本机路径。 |
+| **本机离线转写 / AI 速读** | `tools\transcribe.py` / `video-triage` | `faster-whisper` 本地转 `.srt`，或交由 Obsidian 播放器 `🎙️ 生成字幕` 一键触发。 |
 
 ### 子系统 3：纯文本阅读教学规范（正式 Skill + 自动质检）
 
@@ -158,3 +158,4 @@ node "d:\agent\study-vault\_scripts\read_study_context.mjs"
 - **2026-12-01 (v3.3)**：新建统一多学科视频工厂 `d:\agent\study-video-studio\`（共享 Core 主干 + `bio` 奶油包豪斯 / `math` 暗黑 3b1b+KaTeX / `psych` 暖白期刊风 3 套独立包，松绑为单集 2 棒流程 + `render_contact_sheet.py` 拼图审片 + 一键纯净云端 `.zip` 打包器）；正式沉淀 `study-text-lesson` 纯文本教学 Skill、新版模板与 `validate_text_course.mjs` 自动化质检脚本，并在 `motor-adaptation-foundations` 落盘新规 A/B 验收样板 `L06S`。
 - **2026-12-01 (v3.4)**：升级 `styles.css` 纯文本学术衬线与 Booktabs/数学公式排版；将 `motor-adaptation-foundations`（Stage 1 基础速通版）与 `motor-adaptation-advanced`（Stage 2 进阶硬核与复试版）补齐为完整 L01–L08 双版本配对（16/16 课 `0 errors / 0 warnings`），并打包手机端离线阅读 + 对话版 AI 伴读资料包。
 - **2026-12-02 (v3.5)**：完成 `study-video-studio` 去 AI 卡片味与零大段文字电影化大升级（新增 `gsap 3.15.1`/`@remotion/paths`/`@remotion/noise`、通用 4 层 14 核 + 6 逻辑模板、`ThemeTokenContext` 三科换肤、`showSubtitle` 开关、词语力学与极简 3 页云端卡、去框 `Math-Demo-E01`/`Psych-Demo-E01` 实渲验片），沉淀原厂真片放映厅（`workspace/upstream_showcases/`）与双模云端 `.zip` 打包（`dist/` 合体版 3 包 + `dist/split/` 通用/学科拆分版 4 包，全量解包冒烟通过）。
+- **2026-12-03 (v4.0)**：将「原始资料导入 → 云端/本地智能处理 → Obsidian 知识库落盘」全面合并为一体化标准工作台：新增根目录 `AGENTS.md` 云端四路总路由、全格式统一抽取器 `pipeline/intake.py`（PDF 扫描检测与跨环境 OCR 委托 / PPTX / DOCX / EPUB / 网页 / B站·YT·抖音·MP4）、无损接包校验器 `pipeline/receive.mjs`、原子概念卡转换器 `concept_cards.py`（写入首批 `02_Concepts/` 示范卡片）、一体化调度 Skill `study-ingest` 与 Obsidian 驾驶舱双模「📥 导入」弹窗，并清零插件与脚本中的写死用户绝对路径，实现可移植公开仓库闭环。

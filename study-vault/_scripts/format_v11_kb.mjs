@@ -12,6 +12,7 @@
  */
 import fs from "fs";
 import path from "path";
+import { fileURLToPath } from "url";
 
 function parseEpisodePlanMap(planPath) {
   // Returns array of { epId, title, concepts: string[] }
@@ -413,7 +414,7 @@ if (process.argv[1] && path.resolve(process.argv[1]).endsWith("format_v11_kb.mjs
       args[k] = v;
     }
   }
-  const vaultRoot = args.vault || "d:\\agent\\study-vault";
+  const vaultRoot = args.vault || process.env.STUDY_VAULT_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
   const courseId = args.course;
   const v11Dir = args.v11;
   if (!courseId || !v11Dir) {

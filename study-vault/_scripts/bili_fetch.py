@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import http.cookiejar
 import json
+import os
 import re
 import sys
 import time
@@ -21,7 +22,18 @@ from pathlib import Path
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 API = "https://api.bilibili.com"
-COOKIES_FILE = Path(r"D:\agent\tools\bili-cookies.txt")
+_REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+COOKIES_FILE = next(
+    (
+        p for p in [
+            Path(os.environ["BILI_COOKIES_FILE"]) if os.environ.get("BILI_COOKIES_FILE") else None,
+            _REPO_ROOT / "tools" / "bili-cookies.txt",
+            _REPO_ROOT / "study-vault" / ".workbench" / "bili-cookies.txt",
+        ]
+        if p and p.exists()
+    ),
+    _REPO_ROOT / "tools" / "bili-cookies.txt",
+)
 
 
 def bvid_of(source: str) -> str:

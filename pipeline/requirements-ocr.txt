@@ -1,0 +1,6 @@
+# Optional heavyweight OCR dependencies for scanned/image-only PDFs.
+# Install in a dedicated venv if you need local offline scanned-PDF OCR:
+#   pip install -r pipeline/requirements-ocr.txt
+# Otherwise, `pipeline/intake.py` automatically exports scanned PDF pages as PNGs
+# so multimodal Cloud AIs can read them directly without local GPU/PyTorch setup.
+marker-pdf>=1.0.0

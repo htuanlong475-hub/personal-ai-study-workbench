@@ -2,7 +2,7 @@
   "apiBaseUrl": "https://api.openai.com/v1",
   "apiKey": "YOUR_API_KEY_HERE",
   "model": "gemini-4-neon",
-  "envFallbackPath": "d:\\agent\\learning-lab-v2\\.env",
-  "skillsDir": "d:\\agent\\.agents\\skills",
-  "workspaceRoot": "d:\\agent"
+  "envFallbackPath": "",
+  "skillsDir": "",
+  "workspaceRoot": ""
 }

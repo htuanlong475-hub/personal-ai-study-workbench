@@ -11,12 +11,22 @@ data.json
 node_modules/
 __pycache__/
 *.pyc
+.venv/
 .remotion/
 out/
 .contact_tmp/
 v11_gsv_tmp/
 *.log
 *.tmp
+
+# 原始大体积缓存与隐私原料（公开仓库安全护栏）
+video-cache/
+pipeline/staging/*
+!pipeline/staging/.gitkeep
+*.pdf
+*.pptx
+*.docx
+*.epub
 
 # 音视频大文件与本地渲染产物
 *.mp4

@@ -9,6 +9,10 @@
  */
 import fs from "fs";
 import path from "path";
+import { fileURLToPath } from "url";
+
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const DEFAULT_VAULT_ROOT = process.env.STUDY_VAULT_ROOT || path.resolve(SCRIPT_DIR, "..");
 
 const MAX_AI_VISIBLE_CHARS = 5500;
 const SOFT_MIN_CHARS = 900;
@@ -203,7 +207,7 @@ if (args.length === 0) {
 
 let allReports = [];
 if (args[0] === "--all") {
-  const root = "d:\\agent\\study-vault\\01_Courses";
+  const root = path.join(DEFAULT_VAULT_ROOT, "01_Courses");
   for (const dir of fs.readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory())) {
     const cDir = path.join(root, dir.name);
     const ov = path.join(cDir, "00_课程总览.md");

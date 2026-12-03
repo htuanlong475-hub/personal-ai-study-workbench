@@ -65,6 +65,8 @@ def write_sanitized_plugin_config(src_data_json: Path, dst_example: Path) -> Non
                 data[k] = "YOUR_API_KEY_HERE"
             elif k == "apiBaseUrl":
                 data[k] = "https://api.openai.com/v1"
+            elif k in ("envFallbackPath", "skillsDir", "workspaceRoot"):
+                data[k] = ""
             else:
                 data[k] = v
     else:
@@ -73,8 +75,8 @@ def write_sanitized_plugin_config(src_data_json: Path, dst_example: Path) -> Non
             "apiKey": "YOUR_API_KEY_HERE",
             "model": "gpt-4o-mini",
             "envFallbackPath": "",
-            "skillsDir": ".agents/skills",
-            "workspaceRoot": ".",
+            "skillsDir": "",
+            "workspaceRoot": "",
         }
     dst_example.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -83,7 +85,20 @@ def sync() -> None:
     clean_target()
     total = 0
 
-    # 1. study-vault (Obsidian console + courses + scripts + templates + custom plugin)
+    # 0. Root Cloud AI Entrypoint & Node manifest
+    for root_file in ["AGENTS.md", "CLAUDE.md", "package.json"]:
+        total += copy_file(LOCAL_ROOT / root_file, REPO_ROOT / root_file)
+
+    # 0.5. Unified End-to-End Pipeline (intake -> 4-track specs -> receive -> concept_cards)
+    total += copy_tree_filtered(
+        LOCAL_ROOT / "pipeline",
+        REPO_ROOT / "pipeline",
+        skip_dir_names={".git", "__pycache__", ".venv", "staging"},
+        skip_file_names=set(),
+        skip_exts={".pyc"},
+    )
+
+    # 1. study-vault (Obsidian console + courses + concepts + scripts + templates + custom plugin)
     v_src = LOCAL_ROOT / "study-vault"
     v_dst = REPO_ROOT / "study-vault"
     for folder in ["00_Dashboard", "01_Courses", "02_Concepts", "03_Daily", "_inbox", "_scripts", "_templates", "Excalidraw"]:
@@ -162,7 +177,7 @@ def sync() -> None:
         total += copy_file(us_src / uf, us_dst / uf)
 
     # 3. Study Workbench dedicated Agent Skills
-    for sk in ["study-workbench-system", "study-companion", "study-text-lesson", "video-triage", "gsv-tts"]:
+    for sk in ["study-ingest", "study-workbench-system", "study-companion", "study-text-lesson", "video-triage", "gsv-tts"]:
         total += copy_tree_filtered(
             LOCAL_ROOT / ".agents" / "skills" / sk,
             REPO_ROOT / ".agents" / "skills" / sk,
@@ -170,8 +185,9 @@ def sync() -> None:
             skip_file_names=set(),
         )
 
-    # 4. Companion CLI bridge + Mobile study bundle + Source map
-    total += copy_file(LOCAL_ROOT / "tools" / "transcribe.py", REPO_ROOT / "tools" / "transcribe.py")
+    # 4. Companion CLI adapters + Mobile study bundle (no cookies, no binaries, no model weights)
+    for tfile in ["transcribe.py", "douyin.py", "dy_cdp.js"]:
+        total += copy_file(LOCAL_ROOT / "tools" / tfile, REPO_ROOT / "tools" / tfile)
     total += copy_file(
         LOCAL_ROOT / "exports" / "运动适应双系统_手机学习包_基础+进阶全8课.zip",
         REPO_ROOT / "exports" / "运动适应双系统_手机学习包_基础+进阶全8课.zip",

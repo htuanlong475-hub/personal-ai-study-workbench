@@ -6,7 +6,10 @@
  */
 import fs from "fs";
 import path from "path";
+import { fileURLToPath } from "url";
 import { formatV11KnowledgeBase, getEpisodeCardHeadingsMap, resolveCardHeadingsByNames } from "./format_v11_kb.mjs";
+
+const DEFAULT_VAULT_ROOT = process.env.STUDY_VAULT_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 function parseArgs(argv) {
   const args = {};
@@ -39,7 +42,7 @@ function copyDir(src, dst) {
 }
 
 const args = parseArgs(process.argv);
-const vaultRoot = args.vault || "d:\\agent\\study-vault";
+const vaultRoot = args.vault || DEFAULT_VAULT_ROOT;
 const courseId = args.course;
 const courseTitle = args.title || courseId;
 const v11Dir = args.v11;

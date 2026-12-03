@@ -1,27 +1,63 @@
-const { Plugin, ItemView, PluginSettingTab, Setting, Notice, Platform, MarkdownRenderer, MarkdownRenderChild } = require("obsidian");
+const { Plugin, ItemView, Modal, PluginSettingTab, Setting, Notice, Platform, MarkdownRenderer, MarkdownRenderChild } = require("obsidian");
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const { execFileSync, spawn } = require("child_process");
 
 const VIEW_TYPE_COMPANION = "study-companion-view";
-const BILI_COOKIES_FILE = "D:\\agent\\tools\\bili-cookies.txt";
 const BILI_PARTITION = "persist:study-bili";
 const BILI_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
-const PYTHON_EXE_CANDIDATES = [
-  "C:\\Users\\Mechrevo\\AppData\\Local\\Programs\\Python\\Python39\\python.exe",
-  "python"
-];
-const VIDEO_CACHE_ROOT = "D:\\agent\\video-cache\\study-imports";
-const TRANSCRIBE_PY = "D:\\agent\\tools\\transcribe.py";
 
 const DEFAULT_SETTINGS = {
   apiBaseUrl: "",
   apiKey: "",
   model: "",
-  envFallbackPath: "d:\\agent\\learning-lab-v2\\.env",
-  skillsDir: "d:\\agent\\.agents\\skills",
-  workspaceRoot: "d:\\agent"
+  envFallbackPath: "",
+  skillsDir: "",
+  workspaceRoot: ""
 };
+
+function deriveWorkspaceRoot(vaultBase) {
+  if (process.env.STUDY_WORKBENCH_ROOT && fs.existsSync(process.env.STUDY_WORKBENCH_ROOT)) {
+    return path.resolve(process.env.STUDY_WORKBENCH_ROOT);
+  }
+  if (vaultBase) return path.resolve(vaultBase, "..");
+  return process.cwd();
+}
+
+function resolveBiliCookiesPath(workspaceRoot, vaultBase) {
+  const candidates = [
+    process.env.BILI_COOKIES_FILE,
+    workspaceRoot ? path.join(workspaceRoot, "tools", "bili-cookies.txt") : null,
+    vaultBase ? path.join(vaultBase, ".workbench", "bili-cookies.txt") : null
+  ].filter(Boolean);
+  return candidates.find((p) => fs.existsSync(p)) || (workspaceRoot ? path.join(workspaceRoot, "tools", "bili-cookies.txt") : "");
+}
+
+function resolveTranscribePath(workspaceRoot) {
+  return workspaceRoot ? path.join(workspaceRoot, "tools", "transcribe.py") : "";
+}
+
+function resolveVideoCacheDir(workspaceRoot) {
+  if (process.env.STUDY_CACHE_ROOT) return path.join(process.env.STUDY_CACHE_ROOT, "study-imports");
+  return path.join(workspaceRoot || process.cwd(), "video-cache", "study-imports");
+}
+
+function resolveNodeExe(workspaceRoot) {
+  const candidates = [
+    process.env.STUDY_NODE,
+    process.env.NODE_EXE,
+    workspaceRoot ? path.join(workspaceRoot, "nodejs", "node.exe") : null,
+    path.join(os.homedir(), "AppData", "Local", "Programs", "nodejs", "node.exe"),
+    "C:\\Program Files\\nodejs\\node.exe",
+    "/usr/local/bin/node",
+    "/opt/homebrew/bin/node"
+  ].filter(Boolean);
+  for (const c of candidates) {
+    if (fs.existsSync(c)) return c;
+  }
+  return "node";
+}
 
 function todayStr() {
   const d = new Date();
@@ -94,14 +130,24 @@ function buildOnlineEmbedInfo(rawUrl) {
   return { provider: "web", embedUrl: url, originalUrl: url };
 }
 
-function resolvePythonExe() {
-  for (const c of PYTHON_EXE_CANDIDATES) {
-    if (c === "python" || fs.existsSync(c)) return c;
+function resolvePythonExe(workspaceRoot) {
+  const candidates = [
+    process.env.STUDY_PYTHON,
+    process.env.PYTHON_EXE,
+    workspaceRoot ? path.join(workspaceRoot, ".venv", process.platform === "win32" ? "Scripts\\python.exe" : "bin/python") : null,
+    path.join(os.homedir(), "AppData", "Local", "Programs", "Python", "Python39", "python.exe"),
+    path.join(os.homedir(), "AppData", "Local", "Programs", "Python", "Python311", "python.exe"),
+    path.join(os.homedir(), "AppData", "Local", "Programs", "Python", "Python312", "python.exe"),
+    "python3",
+    "python"
+  ].filter(Boolean);
+  for (const c of candidates) {
+    if (c === "python" || c === "python3" || fs.existsSync(c)) return c;
   }
   return "python";
 }
 
-function parseBiliCookiesFile(cookiePath = BILI_COOKIES_FILE) {
+function parseBiliCookiesFile(cookiePath) {
   const cookies = [];
   try {
     if (!cookiePath || !fs.existsSync(cookiePath)) return cookies;
@@ -1150,7 +1196,7 @@ class StudyWorkbenchSettingTab extends PluginSettingTab {
 
     new Setting(containerEl)
       .setName("API Key（留空则自动读取 .env）")
-      .setDesc("默认自动复用 d:\\agent\\learning-lab-v2\\.env 中的配置")
+      .setDesc("可选：留空时自动读取工作区 `.env` fallback 配置")
       .addText((t) => t
         .setPlaceholder("留空自动复用 .env")
         .setValue(this.plugin.settings.apiKey)
@@ -1229,6 +1275,226 @@ class StudyWorkbenchSettingTab extends PluginSettingTab {
   }
 }
 
+class StudyImportModal extends Modal {
+  constructor(app, plugin) {
+    super(app);
+    this.plugin = plugin;
+    this.activeTab = "handoff";
+  }
+
+  onOpen() {
+    const { contentEl } = this;
+    contentEl.empty();
+    contentEl.addClass("swb-import-modal");
+    contentEl.createEl("h2", { cls: "swb-import-title", text: "📥 导入学习资料与云端成品" });
+
+    const tabBar = contentEl.createDiv({ cls: "swb-import-tabs" });
+    const tabBtn1 = tabBar.createEl("button", { cls: "swb-import-tab is-active", text: "📦 接收 AI 成品包" });
+    const tabBtn2 = tabBar.createEl("button", { cls: "swb-import-tab", text: "📺 外部视频 3 秒直连" });
+
+    const body = contentEl.createDiv({ cls: "swb-import-body" });
+    const resultBox = contentEl.createDiv({ cls: "swb-import-result swb-hidden" });
+
+    const switchTab = (tab) => {
+      this.activeTab = tab;
+      tabBtn1.toggleClass("is-active", tab === "handoff");
+      tabBtn2.toggleClass("is-active", tab === "video");
+      resultBox.addClass("swb-hidden");
+      resultBox.empty();
+      if (tab === "handoff") renderHandoffTab();
+      else renderVideoTab();
+    };
+
+    tabBtn1.addEventListener("click", () => switchTab("handoff"));
+    tabBtn2.addEventListener("click", () => switchTab("video"));
+
+    const showResult = (ok, title, lines) => {
+      resultBox.removeClass("swb-hidden");
+      resultBox.empty();
+      resultBox.toggleClass("is-error", !ok);
+      resultBox.createDiv({ cls: "swb-import-res-head", text: title });
+      const pre = resultBox.createEl("pre", { cls: "swb-import-res-log" });
+      pre.setText(lines.join("\n"));
+    };
+
+    const renderHandoffTab = () => {
+      body.empty();
+      body.createDiv({
+        cls: "swb-muted-line",
+        text: "粘贴云端 AI 回复里的 `===WB_FILE: study-vault/... ===` 多文件代码块（或单篇带 YAML 笔记），也可选择 `.zip` / 本地文件夹路径。"
+      });
+
+      const txtInput = body.createEl("textarea", {
+        cls: "swb-import-textarea",
+        attr: { rows: "9", placeholder: "在此粘贴云端 AI 返回的多文件包或单篇 Markdown..." }
+      });
+
+      const pathRow = body.createDiv({ cls: "swb-import-row" });
+      const pathInput = pathRow.createEl("input", {
+        cls: "swb-import-input",
+        attr: { type: "text", placeholder: "或填入本地 .zip / 解压目录路径..." }
+      });
+      const filePicker = pathRow.createEl("input", { attr: { type: "file", accept: ".zip" } });
+      filePicker.style.display = "none";
+      const pickBtn = pathRow.createEl("button", { cls: "swb-dash-btn-secondary", text: "📂 选 .zip" });
+      pickBtn.addEventListener("click", () => filePicker.click());
+      filePicker.addEventListener("change", () => {
+        const f = filePicker.files && filePicker.files[0];
+        if (!f) return;
+        if (f.path) {
+          pathInput.value = f.path;
+        } else {
+          new Notice("请直接填写该 .zip 的完整本地路径");
+        }
+      });
+
+      const actions = body.createDiv({ cls: "swb-import-actions" });
+      const runBtn = actions.createEl("button", { cls: "swb-dash-btn-primary", text: "🚀 校验并合入知识库" });
+      runBtn.addEventListener("click", async () => {
+        const vaultBase = this.plugin.getVaultBasePath();
+        const wsRoot = this.plugin.getWorkspaceRoot();
+        const receiveScript = path.join(wsRoot, "pipeline", "receive.mjs");
+        if (!vaultBase || !fs.existsSync(receiveScript)) {
+          showResult(false, "❌ 找不到接收脚本", [`期望路径: ${receiveScript}`]);
+          return;
+        }
+
+        const pasted = txtInput.value.trim();
+        const filePath = pathInput.value.trim().replace(/^["']|["']$/g, "");
+        if (!pasted && !filePath) {
+          new Notice("请先粘贴云端输出文本，或填写 .zip / 目录路径");
+          return;
+        }
+
+        runBtn.disabled = true;
+        runBtn.setText("⏳ 校验并入库中...");
+        try {
+          const nodeExe = resolveNodeExe(wsRoot);
+          const args = [
+            receiveScript,
+            "--vault", vaultBase,
+            "--studio", path.join(wsRoot, "study-video-studio"),
+            "--json"
+          ];
+          let spawnOpts = { allowNonZeroExit: true };
+          if (pasted && !filePath) {
+            args.push("--stdin");
+            spawnOpts.stdinText = pasted;
+          } else {
+            args.push("--input", filePath);
+          }
+
+          const res = await this.plugin.runSpawnAsync(nodeExe, args, spawnOpts);
+          const trimmed = (res.stdout || "").trim();
+          let summary = null;
+          try { summary = JSON.parse(trimmed); } catch (_) {}
+          if (summary && Array.isArray(summary.landed)) {
+            const logLines = summary.landed.map((x) => `[${x.mode || x.action}] ${x.rel || x.output || ""}`);
+            for (const v of summary.validations || []) {
+              logLines.push("", `--- 质检 (${v.course}): ${v.ok ? "PASS" : "FAIL"} ---`, v.report);
+            }
+            if (summary.touchedStudio) {
+              logLines.push("", "🎬 检测到视频工程文件，请在 study-video-studio/engine 跑 tsc 与 validate_episode.py。");
+            }
+            const ok = res.code === 0 && summary.ok !== false;
+            showResult(ok, ok ? `✅ 成功落地 ${summary.landedCount} 项（已保留已有进度与手写笔记）` : "⚠️ 文件已落盘，但质检发现问题", logLines);
+            this.plugin.scheduleDashboardRefresh();
+            new Notice(ok ? `✅ 已导入 ${summary.landedCount} 项到知识库` : "⚠️ 已写入文件，请查看弹窗里的质检详情");
+          } else {
+            showResult(false, "❌ 入库失败", [(res.stderr || trimmed || "未知错误").trim()]);
+          }
+        } catch (err) {
+          showResult(false, "❌ 执行异常", [err.message || String(err)]);
+        } finally {
+          runBtn.disabled = false;
+          runBtn.setText("🚀 校验并合入知识库");
+        }
+      });
+    };
+
+    const renderVideoTab = () => {
+      body.empty();
+      body.createDiv({
+        cls: "swb-muted-line",
+        text: "粘贴 B 站合集 / YouTube 链接，3 秒免下载建立 Obsidian 课程并绑定内置播放器。"
+      });
+
+      const urlInput = body.createEl("input", {
+        cls: "swb-import-input",
+        attr: { type: "text", placeholder: "B 站或 YouTube 视频链接（如 https://www.bilibili.com/video/BV...）" }
+      });
+      const row2 = body.createDiv({ cls: "swb-import-row" });
+      const courseInput = row2.createEl("input", {
+        cls: "swb-import-input",
+        attr: { type: "text", placeholder: "课程目录 ID（英文，如 linear-algebra）" }
+      });
+      const titleInput = row2.createEl("input", {
+        cls: "swb-import-input",
+        attr: { type: "text", placeholder: "课程显示名称" }
+      });
+
+      const row3 = body.createDiv({ cls: "swb-import-row" });
+      const kindSelect = row3.createEl("select", { cls: "swb-import-select" });
+      kindSelect.createEl("option", { value: "knowledge", text: "kind: knowledge（理解课·盲点抽考）" });
+      kindSelect.createEl("option", { value: "skill", text: "kind: skill（实操课·动手任务）" });
+
+      const accentSelect = row3.createEl("select", { cls: "swb-import-select" });
+      for (const a of ["teal", "rose", "amber", "blue"]) {
+        accentSelect.createEl("option", { value: a, text: `配色: ${a}` });
+      }
+
+      const actions = body.createDiv({ cls: "swb-import-actions" });
+      const goBtn = actions.createEl("button", { cls: "swb-dash-btn-primary", text: "⚡ 3 秒直连建课" });
+      goBtn.addEventListener("click", async () => {
+        const vaultBase = this.plugin.getVaultBasePath();
+        const wsRoot = this.plugin.getWorkspaceRoot();
+        const script = path.join(vaultBase, "_scripts", "import_external_video.mjs");
+        const srcUrl = urlInput.value.trim();
+        const cId = courseInput.value.trim();
+        const cTitle = titleInput.value.trim() || cId;
+        if (!srcUrl || !cId) {
+          new Notice("请填写视频链接与课程目录 ID");
+          return;
+        }
+        goBtn.disabled = true;
+        goBtn.setText("⏳ 正在读取视频分 P 并建课...");
+        try {
+          const nodeExe = resolveNodeExe(wsRoot);
+          const args = [
+            script,
+            "--vault", vaultBase,
+            "--course", cId,
+            "--title", cTitle,
+            "--source", srcUrl,
+            "--online",
+            "--kind", kindSelect.value,
+            "--accent", accentSelect.value
+          ];
+          const res = await this.plugin.runSpawnAsync(nodeExe, args, { allowNonZeroExit: true });
+          if (res.code === 0) {
+            showResult(true, `✅ 已建课：${cTitle}`, [res.stdout.trim()]);
+            this.plugin.scheduleDashboardRefresh();
+            new Notice(`✅ 视频课 ${cTitle} 已加入驾驶舱！`);
+          } else {
+            showResult(false, "❌ 导入失败", [(res.stderr || res.stdout || "未知错误").trim()]);
+          }
+        } catch (err) {
+          showResult(false, "❌ 执行异常", [err.message || String(err)]);
+        } finally {
+          goBtn.disabled = false;
+          goBtn.setText("⚡ 3 秒直连建课");
+        }
+      });
+    };
+
+    renderHandoffTab();
+  }
+
+  onClose() {
+    this.contentEl.empty();
+  }
+}
+
 /* ==================== MAIN PLUGIN ==================== */
 module.exports = class StudyWorkbenchBridge extends Plugin {
   async onload() {
@@ -1263,6 +1529,12 @@ module.exports = class StudyWorkbenchBridge extends Plugin {
       name: "Open AI Study Companion sidebar",
       hotkeys: [{ modifiers: ["Ctrl", "Shift"], key: "a" }],
       callback: () => this.activateCompanionView()
+    });
+
+    this.addCommand({
+      id: "open-study-import-modal",
+      name: "Import AI deliverable or online video course",
+      callback: () => new StudyImportModal(this.app, this).open()
     });
 
     this.app.workspace.onLayoutReady(() => {
@@ -1467,7 +1739,8 @@ module.exports = class StudyWorkbenchBridge extends Plugin {
               let curUrl = "";
               try { curUrl = typeof webview.getURL === "function" ? webview.getURL() : ""; } catch (_) {}
               if (/^https:\/\/[^/]*\.bilibili\.com\//i.test(curUrl)) {
-                const fileCookies = parseBiliCookiesFile();
+                const ckPath = resolveBiliCookiesPath(this.getWorkspaceRoot(), this.getVaultBasePath());
+                const fileCookies = parseBiliCookiesFile(ckPath);
                 if (fileCookies.length > 0) {
                   didCookieFallback = true;
                   const injectedViaDoc = await this.injectBiliCookiesViaDocument(webview, fileCookies);
@@ -1577,13 +1850,14 @@ module.exports = class StudyWorkbenchBridge extends Plugin {
         const saved = this.captureVideoFrame(video, rawPath);
         this.syncContext(video, rawPath, true, badge, saved, sourcePath);
         if (saved) new Notice(`已截取当前画面 (${formatTime(video.currentTime)}) 供 AI 查看`);
-        else new Notice("截帧失败：请确认 D:\\agent\\tools\\ffmpeg.exe 可用");
+        else new Notice("截帧失败：请确认当前视频已加载或 ffmpeg 可用");
       });
 
       // Optional on-demand offline Whisper subtitle button (only shown if note has no timeline subtitles yet)
       const noteFile = sourcePath ? this.app.vault.getAbstractFileByPath(sourcePath) : null;
       const noteFm = this.getFrontmatter(noteFile);
-      if (noteFile && fs.existsSync(TRANSCRIBE_PY) && !hasSubtitleShots(noteFm.v11_dir)) {
+      const transcribePy = resolveTranscribePath(this.getWorkspaceRoot());
+      if (noteFile && transcribePy && fs.existsSync(transcribePy) && !hasSubtitleShots(noteFm.v11_dir)) {
         const btnSub = toolbar.createEl("button", { cls: "swb-btn", text: "🎙️ 生成字幕" });
         btnSub.addEventListener("click", (e) => {
           e.preventDefault();
@@ -2012,7 +2286,12 @@ module.exports = class StudyWorkbenchBridge extends Plugin {
     // Top tiny utility bar
     const topBar = root.createDiv({ cls: "swb-dash-topbar" });
     topBar.createSpan({ cls: "swb-dash-brand", text: "🎓 学习工作台 · 驾驶舱" });
-    const btnRefresh = topBar.createEl("button", { cls: "swb-mini-btn", text: "🔄 刷新看板" });
+    const topActions = topBar.createDiv({ cls: "swb-dash-actions" });
+    const btnImport = topActions.createEl("button", { cls: "swb-mini-btn swb-mini-primary", text: "📥 导入" });
+    btnImport.addEventListener("click", () => {
+      new StudyImportModal(this.app, this).open();
+    });
+    const btnRefresh = topActions.createEl("button", { cls: "swb-mini-btn", text: "🔄 刷新看板" });
     btnRefresh.addEventListener("click", () => {
       this.renderDashboardInto(container);
       new Notice("看板已刷新");
@@ -2292,8 +2571,30 @@ module.exports = class StudyWorkbenchBridge extends Plugin {
     document.body.appendChild(svg);
   }
 
+  getWorkspaceRoot() {
+    if (this.settings && this.settings.workspaceRoot && fs.existsSync(this.settings.workspaceRoot)) {
+      return this.settings.workspaceRoot;
+    }
+    return deriveWorkspaceRoot(this.getVaultBasePath());
+  }
+
   async loadSettings() {
     this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+    const root = deriveWorkspaceRoot(this.getVaultBasePath());
+    if (!this.settings.workspaceRoot || !fs.existsSync(this.settings.workspaceRoot)) {
+      this.settings.workspaceRoot = root;
+    }
+    if (!this.settings.skillsDir || !fs.existsSync(this.settings.skillsDir)) {
+      this.settings.skillsDir = path.join(this.settings.workspaceRoot, ".agents", "skills");
+    }
+    if (!this.settings.envFallbackPath || !fs.existsSync(this.settings.envFallbackPath)) {
+      const candidates = [
+        path.join(this.settings.workspaceRoot, ".env"),
+        path.join(this.settings.workspaceRoot, "learning-lab-v2", ".env")
+      ];
+      const hit = candidates.find((p) => fs.existsSync(p));
+      if (hit) this.settings.envFallbackPath = hit;
+    }
   }
 
   async saveSettings() {
@@ -2334,7 +2635,7 @@ module.exports = class StudyWorkbenchBridge extends Plugin {
 
   isSafeWorkspacePath(targetPath) {
     const resolved = path.resolve(targetPath).toLowerCase();
-    const root = path.resolve(this.settings.workspaceRoot || "d:\\agent").toLowerCase();
+    const root = path.resolve(this.getWorkspaceRoot()).toLowerCase();
     return resolved.startsWith(root);
   }
 
@@ -2342,15 +2643,15 @@ module.exports = class StudyWorkbenchBridge extends Plugin {
     try {
       if (name === "read_local_file") {
         const p = args.file_path || "";
-        if (!this.isSafeWorkspacePath(p)) return "错误：仅允许读取工作区 d:\\agent 内的文件";
+        if (!this.isSafeWorkspacePath(p)) return `错误：仅允许读取工作区 ${this.getWorkspaceRoot()} 内的文件`;
         if (!fs.existsSync(p)) return `文件不存在: ${p}`;
         const maxChars = Number(args.max_chars) || 6000;
         const content = fs.readFileSync(p, "utf8");
         return content.length > maxChars ? content.slice(0, maxChars) + "\n...(已截断)" : content;
       }
       if (name === "list_local_dir") {
-        const p = args.dir_path || this.settings.workspaceRoot;
-        if (!this.isSafeWorkspacePath(p)) return "错误：仅允许浏览工作区 d:\\agent 内的目录";
+        const p = args.dir_path || this.getWorkspaceRoot();
+        if (!this.isSafeWorkspacePath(p)) return `错误：仅允许浏览工作区 ${this.getWorkspaceRoot()} 内的目录`;
         if (!fs.existsSync(p)) return `目录不存在: ${p}`;
         const entries = fs.readdirSync(p, { withFileTypes: true }).slice(0, 60);
         return entries.map((e) => (e.isDirectory() ? `[DIR] ${e.name}` : e.name)).join("\n");
@@ -2572,10 +2873,11 @@ module.exports = class StudyWorkbenchBridge extends Plugin {
   }
 
   async ensureBiliSessionCookies() {
-    const cookies = parseBiliCookiesFile();
+    const ckPath = resolveBiliCookiesPath(this.getWorkspaceRoot(), this.getVaultBasePath());
+    const cookies = parseBiliCookiesFile(ckPath);
     if (!cookies.length) return { injected: false, count: 0 };
     try {
-      const stat = fs.statSync(BILI_COOKIES_FILE);
+      const stat = fs.statSync(ckPath);
       if (this.biliCookiesMtime && stat.mtimeMs === this.biliCookiesMtime) {
         return { injected: true, count: cookies.length };
       }
@@ -2646,7 +2948,7 @@ module.exports = class StudyWorkbenchBridge extends Plugin {
           onlineTagEl.setText("⚠️ B站未登录");
           onlineTagEl.addClass("swb-online-tag-warn");
           onlineTagEl.removeClass("swb-online-tag-ok");
-          onlineTagEl.title = "点击「🖥️ 网页模式」扫码登录，或检查 D:\\agent\\tools\\bili-cookies.txt";
+          onlineTagEl.title = "点击「🖥️ 网页模式」扫码登录，或配置工作区 tools/bili-cookies.txt";
         }
       }
       if (!info.isLogin && badgeEl) {
@@ -2923,11 +3225,17 @@ module.exports = class StudyWorkbenchBridge extends Plugin {
     }
   }
 
-  runSpawnAsync(cmd, args, { onStderrLine, onStdoutLine } = {}) {
+  runSpawnAsync(cmd, args, { stdinText, onStderrLine, onStdoutLine, allowNonZeroExit = false } = {}) {
     return new Promise((resolve, reject) => {
       const child = spawn(cmd, args, {
         windowsHide: true,
-        env: { ...process.env, PYTHONUTF8: "1", PYTHONIOENCODING: "utf-8" }
+        env: {
+          ...process.env,
+          PYTHONUTF8: "1",
+          PYTHONIOENCODING: "utf-8",
+          STUDY_WORKBENCH_ROOT: this.getWorkspaceRoot(),
+          STUDY_VAULT_ROOT: this.getVaultBasePath() || ""
+        }
       });
       let stdout = "";
       let stderr = "";
@@ -2955,9 +3263,13 @@ module.exports = class StudyWorkbenchBridge extends Plugin {
       });
       child.on("error", (err) => reject(err));
       child.on("close", (code) => {
-        if (code === 0) resolve({ stdout, stderr });
+        if (code === 0 || allowNonZeroExit) resolve({ code, stdout, stderr });
         else reject(new Error(stderr.trim().split(/\r?\n/).slice(-3).join(" | ") || `退出码 ${code}`));
       });
+      if (typeof stdinText === "string" && child.stdin) {
+        child.stdin.write(stdinText, "utf8");
+        child.stdin.end();
+      }
     });
   }
 
@@ -3043,9 +3355,10 @@ module.exports = class StudyWorkbenchBridge extends Plugin {
     const course = fm.course || (file.parent ? file.parent.name : "misc");
     const epId = fm.episode_id || file.basename;
     const v11Dir = fm.v11_dir || path.join(base, "01_Courses", course, ".meta", epId);
-    const outDir = path.join(VIDEO_CACHE_ROOT, course);
+    const wsRoot = this.getWorkspaceRoot();
+    const outDir = path.join(resolveVideoCacheDir(wsRoot), course);
     fs.mkdirSync(outDir, { recursive: true });
-    const pyExe = resolvePythonExe();
+    const pyExe = resolvePythonExe(wsRoot);
 
     this.downloadingPaths.add(key);
     if (btnEl) { btnEl.disabled = true; btnEl.setText("⏳ 下载高清中..."); }
@@ -3100,8 +3413,9 @@ module.exports = class StudyWorkbenchBridge extends Plugin {
           "-o", outTpl,
           online.originalUrl
         ];
-        if (fs.existsSync("D:\\agent\\tools\\ffmpeg.exe")) {
-          ytdlpArgs.splice(2, 0, "--ffmpeg-location", "D:\\agent\\tools\\ffmpeg.exe");
+        const localFf = path.join(wsRoot, "tools", "ffmpeg.exe");
+        if (fs.existsSync(localFf)) {
+          ytdlpArgs.splice(2, 0, "--ffmpeg-location", localFf);
         }
         await this.runSpawnAsync(pyExe, ytdlpArgs);
         mp4Path = path.join(outDir, `${epId}.mp4`);
@@ -3153,8 +3467,11 @@ module.exports = class StudyWorkbenchBridge extends Plugin {
     new Notice(`开始用本地离线 Whisper 为 ${epId} 生成时间轴字幕...`);
 
     try {
-      const pyExe = resolvePythonExe();
-      await this.runSpawnAsync(pyExe, [TRANSCRIBE_PY, videoAbsPath, "--model", "small", "--out", srtPath]);
+      const wsRoot = this.getWorkspaceRoot();
+      const pyExe = resolvePythonExe(wsRoot);
+      const transcribePy = resolveTranscribePath(wsRoot);
+      if (!transcribePy || !fs.existsSync(transcribePy)) throw new Error("找不到 tools/transcribe.py");
+      await this.runSpawnAsync(pyExe, [transcribePy, videoAbsPath, "--model", "small", "--out", srtPath]);
       if (!fs.existsSync(srtPath)) throw new Error("未生成字幕文件");
       const segs = parseSrtText(fs.readFileSync(srtPath, "utf8"));
       if (!segs.length) throw new Error("字幕识别结果为空");
@@ -3215,9 +3532,10 @@ module.exports = class StudyWorkbenchBridge extends Plugin {
       const framesDir = path.join(base, ".workbench", "frames");
       if (!fs.existsSync(framesDir)) fs.mkdirSync(framesDir, { recursive: true });
       const outPath = path.join(framesDir, "current.jpg");
+      const wsRoot = this.getWorkspaceRoot();
       const candidates = [
-        "D:\\agent\\tools\\ffmpeg.exe",
-        "D:\\agent\\ffmpeg\\ffmpeg-9.0.2-essentials_build\\bin\\ffmpeg.exe",
+        path.join(wsRoot, "tools", "ffmpeg.exe"),
+        path.join(wsRoot, "ffmpeg", "ffmpeg-9.0.2-essentials_build", "bin", "ffmpeg.exe"),
         "ffmpeg"
       ];
       const bin = candidates.find((c) => c === "ffmpeg" || fs.existsSync(c));

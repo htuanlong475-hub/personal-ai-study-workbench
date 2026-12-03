@@ -6,6 +6,10 @@
  */
 import fs from "fs";
 import path from "path";
+import { fileURLToPath } from "url";
+
+const DEFAULT_VAULT_ROOT = process.env.STUDY_VAULT_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const WORKBENCH_ROOT = process.env.STUDY_WORKBENCH_ROOT || path.resolve(DEFAULT_VAULT_ROOT, "..");
 
 const args = {};
 for (let i = 2; i < process.argv.length; i++) {
@@ -18,8 +22,8 @@ for (let i = 2; i < process.argv.length; i++) {
 
 const courseId = args.course;
 const courseTitle = args.title || courseId;
-const legacyRoot = args.from || `d:\\agent\\learning-lab-v2\\knowledge\\${courseId}`;
-const vaultRoot = args.vault || "d:\\agent\\study-vault";
+const legacyRoot = args.from || path.join(WORKBENCH_ROOT, "learning-lab-v2", "knowledge", courseId || "");
+const vaultRoot = args.vault || DEFAULT_VAULT_ROOT;
 const dst = path.join(vaultRoot, "01_Courses", courseId);
 
 if (!courseId || !fs.existsSync(legacyRoot)) {

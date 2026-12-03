@@ -1,0 +1,13 @@
+{
+  "name": "personal-ai-study-workbench",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Unified Personal AI Study Workbench: Raw Intake -> Cloud/Local Processing -> Obsidian Knowledge Vault & Study Video Studio",
+  "scripts": {
+    "intake": "python pipeline/intake.py",
+    "receive": "node pipeline/receive.mjs",
+    "validate:text": "node study-vault/_scripts/validate_text_course.mjs --all",
+    "import:video": "node study-vault/_scripts/import_external_video.mjs",
+    "import:v11": "node study-vault/_scripts/import_v11_course.mjs"
+  }
+}

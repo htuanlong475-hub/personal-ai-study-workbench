@@ -1,0 +1,19 @@
+# Lightweight Python dependencies for Study Workbench unified pipeline (import -> extract -> KB)
+# Install: pip install -r pipeline/requirements.txt
+
+# Document extraction (PDF, PPTX, DOCX, EPUB, Web HTML)
+pymupdf>=1.24.0
+python-pptx>=0.6.23
+python-docx>=1.1.0
+ebooklib>=0.18
+beautifulsoup4>=4.12.0
+trafilatura>=1.8.0
+lxml>=5.0.0
+PyYAML>=6.0
+Pillow>=10.0.0
+
+# Media fetch, remux & offline transcription (zero external ffmpeg crash on Windows sandboxes)
+yt-dlp>=2024.10.0
+av>=12.0.0
+faster-whisper>=1.0.0
+opencc-python-reimplemented>=0.1.7

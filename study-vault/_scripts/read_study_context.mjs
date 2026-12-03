@@ -10,7 +10,10 @@
  */
 import fs from "fs";
 import path from "path";
+import { fileURLToPath } from "url";
 import { execFileSync } from "child_process";
+
+const DEFAULT_VAULT_ROOT = process.env.STUDY_VAULT_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const args = process.argv.slice(2);
 const wantFrame = args.includes("--frame");
@@ -18,7 +21,7 @@ const secIdx = args.indexOf("--sec");
 const overrideSec = secIdx !== -1 ? Number(args[secIdx + 1]) : null;
 const windowSec = 18;
 
-const vaultRoot = "d:\\agent\\study-vault";
+const vaultRoot = DEFAULT_VAULT_ROOT;
 const ctxFile = path.join(vaultRoot, ".workbench", "live-context.json");
 
 if (!fs.existsSync(ctxFile)) {
@@ -73,10 +76,13 @@ if (ctx.v11Dir) {
   }
 }
 
-// Frame lookup: prefer Obsidian canvas-captured current.png, fallback to ffmpeg
-const liveFrame = path.join(vaultRoot, ".workbench", "frames", "current.png");
-if (fs.existsSync(liveFrame)) {
-  result.capturedFrame = liveFrame;
+// Frame lookup: prefer Obsidian canvas-captured current.jpg/current.png, fallback to ffmpeg
+const liveFrameJpg = path.join(vaultRoot, ".workbench", "frames", "current.jpg");
+const liveFramePng = path.join(vaultRoot, ".workbench", "frames", "current.png");
+if (fs.existsSync(liveFrameJpg)) {
+  result.capturedFrame = liveFrameJpg;
+} else if (fs.existsSync(liveFramePng)) {
+  result.capturedFrame = liveFramePng;
 } else if (wantFrame && ctx.videoPath && fs.existsSync(ctx.videoPath)) {
   const framesDir = path.join(vaultRoot, ".workbench", "frames");
   fs.mkdirSync(framesDir, { recursive: true });

@@ -1,82 +1,95 @@
-# Personal AI Study Workbench · 个人 AI 学习工作台 v3.5
+# Personal AI Study Workbench · 个人 AI 学习工作台 v4.0
 
-> 一套集 **「多学科教学动画自动生成 + 原厂动效检阅台 + Obsidian 沉浸学习驾驶舱 + 纯文本分级阅读规范 + 流式 AI 伴读与手机端离线学习包」** 于一体的完整本地工作台系统。
+> 一套打通 **「原始资料全格式导入 → 云端 AI / 本地四路智能加工 → 无损合入 Obsidian 知识库与驾驶舱 → 多学科教学动画生成」** 的一体化学伴工作台。
 
 ---
 
-## 一、系统扩展后全景架构
+## 一、三步端到端工作流（专为云端 AI + Obsidian 设计）
 
 ```text
-personal-ai-study-workbench/
-├── study-vault/                       # 1. Obsidian 学习控制台与知识库
-│   ├── 00_Dashboard/                  #    学习总览驾驶舱 + 系统全景活手册
-│   ├── 01_Courses/                    #    全 8 门课程（含基础/进阶双版配对、视频课、技能课）
-│   ├── _scripts/                      #    B站 PyAV 拉取、外部/V11/动效入库、纯文本自动质检
-│   ├── _templates/                    #    纯文本课 / 视频课 YAML 标准模板
-│   └── .obsidian/plugins/
-│       └── study-workbench-bridge/    #    自研插件（双模播放器、驾驶舱、原生 SSE 流式 AI 伴读）
-│
-├── study-video-studio/                # 2. v3.5 去 AI 卡片味 · 多学科教学动画统一工厂
-│   ├── core/docs/                     #    极简 3 页云端协议 + 反 AI 味宪法 + 词语力学路由表
-│   ├── packs/{bio,math,psych}/        #    三科专属风格与组件（奶油包豪斯 / 无框3b1b / 暖白期刊）
-│   ├── scripts/build_cloud_bundle.py  #    双模打包器（单科合体版 + 1 通用 3 专属拆分版）
-│   ├── engine/                        #    Remotion 4.0.548 + GSAP 3.15.1 + @remotion/paths + KaTeX
-│   ├── dist/                          #    7 个开箱即用的云端 AI `.zip` 交付包 + 上传指南
-│   └── workspace/
-│       ├── motion_research/           #    8 个开源动效/视频引擎深度调研报告
-│       ├── motion_decision_studio.html#    瑞士编辑部风格动效选型决策台
-│       ├── *_contact_sheet.png        #    无框 3b1b / Nature Editorial 标杆实渲抽帧拼图
-│       └── upstream_showcases/        #    原厂真片放映厅 + 通用 14 核 & 三科专属组件实景 HTML
-│
-├── .agents/skills/                    # 3. 配套 5 大工作台专属 Agent Skills
-│   ├── study-workbench-system/        #    全栈系统总索引
-│   ├── study-companion/               #    反焦虑伴读、3 分钟收尾与盲点抽考规则
-│   ├── study-text-lesson/             #    ≤5,500 字 AI 全可见纯文本教学规范
-│   ├── video-triage/                  #    抖音/B站音画交叉速读分诊
-│   └── gsv-tts/                       #    本机 CPU GPT-SoVITS 23 角色配音闭环
-│
-├── tools/transcribe.py                # 4. 本机 faster-whisper 离线字幕转写桥接
-├── exports/                           # 5. 手机端离线 Obsidian + 对话 AI 伴读资料包（全 8 课）
-└── sync_from_local.py                 # 6. 一键从本地工作区增量同步并自动脱敏脚本
+[1. 原始资料导入]             [2. 云端 AI 四路加工]              [3. 知识库无损落地]
+pipeline/intake.py     ──▶    AGENTS.md (GitHub 总入口)   ──▶   pipeline/receive.mjs
+PDF/PPTX/DOCX/EPUB/URL        ├─ 01_video_triage (15s速读)       + Obsidian 驾驶舱「📥 导入」
+B站/YouTube/抖音/本地MP4       ├─ 02_external_video (3秒直连)     ├─ _inbox/ (速读笔记)
+自动抽文 + 扫描检测 + 关键帧    ├─ 03_text_and_concepts (≤5500字)  ├─ 01_Courses/ (保进度/保笔记)
+                              └─ 04_video_studio (3科动画包)     └─ 02_Concepts/ (原子概念卡+索引)
+```
+
+### 给云端 AI 的标准启动词（直接复制发送）
+
+把本仓库 GitHub 地址与你导出的资料（或 `pipeline/intake.py` 生成的 `source.md`）一起发给任意云端 AI（Claude / ChatGPT / Gemini / Codex）：
+
+```text
+请先读取仓库根目录的 `AGENTS.md`，按里面的「30 秒四路分诊规则」先判断下面这份资料应该走哪一条线，再只读取对应 `pipeline/specs/` 里的规范与模板。处理完成后，请按 `AGENTS.md` 第四步的 `===WB_FILE: study-vault/... ===` 多文件代码块（或 `.zip` 包）交还给我，方便我一键导入 Obsidian。
 ```
 
 ---
 
-## 二、近期核心扩展特性（v3.3 → v3.5）
+## 二、仓库全景结构
 
-1. **视频工厂去“AI 卡片味”与“零大段文字”电影化升级**
-   - 底层接入真实 **`gsap 3.15.1`**、**`@remotion/paths`**、**`@remotion/noise`**，重构通用 **4 层 14 核 + 6 逻辑模板**（`ThemeTokenContext` 三科无框自动换肤、`SplitMaskText`、`RoughAnnotation`、`CameraRig`/`CameraCut`、`SignalBeam`、`MorphPath`、`StageGrain`/`LightLeakOverlay`）。
-   - 全舞台支持 `showSubtitle?: boolean`；中段画面取消笨重标题栏与大段阅读文字，抽象机制采用 **2–6 字核心词 + 逻辑动效**（词语力学）驱动。
-   - 重做 `Math-Demo-E01`（无框 3b1b 黑板）与 `Psych-Demo-E01`（Nature 暖白期刊）标杆并实渲 Contact Sheet 验证。
-2. **双模云端交付包（`study-video-studio/dist/`）**
-   - **单包即拖即用版**：`StudyVideoStudio_{Math,Psych,Bio}_CloudBundle.zip`（适合拖进临时云端对话窗口直接运行 `tsc` 校验）。
-   - **模块化拆分版（`dist/split/`）**：`1 个通用精华 Core.zip + 3 个学科专属 Pack.zip`（适合 Claude / ChatGPT Projects 或 Gemini Gem 常驻底座）。
-3. **纯文本阅读与基础/进阶双版本体系**
-   - 确立 [`study-text-lesson`](.agents/skills/study-text-lesson/SKILL.md) 规范与自动化质检 [`validate_text_course.mjs`](study-vault/_scripts/validate_text_course.mjs)（严控 `≤ 5,500` 字符、公式人话译注、反剧透折叠自检）。
-   - 完成计算认知课程全 8 课 **Stage 1 基础速通版**（`motor-adaptation-foundations`）与 **Stage 2 进阶硬核与复试版**（`motor-adaptation-advanced`）双向配对，附带 `exports/` 手机阅读学习包。
-4. **原厂样片放映厅 & 组件实景展厅**
-   - 收录 8 大开源动效/引擎源码调研报告与实时 `GSAP 3.15.1` 通用/三科实景检阅页。
+```text
+personal-ai-study-workbench/
+├── AGENTS.md / CLAUDE.md              # ★ 云端 AI 单一总指挥入口（先读 1 页分诊，按需深读）
+├── package.json                       # 快捷 npm scripts (intake / receive / validate:text)
+├── pipeline/                          # ★ 一体化「导入 → 分诊 → 接包 → 校验」引擎
+│   ├── intake.py                      #   统一预处理器：PDF(扫描检测/OCR)/PPTX/DOCX/EPUB/URL/视频
+│   ├── receive.mjs                    #   统一接收器：支持 .zip / 目录 / ===WB_FILE:===，保进度与笔记
+│   ├── paths.py / paths.mjs           #   跨平台相对路径解析（零用户硬编码路径）
+│   ├── requirements.txt               #   轻量采集依赖（扫描 OCR 另见 requirements-ocr.txt）
+│   ├── adapters/                      #   doc_extract / web_extract / media_fetch / concept_cards
+│   └── specs/                         #   01_video_triage / 02_external_video / 03_text_and_concepts / 04_video_studio
+│
+├── study-vault/                       # Obsidian 学习控制台与知识库
+│   ├── 00_Dashboard/                  #   学习总览驾驶舱 + 系统全景活手册 v4.0
+│   ├── 01_Courses/                    #   全 8 门双版/视频/实操课程
+│   ├── 02_Concepts/                   #   跨课原子概念库 + 自动索引 00_概念索引.md
+│   ├── _inbox/                        #   视频速读分诊收件箱
+│   ├── _scripts/                      #   B站 PyAV 拉取 / 外部课直连 / V11入库 / 纯文本自动质检
+│   ├── _templates/                    #   纯文本课 / 视频课标准模板
+│   └── .obsidian/plugins/study-workbench-bridge/  # 自研插件（含驾驶舱「📥 导入」双模弹窗 & 流式 AI 伴读）
+│
+├── study-video-studio/                # 多学科教学动画工厂（Core + math/psych/bio 三科包 + dist/split）
+├── .agents/skills/                    # 6 大工作台专属 Skills（含一体化调度 study-ingest）
+├── tools/                             # 离线 Whisper 转写 (transcribe.py) & 抖音 CDP 适配器
+├── exports/                           # 手机端离线阅读 + 对话版 AI 伴读资料包
+└── sync_from_local.py                 # 一键增量同步并自动脱敏推仓脚本
+```
 
 ---
 
-## 三、快速上手与本地还原
+## 三、快速上手
 
-1. **安装视频引擎依赖**：
-   ```powershell
-   cd study-video-studio/engine
-   npm install
-   npx tsc --noEmit
-   ```
-2. **启用 Obsidian 工作台**：
-   - 用 Obsidian 打开 `study-vault/` 目录，允许社区插件（`community-plugins.json` 中已声明 `homepage`、`dataview`、`recent-files-obsidian`、`obsidian-excalidraw-plugin` 与自研 `study-workbench-bridge`）。
-   - 将 `study-vault/.obsidian/plugins/study-workbench-bridge/data.example.json` 复制为 `data.json` 并填入你自己的兼容 OpenAI 接口与 Key。
-3. **还原原厂样片放映厅第三方素材（可选）**：
-   - 在 `study-video-studio/workspace/upstream_showcases/real-gsap/` 运行 `npm install` 即可激活真实本地 `GSAP 3.15.1` 插件给所有交互预览页供电。
+### 1. 安装统一导入/接包依赖（Python 3.9+ & Node.js 20+）
+```bash
+pip install -r pipeline/requirements.txt
+```
+> 若本地需离线对纯扫描版 PDF 做文字 OCR，另装 `pip install -r pipeline/requirements-ocr.txt`；否则 `intake.py` 会自动导出扫描页 PNG，直接交给多模态云端 AI 识图即可。
+
+### 2. 一键提取任意原始资料
+```bash
+python pipeline/intake.py "path/to/lecture.pdf"
+python pipeline/intake.py "https://www.bilibili.com/video/BV..." --skip-download
+python pipeline/intake.py "https://example.com/article"
+```
+输出干净的 `source.md` 与 `intake_manifest.json`（在 `video-cache/intake/<slug>/`），直接发给云端 AI。
+
+### 3. 一键把云端 AI 成品导入 Obsidian 知识库
+- **图形界面**：打开 Obsidian 首页驾驶舱 → 点右上角 **`📥 导入`** → 粘贴云端 AI 回复的多文件代码块（或选 `.zip`）→ 自动校验并无损合入，立即刷新课程卡片与盲点。
+- **命令行**：
+  ```bash
+  node pipeline/receive.mjs --input handoff.zip
+  # 或管道读取粘贴文本
+  node pipeline/receive.mjs --stdin < handoff.txt
+  ```
+
+### 4. 配置 Obsidian 内置 AI 伴读与插件
+- 用 Obsidian 打开 `study-vault/`，允许社区插件（`study-workbench-bridge` 等）。
+- 将 `study-vault/.obsidian/plugins/study-workbench-bridge/data.example.json` 复制为 `data.json`，填入你的 OpenAI 兼容接口与 Key。
 
 ---
 
-## 四、安全与仓库边界声明
+## 四、安全与公开仓库边界
 
-- 本公开仓库已通过自动化安全与体积过滤（见 `.gitignore` 与 `sync_from_local.py`）：
-  - **已彻底剔除**插件真实 API Key（`data.json` 已脱敏为 `data.example.json`）、`.env`、B 站 Cookies（`bili-cookies.txt`）及 Obsidian 本地运行态 `.workbench/`。
-  - **已忽略** `node_modules/`、本地渲染完成的数 GB MP4/WAV 视频音频文件以及第三方克隆展示仓库。
+- 本仓库通过 `.gitignore` 与 `sync_from_local.py` **严格拦截**：
+  - 所有个人 API Key（`data.json` 脱敏为 `data.example.json`）、`.env`、B 站登录态 `bili-cookies.txt`、Obsidian `.workbench/` 本地运行态；
+  - 私人/版权原始文档与音视频缓存（`video-cache/`、`*.pdf`、`*.mp4`、`*.pptx`、`*.docx`、`*.epub`、`*.wav` 等）。

@@ -17,15 +17,42 @@
  *   node import_external_video.mjs --course my-local --title "本地课程" --source "D:\videos\lesson01.mp4" --kind skill --transcribe
  */
 import fs from "fs";
+import os from "os";
 import path from "path";
+import { fileURLToPath } from "url";
 import { execFileSync } from "child_process";
 
-const PYTHON_EXE = "C:\\Users\\Mechrevo\\AppData\\Local\\Programs\\Python\\Python39\\python.exe";
-const TOOLS_DIR = "D:\\agent\\tools";
-const YT_DLP = path.join(TOOLS_DIR, "yt-dlp.exe");
-const BILI_FETCH_PY = path.join("d:\\agent\\study-vault\\_scripts", "bili_fetch.py");
+const __filename = fileURLToPath(import.meta.url);
+const SCRIPT_DIR = path.dirname(__filename);
+const DEFAULT_VAULT_ROOT = process.env.STUDY_VAULT_ROOT || path.resolve(SCRIPT_DIR, "..");
+const WORKBENCH_ROOT = process.env.STUDY_WORKBENCH_ROOT || path.resolve(DEFAULT_VAULT_ROOT, "..");
+const TOOLS_DIR = process.env.STUDY_TOOLS_DIR || path.join(WORKBENCH_ROOT, "tools");
+const BILI_FETCH_PY = path.join(SCRIPT_DIR, "bili_fetch.py");
 const TRANSCRIBE_PY = path.join(TOOLS_DIR, "transcribe.py");
-const VIDEO_STORE_ROOT = "D:\\agent\\video-cache\\study-imports";
+const VIDEO_STORE_ROOT = process.env.STUDY_CACHE_ROOT
+  ? path.join(process.env.STUDY_CACHE_ROOT, "study-imports")
+  : path.join(WORKBENCH_ROOT, "video-cache", "study-imports");
+const YT_DLP = fs.existsSync(path.join(TOOLS_DIR, "yt-dlp.exe"))
+  ? path.join(TOOLS_DIR, "yt-dlp.exe")
+  : "yt-dlp";
+
+function resolvePythonExe() {
+  const envPy = process.env.STUDY_PYTHON || process.env.PYTHON_EXE;
+  if (envPy && fs.existsSync(envPy)) return envPy;
+  const cands = [
+    path.join(WORKBENCH_ROOT, ".venv", process.platform === "win32" ? "Scripts\\python.exe" : "bin/python"),
+    path.join(os.homedir(), "AppData", "Local", "Programs", "Python", "Python39", "python.exe"),
+    "python3",
+    "python"
+  ];
+  for (const c of cands) {
+    if (c === "python" || c === "python3") {
+      try { execFileSync(c, ["--version"], { stdio: "ignore" }); return c; } catch (_) {}
+    } else if (fs.existsSync(c)) return c;
+  }
+  return "python";
+}
+const PYTHON_EXE = resolvePythonExe();
 
 function parsePageSelection(spec, total) {
   if (!spec || spec === "1") return [1];
@@ -288,7 +315,7 @@ function updateCourseOverview({ vaultRoot, courseId, courseTitle, kind, accent, 
           "",
           "> **继续按需导入后续分P**：对我说「导入这门课的 P02–P04」，或运行：",
           "> ```powershell",
-          `> node "d:\\agent\\study-vault\\_scripts\\import_external_video.mjs" --course ${courseId} --title "${courseTitle}" --source "${sourceUrl}" --pages 2-4 --transcribe`,
+          `> node study-vault/_scripts/import_external_video.mjs --course ${courseId} --title "${courseTitle}" --source "${sourceUrl}" --pages 2-4 --transcribe`,
           "> ```"
         ]
       : []),
@@ -468,7 +495,7 @@ async function importLocalMedia({ source, epPrefix, wantTranscribe, whisperModel
 
 async function main() {
   const args = parseArgs(process.argv);
-  const vaultRoot = args.vault || "d:\\agent\\study-vault";
+  const vaultRoot = args.vault || DEFAULT_VAULT_ROOT;
   const courseId = args.course;
   const source = args.source;
   const courseTitle = args.title || courseId;
