@@ -161,8 +161,23 @@ for (const epId of epDirs) {
     ? scriptData.closureSeeds.practiceTask.trim()
     : "";
 
-  // V5.1: pure-text structured reading lecture (readingNote) for video-free reading mode
-  const readingNote = typeof scriptData.readingNote === "string" ? scriptData.readingNote.trim() : "";
+  // Pure-text structured reading lecture: prefer standalone 01_文稿/reading_note.md (decoupled from script),
+  // fallback to legacy scriptData.readingNote for backward compatibility.
+  let readingNote = "";
+  const readingNoteCandidates = [
+    path.join(epPath, "01_文稿", "reading_note.md"),
+    path.join(epPath, "01_文稿", "04_reading_note.md"),
+  ];
+  for (const rnPath of readingNoteCandidates) {
+    if (fs.existsSync(rnPath)) {
+      const rawRn = fs.readFileSync(rnPath, "utf8").replace(/^\uFEFF/, "");
+      readingNote = rawRn.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "").trim();
+      if (readingNote) break;
+    }
+  }
+  if (!readingNote && typeof scriptData.readingNote === "string") {
+    readingNote = scriptData.readingNote.trim();
+  }
   const readingNoteBlock = readingNote
     ? [
         "---",

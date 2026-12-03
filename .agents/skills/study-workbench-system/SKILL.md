@@ -62,15 +62,12 @@ description: Personal AI Study Workbench（学习工作台 v3）全栈系统全�
 | **外部视频导入与 B 站拉取** | `study-vault\_scripts\import_external_video.mjs` & `bili_fetch.py` | `--online` 为 3 秒免下载直连；自动按环境变量/相对路径查找 Cookies 与 Python，无硬编码本机路径。 |
 | **本机离线转写 / AI 速读** | `tools\transcribe.py` / `video-triage` | `faster-whisper` 本地转 `.srt`，或交由 Obsidian 播放器 `🎙️ 生成字幕` 一键触发。 |
 
-### 子系统 3：纯文本阅读教学规范（正式 Skill + 自动质检）
+### 子系统 3：统一纯文本阅读讲义规范（意图式心法 + 轻接口校验）
 
-- **权威生产 Skill**：`d:\agent\.agents\skills\study-text-lesson\SKILL.md`（统一覆盖独立纯文本课、视频课 `readingNote` 与 `video-triage` 速读稿三端排版语法）。
-- **核心约束与自动化质检**：
-  - 居中 `740px` 书页（`cssclasses: [study-reading]`），**单课全文严控 `≤ 5,500` 字符**（确保右侧 AI 伴读 6,000 字窗口完整可见不截断）；
-  - 强制正文三件套：① 每条公式 `$$...$$` 下必附人话总读法与符号释义；② 首现术语写 `中文全称（简称）` 或大白话短释；③ 表格/编号/Mermaid/ASCII 替代大段纯文字墙；
-  - 严格双轨收束：`kind: knowledge` 不留动手作业（`practice_task: ""` + `> [!note]-` 防剧透折叠自检）；`kind: skill` 只留 1 个 5–15 分钟动手任务并与 YAML `practice_task` 同步上驾驶舱；
-  - 模板：`d:\agent\study-vault\_templates\text-lesson.md`；质检脚本：`node "d:\agent\study-vault\_scripts\validate_text_course.mjs" <课程目录>`。
-- **参考样板**：`motor-adaptation-foundations` & `motor-adaptation-advanced`（全 8 课 Stage 1/2 双版本配对新规满分样板）、`feishu-foreign-trade`（外贸技能课）、`ccn-8week-roadmap`（硬核科研通关课）、`mei-hua-yi-shu`（古籍精读课）。
+- **唯一统一心法**：`d:\agent\.agents\skills\study-text-lesson\SKILL.md`、`d:\agent\pipeline\specs\03_text_and_concepts.md` 与视频工厂 `d:\agent\study-video-studio\core\docs\04_1_纯文本精读讲义规范.md` 共用同一套大白话意图式创作心法——开头给“这节课的地图”（在课程中的位置/解决的问题/主干思路）→ 大白话直觉引出术语和公式（公式配人话翻译 + 符号释义 + **代一组简单具体数字算一遍** + **适用边界或反例**）→ 对比/流程优先表格与简图、长推导折进 `> [!note]-` → 文末留 1–2 道折叠小问题检验核心机制与边界。
+- **视频链路解耦**：在 `study-video-studio` 中，纯文本精读讲义放在 **分集策划表（`04_0_分集策划表.md`）拍板之后** 独立产出到 `workspace/<ChXX>/<EpId>/01_文稿/reading_note.md`，与后续视频讲解稿台词（`04_script.json`）解耦；`import_v11_course.mjs` 优先读取独立 `reading_note.md` 并向后兼容旧版 `scriptData.readingNote`。
+- **软件技术接口小约定**：居中 `740px` 书页（`cssclasses: [study-reading]`）；单课尽量 `≤ 5,500` 字符（配合右侧 AI 伴读 6,000 字窗口）；`kind: knowledge` 不留待办作业（`practice_task: ""`），`kind: skill` 留 1 个 5–15 分钟小练习；模板 `study-vault/_templates/text-lesson.md`；校验脚本 `node "d:\agent\study-vault\_scripts\validate_text_course.mjs" <课程目录>`。
+- **参考样板**：`motor-adaptation-foundations` & `motor-adaptation-advanced`、`feishu-foreign-trade`、`ccn-8week-roadmap`、`mei-hua-yi-shu`。
 
 ### 子系统 4：Obsidian 学习控制台与自研插件
 

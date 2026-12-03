@@ -11,8 +11,9 @@
 不要在通用上下文里一次性读完 `study-video-studio/` 全部代码，请只锁定对应学科（`math` / `psych` / `bio`）并读这 4 份精华文档：
 
 1. [`study-video-studio/core/docs/00_主控总指挥协议.md`](../../study-video-studio/core/docs/00_主控总指挥协议.md)（全流程与 10 行分镜规则）
-2. [`study-video-studio/core/docs/05_通用积木点菜卡与反AI味宪法.md`](../../study-video-studio/core/docs/05_通用积木点菜卡与反AI味宪法.md)（4 层 14 核 + 词语力学 + 零散文屏幕规范）
-3. 对应学科风格卡：
+2. [`study-video-studio/core/docs/04_1_纯文本精读讲义规范.md`](../../study-video-studio/core/docs/04_1_纯文本精读讲义规范.md)（分集拍板后独立产出的统一纯文本讲义心法，与讲解稿台词解耦）
+3. [`study-video-studio/core/docs/05_通用积木点菜卡与反AI味宪法.md`](../../study-video-studio/core/docs/05_通用积木点菜卡与反AI味宪法.md)（4 层 14 核 + 词语力学 + 零散文视觉规范）
+4. 对应学科风格卡：
    - 数学/物理：`study-video-studio/packs/math/docs/05_创意美学与动画师指南.md`（标杆：`engine/src/episodes/Math-Demo-E01/Episode.tsx`）
    - 心理/认知：`study-video-studio/packs/psych/docs/05_创意美学与动画师指南.md`（标杆：`engine/src/episodes/Psych-Demo-E01/Episode.tsx`）
    - 生化/细胞：`study-video-studio/packs/bio/docs/05_创意美学与动画师指南.md`（标杆：`engine/src/episodes/Bio-Demo-E01/Episode.tsx`）
@@ -24,10 +25,11 @@
 ## 二、执行节奏与交还路径
 
 1. **阶段 A（停下等拍板）**：输出整章概念整理与 `04_0_分集策划表.md`，等用户拍板集数。
-2. **单集 2 棒合一产片**：
-   - **棒 1 编剧**：输出 `===WB_FILE: study-video-studio/workspace/<ChXX>/<EpId>/01_文稿/04_script.json ===`（含精读讲义 `readingNote`）。
+2. **阶段 B（纯文本精读讲义，分集拍板后独立产出，与台词解耦）**：遵循统一纯文本讲义规范 `04_1_纯文本精读讲义规范.md`，输出 `===WB_FILE: study-video-studio/workspace/<ChXX>/<EpId>/01_文稿/reading_note.md ===`。
+3. **单集 2 棒合一产片**：
+   - **棒 1 编剧（讲解稿台词）**：输出 `===WB_FILE: study-video-studio/workspace/<ChXX>/<EpId>/01_文稿/04_script.json ===`。
    - **棒 2 视觉导演兼动画师**：先写 10 行分镜草图（主角/连续性/反差，禁止凑微效配额），再写 `timeline.json` 与 `Episode.tsx`（落于 `study-video-studio/engine/src/episodes/<EpId>/` 或 `workspace/...`）；画面不放长散文，抽象过程用 **2–6 字“以词代物”** 关键词演化。
-3. **本机后续（用户收到后执行）**：
+4. **本机后续（用户收到后执行）**：
    ```powershell
    cd study-video-studio/engine
    npx tsc --noEmit

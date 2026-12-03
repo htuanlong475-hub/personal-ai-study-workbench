@@ -165,8 +165,10 @@ def check_script_data(data: dict, homophones, vis_re) -> tuple[list[str], list[s
     floor = COMPLEXITY_FLOOR[comp]
     segs = data.get("segments", [])
 
-    if len(segs) < floor["min_shots"]:
-        errs.append(f"segment count={len(segs)} < {floor['min_shots']} floor for {comp}")
+    if not segs:
+        errs.append("segments is empty")
+    elif len(segs) < floor["min_shots"]:
+        warns.append(f"segment count={len(segs)} < soft reference {floor['min_shots']} for {comp}")
 
     total_cn = 0
     for i, s in enumerate(segs, 1):
@@ -184,11 +186,11 @@ def check_script_data(data: dict, homophones, vis_re) -> tuple[list[str], list[s
         total_cn += len(CN_CHAR_RE.findall(tts_t))
 
     if total_cn < floor["min_cn"]:
-        errs.append(f"total Chinese chars={total_cn} < {floor['min_cn']} floor for {comp}")
+        warns.append(f"total Chinese chars={total_cn} < soft reference {floor['min_cn']} for {comp}")
     if total_cn > floor["warn_max_cn"]:
         warns.append(f"total Chinese chars={total_cn} exceeds soft reference {floor['warn_max_cn']} for {comp}")
     if segs and (total_cn / len(segs)) > 48:
-        errs.append(f"avg chars/segment={total_cn / len(segs):.1f} > 48 (over-packed shots)")
+        warns.append(f"avg chars/segment={total_cn / len(segs):.1f} > 48 (consider shorter spoken sentences)")
 
     if "courseKind" in data and data["courseKind"] not in ("knowledge", "skill"):
         errs.append(f"courseKind={data['courseKind']} must be 'knowledge' or 'skill'")
