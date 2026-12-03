@@ -301,7 +301,10 @@ def cmd_restore(commit: str, target: str | None, apply: bool, local_root: Path |
         for member in tf.getmembers():
             if not member.isfile():
                 continue
-            rel = member.name.replace("\\", "/").lstrip("./")
+            rel = member.name.replace("\\", "/")
+            if rel.startswith("./"):
+                rel = rel[2:]
+            rel = rel.lstrip("/")
             if not rel or rel in PRESERVE_TOP:
                 continue
             parts = rel.split("/")
