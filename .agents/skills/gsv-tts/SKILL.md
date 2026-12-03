@@ -8,9 +8,10 @@ description: >
   银狼、知更鸟、三月七、镜流、姬子、阮梅、黑塔、停云、克拉拉、帕姆、开拓者、
   白露、符玄、花火、藿藿）时使用。
   也适用于：给视频配旁白、批量生成台词、做有声内容、需要 wav 音频文件的任何场景。
-  还覆盖「给整包课件动画配音出片」：用户丢来 V11_ChXX 交付包 zip、Remotion 工程补丁、
-  或说「用阮梅给这个配音」「把这个包配上音」「出一版成片」时，走本 skill 的
-  references/pipeline_lessons.md（体检分流 → 沙盒重渲 → 质检），不要逐句手工拼。
+  还覆盖「给工作台教学视频交付包配音出片并入库 Obsidian」：用户丢来 `study-video-studio` 云端交付包（`.zip`/目录/`===WB_FILE===`）、
+  旧版 `V11_ChXX` 交付包 zip，或说「用阮梅给这个配音」「把这个包配上音」「出一版成片并入库」时使用。
+  现役 v4.0 工作台包走 `pipeline/receive.mjs` → `study-video-studio/engine/scripts/local_gsv_finalize.py` → `import_v11_course.mjs`；
+  仅早期旧版 V5.0 `V11_ChXX` 归档包走 `references/pipeline_lessons.md`。
 ---
 
 # GSV 本机语音合成
@@ -18,9 +19,9 @@ description: >
 把中文文本合成为角色语音。**模型在本机 CPU 上跑，不要连网、不要找 API。**
 
 > **先分流：你做的是哪件事？**
-> - 合成几句台词 / 一段旁白 → 读本页，用 `say.py`
-> - 用户丢来一个 `V11_ChXX_...总包.zip`，要整包配好音、出 1080p30 成片 → 别按下面的单句流程硬干，
->   直接读 **`references/pipeline_lessons.md`**（体检分流 → 沙盒搭建 → 出片 → 质检 → 13 条坑位速查）
+> - **合成几句台词 / 一段旁白** → 读本页，用 `say.py`
+> - **工作台 v4.0 云端视频交付包（`study-video-studio` / `.zip` / `===WB_FILE===`）** → 直接走下方「**一、工作台 v4.0 主线：接包 → 配音出片 → 入库 Obsidian**」
+> - **早期旧版 V5.0 归档包（`V11_ChXX_...总包.zip`）** → 读 **`references/pipeline_lessons.md`**（体检分流 → 沙盒搭建 → 出片 → 质检）
 
 ## 核心事实（先看这个，省很多时间）
 
@@ -208,28 +209,37 @@ python scripts/say.py --batch lines.txt --outdir out/
 
 ---
 
-## 交付包配音成片（整包出片，不是合成单句）
+## 交付包配音成片（接入学习工作台 v4.0，不要逐句硬拼）
 
-用户丢来 `V11_ChXX_...总包.zip` 这类课件动画交付包，要「用阮梅给这个配音」时走这条，**不要**拿 `say.py` 逐句硬拼。
+### 一、工作台 v4.0 主线（`study-video-studio` · 现役首选）
 
-一句话版本：**先体检分流，再决定变速重剪还是工程重渲，最后必跑质检。**
+用户丢来云端 AI 产出的 `.zip` 包、解压目录或 `===WB_FILE: ...===` 文本，要求「配音、出片、入库 Obsidian」时，按以下 4 步一次跑通：
 
-```bash
-python D:/agent/pipelines/bio-video-voice/audit.py D:/agent/tmp/ch10   # 第一步永远是它
-```
+1. **一键接包落盘**（自动把文稿、`reading_note.md`、`04_script.json` 归位到 `study-video-studio/workspace/`，把 `Episode.tsx` + `timeline.json` 归位到 `study-video-studio/engine/src/episodes/`，自动兼容 `remotion/` 前缀）：
+   ```powershell
+   node pipeline/receive.mjs --input "<云端zip、目录或txt>"
+   ```
+2. **确认本机 GPT-SoVITS 服务活着**（参考上文 `svc.py status` / `ensure`），可选先跑 15 秒拼图审帧：
+   ```powershell
+   cd study-video-studio/engine
+   python scripts/render_contact_sheet.py --episode <EpId>
+   ```
+3. **本机真声配音 + 声学对齐重渲出片**（自动调用本 skill 的 `say.py` 合成语音 → 校准每镜拍数与动词 `cues` → 刷新 `Root.tsx` → Chrome 渲染 + PyAV 封装 `1080p30` MP4；若已有云端无声 MP4 想秒级重封装可用 `--render-mode fast-remux`）：
+   ```powershell
+   cd study-video-studio/engine
+   D:\agent\GPT-SoVITS\venv\Scripts\python.exe scripts/local_gsv_finalize.py --episode <EpId> --preset ruanmei --speed 1.08 --render-mode rerender
+   ```
+4. **一键入库 Obsidian 学习工作台**（自动挂载 MP4、时间轴字幕、概念卡以及独立的 `01_文稿/reading_note.md` 纯文本精读讲义）：
+   ```powershell
+   node study-vault/_scripts/import_v11_course.mjs --course <course-id> --title "<课程章名>" --v11 "study-video-studio/workspace/<ChXX>" --videos "<终片MP4目录>" --accent <teal|amber|blue|rose>
+   ```
 
-| 包里有 mp4 | 路线 | 单集 |
-|---|---|---|
-| 有 | **A 变速重剪** `pipeline_fast.sh` | 2–3 min |
-| 无（只有工程补丁 + timeline） | **B 工程重渲** `setup_render.sh` + `pipeline_render.sh` | 8–12 min |
+> 详细参数说明见 `study-video-studio/core/docs/08_本地配音与入库指南.md`；本地全局工作台规范见 `.agents/skills/study-workbench-system/SKILL.md`。
 
-**三条最容易翻车的，先记住：**
+### 二、早期旧版 V5.0 归档包兼容（`V11_ChXX_...总包.zip`）
 
-1. `setup_render.sh` **不拷 `src/assets/chapter/`** —— 漏了直接 `TS2307`。补拷后必须 `npx tsc --noEmit` 过了再往下跑。
-2. `--chapter` 必须等于 `_workspace_产物交付区/` 下的**真实目录名**（可能是 `Ch10_核糖体`，不是 `Ch10`）。
-3. 别用官方 `--render-mode rerender`（中文临时目录下 `EPERM: mkdtemp`）；拆成 `audio-only` + 手动 `npx`。
-
-完整流程、13 条坑位速查、性能基准、多包同章差异判断 → **`references/pipeline_lessons.md`**。
+仅当用户丢来旧版 `V11_ChXX_...总包.zip` 时走这条：**先体检分流，再决定变速重剪还是工程重渲，最后必跑质检。**
+完整流程与 13 条坑位速查 → **`references/pipeline_lessons.md`**。
 
 ---
 

@@ -21,7 +21,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 BASE_ROOT = HERE.parent
 STUDIO_ROOT = BASE_ROOT.parent
-GSV_SCRIPTS = Path(r"D:\agent\.agents\skills\gsv-tts\scripts")
+GSV_SCRIPTS = Path(
+    os.environ.get("GSV_TTS_SCRIPTS")
+    or str(STUDIO_ROOT.parent / ".agents" / "skills" / "gsv-tts" / "scripts")
+)
 
 sys.path.insert(0, str(HERE))
 import gen_root  # noqa: E402

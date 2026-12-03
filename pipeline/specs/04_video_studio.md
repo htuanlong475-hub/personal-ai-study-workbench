@@ -18,8 +18,6 @@
    - 心理/认知：`study-video-studio/packs/psych/docs/05_创意美学与动画师指南.md`（标杆：`engine/src/episodes/Psych-Demo-E01/Episode.tsx`）
    - 生化/细胞：`study-video-studio/packs/bio/docs/05_创意美学与动画师指南.md`（标杆：`engine/src/episodes/Bio-Demo-E01/Episode.tsx`）
 
-> 如需把压缩包直接拖进新对话窗长期做整章视频，请用仓库里打好的 [`study-video-studio/dist/云端上传指南.md`](../../study-video-studio/dist/云端上传指南.md)（1 个通用包 + 1 个学科包）。
-
 ---
 
 ## 二、执行节奏与交还路径
