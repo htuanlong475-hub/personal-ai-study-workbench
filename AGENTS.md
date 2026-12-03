@@ -66,3 +66,17 @@
 - 若在具备 Node 环境的云端沙盒产出纯文本课程，交付前运行：
   `node study-vault/_scripts/validate_text_course.mjs study-vault/01_Courses/<course-id>`
   确认 `errors=0`。
+
+---
+
+## 第五步：本地开发与扩展单一框架红线（写给所有后续 Agent）
+
+1. **所有新文件与修改必须在 v4.0 统一框架内进行**：
+   - 导入、解析与回流：`pipeline/`（`intake.py`、`adapters/`、`specs/`、`receive.mjs`、`paths.*`）
+   - 知识库、笔记、导入脚本与插件：`study-vault/`（`_inbox/`、`01_Courses/`、`02_Concepts/`、`_scripts/`、`.obsidian/plugins/study-workbench-bridge/`）
+   - 动画视频生产：`study-video-studio/`
+   - 配套 Skills：`.agents/skills/`（`study-ingest`、`study-workbench-system`、`study-companion`、`study-text-lesson`、`video-triage`、`gsv-tts`）
+   - GitHub 公开仓库同步：`projects/personal-ai-study-workbench/`（只通过 `sync_from_local.py` 同步与自动脱敏）
+2. **历史旧目录冻结为只读归档**：严禁把工作台新能力或新课程写回 `learning-lab/`、`learning-lab-v2/`、`knowledge-pipeline/`、`V11_子代理全流程总包_*`、散落根目录 `scripts/` 或 `_intake/`；所有 `video-triage` 新速读若收入知识库必须落入 `study-vault/_inbox/` 或 `01_Courses/`。
+3. **收尾三必须**：① 保持相对路径/环境变量可移植（禁止新写死个人用户绝对路径）；② 结构性改动同步更新 `study-workbench-system/SKILL.md` 与 `study-vault/00_Dashboard/学习工作台系统全景手册.md`；③ 需要同步 GitHub 时运行 `sync_from_local.py` 确认零敏感信息后再提交推送。
+

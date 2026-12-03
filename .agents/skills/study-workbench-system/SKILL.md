@@ -35,6 +35,7 @@ description: Personal AI Study Workbench（学习工作台 v3）全栈系统全�
    - 绝不为同一节课复制两份笔记：V11 概念卡用 Obsidian 原生内嵌 `![[00_知识库/03_概念卡#标题]]`；视频课与纯文本精读在同一页通过 `📖 纯文本模式` ↔ `🎬 展开视频` 切换。
 5. **极简插件克制**：除自研 `study-workbench-bridge` 外，仅维持最小社区插件集（`homepage`, `dataview`, `recent-files-obsidian`, `obsidian-excalidraw-plugin`），不堆砌重型插件。
 6. **密钥红线**：**绝不回显或打印任何密钥**（`study-workbench-bridge/data.json` 中的 `apiKey`、`learning-lab-v2/.env` 中的 Key、`D:\agent\tools\bili-cookies.txt` 中的 `SESSDATA`）。
+7. **单一框架收敛红线（v4.0 起）**：今后关于学习工作台的所有新增功能、脚本、规范、课程与概念卡**必须在 `pipeline/`、`study-vault/`、`study-video-studio/`、`.agents/skills/` 四大现役域内演进**，严禁在历史冻结目录（`learning-lab/`、`learning-lab-v2/`、`knowledge-pipeline/`、`V11_子代理全流程总包_*`、`scripts/`、`_intake/`）新建或分叉工作台逻辑；改动保持相对路径可移植并通过 `projects/personal-ai-study-workbench/sync_from_local.py` 同步推仓。
 
 ---
 
